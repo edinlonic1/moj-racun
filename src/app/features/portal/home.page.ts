@@ -97,6 +97,7 @@ import { UploadSheet } from './upload-sheet';
           </ul>
         </section>
 
+        @if (session.hasFeature('grants')) {
         <section class="card rounded-2xl">
           <div class="card-header"><h2 class="card-title"><app-icon name="gift" [size]="15" class="inline -mt-0.5" /> {{ 'portal.home.opportunities' | t }}</h2>
             <a routerLink="/portal/grants" class="text-xs text-accent font-medium">{{ 'common.viewAll' | t }}</a></div>
@@ -115,6 +116,7 @@ import { UploadSheet } from './upload-sheet';
             </div>
           }
         </section>
+        }
 
         <section class="card rounded-2xl">
           <div class="card-header"><h2 class="card-title">{{ 'portal.home.accountant' | t }}</h2></div>
@@ -141,8 +143,8 @@ import { UploadSheet } from './upload-sheet';
 })
 export class PortalHomePage {
   protected readonly p = inject(PortalService);
+  protected readonly session = inject(SessionService);
   private readonly data = inject(ScopedData);
-  private readonly session = inject(SessionService);
   private readonly wf = inject(WorkflowService);
   private readonly router = inject(Router);
 

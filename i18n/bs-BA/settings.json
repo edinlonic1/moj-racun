@@ -168,7 +168,11 @@
       "sso": "Jedinstvena prijava (SSO)",
       "sla": "Ugovoreni SLA",
       "customIntegrations": "Prilagođene integracije",
-      "dedicatedManager": "Posvećeni voditelj računa"
+      "dedicatedManager": "Posvećeni voditelj računa",
+      "everythingStarter": "Sve iz paketa Starter",
+      "payroll": "Plate i kadrovska evidencija",
+      "assets": "Stalna sredstva i amortizacija",
+      "assistant": "AI asistent"
     }
   },
   "audit": {

@@ -1,0 +1,12 @@
+{
+  "title": "The “{module}” module is available on the {plan} plan",
+  "current": "Your office is currently on the {plan} plan.",
+  "includes": "The {plan} plan includes",
+  "cta": "View plans and upgrade",
+  "askOwner": "Ask the office owner to upgrade the plan.",
+  "back": "Back to home",
+  "demoNote": "Demo: plan changes are simulated, no payment is processed.",
+  "sidebarPlan": "{plan} plan",
+  "sidebarLocked": "{n} modules in higher plans",
+  "sidebarAll": "All modules included"
+}

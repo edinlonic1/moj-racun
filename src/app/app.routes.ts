@@ -39,6 +39,7 @@ export const routes: Routes = [
       feature('reports', 'reports', () => import('./features/reports/routes')),
       feature('settings', 'settings', () => import('./features/settings/routes')),
       feature('admin', 'admin', () => import('./features/admin/routes')),
+      { path: 'upgrade/:feature', loadComponent: () => import('./features/upgrade/upgrade.page').then((m) => m.UpgradePage) },
     ],
   },
   { path: '**', redirectTo: '' },

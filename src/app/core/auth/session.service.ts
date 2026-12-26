@@ -2,7 +2,7 @@ import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { DemoStore } from '../data/demo-store';
 import { Office, User } from '../data/models';
-import { Action, ROLE_ACTIONS, ROLE_SECTIONS, Section, isClientRole } from './permissions';
+import { Action, Feature, ROLE_ACTIONS, ROLE_SECTIONS, Section, isClientRole, planIncludes } from './permissions';
 
 const KEY = 'mojracun.session';
 
@@ -60,11 +60,23 @@ export class SessionService {
     effect(() => localStorage.setItem(KEY, JSON.stringify(this.prefs())));
   }
 
+  /** Role may use the section AND the office's plan includes it. */
   can(section: Section): boolean {
+    return this.roleCan(section) && this.hasFeature(section);
+  }
+
+  /** Role-only check (used to tell "locked by plan" apart from "not for your role"). */
+  roleCan(section: Section): boolean {
     return ROLE_SECTIONS[this.role()].includes(section);
   }
 
+  /** Subscription check for the active office; the platform operator is never plan-limited. */
+  hasFeature(feature: Feature): boolean {
+    return this.isPlatformAdmin() || planIncludes(this.office().plan, feature);
+  }
+
   allowed(action: Action): boolean {
+    if (action === 'automation.manage' && !this.hasFeature('automation')) return false;
     return ROLE_ACTIONS[this.role()].includes(action);
   }
 

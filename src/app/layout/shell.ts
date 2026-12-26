@@ -67,6 +67,10 @@ export class ShellComponent {
     { initialValue: this.router.url },
   );
   protected readonly nav = computed(() => NAV.filter((n) => this.session.can(n.section)));
+  /** Modules this role could use but the office's plan does not include (shown as a count on the plan card). */
+  protected readonly lockedCount = computed(
+    () => NAV.filter((n) => this.session.roleCan(n.section) && !this.session.hasFeature(n.section)).length,
+  );
   private readonly expanded = signal<Set<string>>(new Set());
   protected readonly users = computed(() => this.store.state().users);
   protected readonly unread = computed(

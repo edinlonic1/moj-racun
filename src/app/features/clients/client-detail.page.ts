@@ -104,7 +104,8 @@ export class ClientDetailPage {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
-  protected readonly tabs = TABS;
+  /** Grants tab only when MojPoticaj is in the office's plan. */
+  protected readonly tabs = computed(() => TABS.filter((t) => t !== 'grants' || this.session.can('grants')));
   protected readonly docCategories = DOC_CATEGORIES;
   protected readonly taskStatuses = TASK_STATUSES;
   protected readonly priorities = PRIORITIES;

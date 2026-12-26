@@ -43,7 +43,7 @@ import { PORTAL_NAV } from './nav';
             </div>
           </div>
           <nav class="hidden md:flex items-center gap-1 ml-6">
-            @for (n of nav; track n.key) {
+            @for (n of nav(); track n.key) {
               <a
                 [routerLink]="n.route"
                 routerLinkActive="!text-accent !bg-accent-soft"
@@ -156,7 +156,7 @@ import { PORTAL_NAV } from './nav';
       <nav
         class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-surface border-t border-line grid grid-cols-5"
       >
-        @for (n of nav.slice(0, 5); track n.key) {
+        @for (n of nav().slice(0, 5); track n.key) {
           <a
             [routerLink]="n.route"
             routerLinkActive="!text-accent"
@@ -183,7 +183,7 @@ export class PortalShellComponent {
   private readonly store = inject(DemoStore);
   private readonly router = inject(Router);
   private readonly workflow = inject(WorkflowService);
-  protected readonly nav = PORTAL_NAV;
+  protected readonly nav = computed(() => PORTAL_NAV.filter((n) => !n.feature || this.session.hasFeature(n.feature)));
   protected readonly client = computed(() => this.data.client(this.session.clientId()));
   protected readonly users = computed(() => this.store.state().users);
   protected readonly unread = computed(

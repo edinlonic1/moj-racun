@@ -168,7 +168,11 @@
       "sso": "Single sign-on (SSO)",
       "sla": "Contractual SLA",
       "customIntegrations": "Custom integrations",
-      "dedicatedManager": "Dedicated account manager"
+      "dedicatedManager": "Dedicated account manager",
+      "everythingStarter": "Everything in Starter",
+      "payroll": "Payroll and HR",
+      "assets": "Fixed assets and depreciation",
+      "assistant": "AI assistant"
     }
   },
   "audit": {

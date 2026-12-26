@@ -84,7 +84,20 @@
       }
     </nav>
 
-    <div class="p-2.5 border-t border-white/10 shrink-0">
+    <div class="p-2.5 border-t border-white/10 shrink-0 space-y-1">
+      @if (!layout.sidebarCollapsed() && !session.isPlatformAdmin()) {
+        <a
+          [routerLink]="session.allowed('subscription.manage') ? '/settings/subscription' : null"
+          class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 bg-white/5 hover:bg-white/10"
+          [class.cursor-pointer]="session.allowed('subscription.manage')"
+        >
+          <app-icon [name]="lockedCount() ? 'lock' : 'shield-check'" [size]="15" class="shrink-0 text-white/70" />
+          <span class="min-w-0 leading-tight">
+            <span class="block text-[12.5px] font-semibold text-white truncate">{{ 'upgrade.sidebarPlan' | t: { plan: ('enums.plan.' + session.office().plan | t) } }}</span>
+            <span class="block text-[11px] text-white/60 truncate">{{ lockedCount() ? ('upgrade.sidebarLocked' | t: { n: lockedCount() }) : ('upgrade.sidebarAll' | t) }}</span>
+          </span>
+        </a>
+      }
       <button
         type="button"
         class="w-full flex items-center gap-3 h-9 px-2.5 rounded-lg text-[12.5px] hover:bg-white/8 hover:text-white cursor-pointer"

@@ -31,6 +31,21 @@ Legend: **Real** = works fully inside the POC · **Simulated** = realistic behav
 | Client portal | Mobile-friendly: home, documents & upload, requests, invoices, messages, deadlines, grants, profile | Real |
 | Presentation mode | 6 guided scenarios with step panel and one-click reset | Real |
 
+## Subscription tiers (enforced in the app)
+Modules are gated by the office's plan (`FEATURE_MIN_PLAN` in `core/auth/permissions.ts`), on top of role permissions.
+Locked modules are hidden from the menu; a direct link opens an upgrade page; the sidebar shows the plan and how many modules
+are locked. Changing the plan in Settings → Subscription updates the menu immediately.
+
+| Plan | Modules |
+| --- | --- |
+| Starter (99 KM) | Dashboard, clients, accounting, invoicing, banking & cash, PDV, documents + OCR, tasks, calendar, basic client portal |
+| Professional (199 KM) | + payroll & HR, fixed assets, MojPoticaj grants (office and portal) |
+| Business (349 KM) | + reports & analytics (office and portal), AI assistant, integrations, workflow automation |
+| Enterprise (custom) | everything + SSO, SLA, custom integrations |
+
+Demo offices: Računovodstveni biro Una = Business, Sana Finance = Professional, Krajina Konto = Starter (trial). Amra
+(office owner) can switch between Una and Krajina Konto to show the difference.
+
 ## Roles (simulated RBAC, tenant-scoped)
 Platform administrator · office owner · senior accountant · accountant · assistant · client owner · client employee.
 Navigation, routes (`canMatch` guard) and actions are restricted per role; data is scoped to the active office/client.

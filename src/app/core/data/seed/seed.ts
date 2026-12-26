@@ -39,7 +39,7 @@ import { invoiceTotals, splitGross, toCents } from '../money';
 import { calculatePayroll } from '../payroll';
 import { ACCOUNTS, GRANT_DEFS, TAX_RULES } from './reference';
 
-export const DEMO_STATE_VERSION = 2;
+export const DEMO_STATE_VERSION = 3;
 
 function mulberry32(seed: number) {
   let a = seed;
@@ -73,12 +73,12 @@ export function createSeed(now: Date = new Date()): DemoState {
       jib: '4263001230009',
       email: 'ured@biro-una.demo',
       phone: '+387 37 220 110',
-      plan: 'professional',
+      plan: 'business',
       subscriptionStatus: 'active',
       createdAt: addMonths(T, -26),
       storageUsedMb: 3860,
       aiCreditsUsed: 1240,
-      aiCreditsLimit: 2000,
+      aiCreditsLimit: 5000,
       brandColor: '#1e3a8a',
     },
     {
@@ -106,12 +106,12 @@ export function createSeed(now: Date = new Date()): DemoState {
       jib: '4263227890001',
       email: 'kontakt@sanafinance.demo',
       phone: '+387 37 686 222',
-      plan: 'business',
+      plan: 'professional',
       subscriptionStatus: 'past_due',
       createdAt: addMonths(T, -14),
       storageUsedMb: 2210,
-      aiCreditsUsed: 2900,
-      aiCreditsLimit: 5000,
+      aiCreditsUsed: 1150,
+      aiCreditsLimit: 2000,
       brandColor: '#7c2d12',
     },
   ];

@@ -2198,7 +2198,11 @@
         "sso": "Jedinstvena prijava (SSO)",
         "sla": "Ugovoreni SLA",
         "customIntegrations": "Prilagođene integracije",
-        "dedicatedManager": "Posvećeni voditelj računa"
+        "dedicatedManager": "Posvećeni voditelj računa",
+        "everythingStarter": "Sve iz paketa Starter",
+        "payroll": "Plate i kadrovska evidencija",
+        "assets": "Stalna sredstva i amortizacija",
+        "assistant": "AI asistent"
       }
     },
     "audit": {
@@ -2643,5 +2647,17 @@
       "citTitle": "Porez na dobit – procjena",
       "citNote": "Procjena = dobit iz glavne knjige × 10%. Ne uzima u obzir poreski neprihvatljive rashode ni prenesene gubitke."
     }
+  },
+  "upgrade": {
+    "title": "Modul „{module}“ dostupan je u paketu {plan}",
+    "current": "Vaš ured trenutno koristi paket {plan}.",
+    "includes": "Paket {plan} uključuje",
+    "cta": "Pogledaj pakete i nadogradi",
+    "askOwner": "Za nadogradnju paketa obratite se vlasniku ureda.",
+    "back": "Nazad na početnu",
+    "demoNote": "Demo: promjena paketa je simulirana, plaćanje se ne obrađuje.",
+    "sidebarPlan": "Paket {plan}",
+    "sidebarLocked": "{n} modula u višim paketima",
+    "sidebarAll": "Svi moduli uključeni"
   }
 }

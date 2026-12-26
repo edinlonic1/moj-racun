@@ -1,4 +1,4 @@
-import { Role } from '../data/models';
+import { PlanId, Role } from '../data/models';
 
 /** Navigation sections / feature areas guarded by simulated RBAC. */
 export type Section =
@@ -105,4 +105,27 @@ export const ROLE_ACTIONS: Record<Role, Action[]> = {
 
 export function isClientRole(role: Role): boolean {
   return role === 'client_owner' || role === 'client_employee';
+}
+
+// ---------- Subscription tiers ----------
+
+/** Plan-gated capabilities: sections plus features that live inside a section. */
+export type Feature = Section | 'automation';
+
+export const PLAN_ORDER: PlanId[] = ['starter', 'professional', 'business', 'enterprise'];
+
+/** Lowest plan that includes a feature; anything not listed is part of every plan (core bookkeeping). */
+export const FEATURE_MIN_PLAN: Partial<Record<Feature, PlanId>> = {
+  payroll: 'professional',
+  assets: 'professional',
+  grants: 'professional',
+  reports: 'business',
+  assistant: 'business',
+  integrations: 'business',
+  automation: 'business',
+};
+
+export function planIncludes(plan: PlanId, feature: Feature): boolean {
+  const min = FEATURE_MIN_PLAN[feature];
+  return !min || PLAN_ORDER.indexOf(plan) >= PLAN_ORDER.indexOf(min);
 }

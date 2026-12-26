@@ -24,14 +24,14 @@ Status date: 26.12.2026. POC, frontend only (Angular 22, localStorage persistenc
 | Integrations hub | Done (simulated) | 38 connectors via `MockConnector`; no secrets persisted |
 | Reports | Done | 10 reports, CSV + print-to-PDF |
 | Settings | Done | |
-| Platform admin & subscriptions | Done (simulated billing) | |
+| Platform admin & subscriptions | Done (simulated billing) | Plan tiers gate modules (menu, routes, portal, widgets) |
 | Client portal | Done | Mobile-first, checked at 390 px |
 | Presentation mode | Done | 6 scenarios, reset |
 
 ## Verification (run in this session)
 | Check | Command | Result |
 | --- | --- | --- |
-| Unit tests | `npm test` | 18 files, 82 tests passed |
+| Unit tests | `npm test` | 19 files, 84 tests passed |
 | Production build | `npm run build` | Success (initial bundle ≈ 507 kB; warning budget raised to 650 kB) |
 | i18n key parity | `npm run i18n` | bs-BA and en-US key sets identical (build fails otherwise) |
 | Route sweep | `node e2e/sweep.cjs` (every nav route + portal; bs/en × light/dark; 1280 px, portal also 390 px) | No console errors, no untranslated keys, no horizontal overflow; RBAC redirects correct |
@@ -51,7 +51,7 @@ Status date: 26.12.2026. POC, frontend only (Angular 22, localStorage persistenc
 
 ## Known limitations
 - No backend: all data lives in one browser's `localStorage`; uploaded files are in-memory blob URLs and vanish on reload.
-- RBAC and tenant isolation are UI-level only.
+- RBAC, plan gating and tenant isolation are UI-level only.
 - Tax, PDV and payroll rules are simplified and illustrative – **not legally compliant**; FBiH only (no RS / Brčko variants).
 - Chart-of-accounts edits are global (shared by all clients of all offices).
 - EUR bank accounts are only indicative in reconciliation (no FX revaluation).

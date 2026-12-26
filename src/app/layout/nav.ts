@@ -1,4 +1,4 @@
-import { Section } from '../core/auth/permissions';
+import { Feature, Section } from '../core/auth/permissions';
 
 export interface NavItem {
   key: string; // i18n key under nav.*
@@ -77,13 +77,13 @@ export const NAV: NavItem[] = [
   { key: 'settings', icon: 'settings', route: '/settings', section: 'settings' },
 ];
 
-export const PORTAL_NAV: { key: string; icon: string; route: string }[] = [
+export const PORTAL_NAV: { key: string; icon: string; route: string; feature?: Feature }[] = [
   { key: 'home', icon: 'house', route: '/portal' },
   { key: 'requests', icon: 'inbox', route: '/portal/requests' },
   { key: 'documents', icon: 'folder-open', route: '/portal/documents' },
   { key: 'invoices', icon: 'receipt', route: '/portal/invoices' },
-  { key: 'reports', icon: 'bar-chart-3', route: '/portal/reports' },
-  { key: 'grants', icon: 'gift', route: '/portal/grants' },
+  { key: 'reports', icon: 'bar-chart-3', route: '/portal/reports', feature: 'reports' },
+  { key: 'grants', icon: 'gift', route: '/portal/grants', feature: 'grants' },
   { key: 'messages', icon: 'messages-square', route: '/portal/messages' },
   { key: 'profile', icon: 'building-2', route: '/portal/profile' },
 ];

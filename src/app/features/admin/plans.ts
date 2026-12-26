@@ -1,4 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
+import { PLAN_ORDER } from '../../core/auth/permissions';
 import { Cents, PlanId } from '../../core/data/models';
 
 /** Limits per plan; `null` = unlimited / custom (Enterprise). Demo pricing assumptions, no payment is ever processed. */
@@ -15,24 +16,25 @@ export interface PlanDef {
   features: string[];
 }
 
-export const PLAN_ORDER: PlanId[] = ['starter', 'professional', 'business', 'enterprise'];
+// Tier order and module gating live in core (enforced by SessionService); the feature lists below are the marketing copy of that matrix.
+export { PLAN_ORDER };
 export const YEARLY_DISCOUNT_PCT = 15;
 
 export const PLANS: Record<PlanId, PlanDef> = {
   starter: {
     id: 'starter',
     limits: { clients: 15, employees: 3, storageMb: 2048, aiCredits: 300 },
-    features: ['bookkeeping', 'documents', 'portalBasic', 'supportEmail'],
+    features: ['bookkeeping', 'documents', 'ocr', 'tasks', 'portalBasic', 'supportEmail'],
   },
   professional: {
     id: 'professional',
     limits: { clients: 50, employees: 8, storageMb: 10240, aiCredits: 2000 },
-    features: ['bookkeeping', 'documents', 'portal', 'ocr', 'tasks', 'grants', 'reports', 'supportEmail'],
+    features: ['everythingStarter', 'payroll', 'assets', 'grants', 'portal', 'supportEmail'],
   },
   business: {
     id: 'business',
     limits: { clients: 150, employees: 25, storageMb: 51200, aiCredits: 5000 },
-    features: ['everythingPro', 'integrations', 'automation', 'multiOffice', 'supportPriority'],
+    features: ['everythingPro', 'reports', 'assistant', 'integrations', 'automation', 'multiOffice', 'supportPriority'],
   },
   enterprise: {
     id: 'enterprise',

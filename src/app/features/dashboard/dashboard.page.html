@@ -27,7 +27,7 @@
   </app-page-header>
 
   <!-- KPI row -->
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+  <div class="grid grid-cols-2 gap-4" [class.lg:grid-cols-4]="session.can('grants')" [class.lg:grid-cols-3]="!session.can('grants')">
     <app-kpi
       [label]="'dashboard.kpi.clients' | t"
       [value]="kpi().total"
@@ -81,6 +81,7 @@
       link="/tasks"
       [hint]="'dashboard.kpi.tasksHint' | t: { n: kpi().urgent }"
     />
+    @if (session.can('grants')) {
     <app-kpi
       [label]="'dashboard.kpi.grants' | t"
       [value]="kpi().grants"
@@ -89,6 +90,7 @@
       link="/grants"
       [hint]="'dashboard.kpi.grantsHint' | t"
     />
+    }
   </div>
 
   <!-- Charts row 1 -->

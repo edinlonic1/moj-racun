@@ -1,0 +1,12 @@
+{
+  "title": "Modul „{module}“ dostupan je u paketu {plan}",
+  "current": "Vaš ured trenutno koristi paket {plan}.",
+  "includes": "Paket {plan} uključuje",
+  "cta": "Pogledaj pakete i nadogradi",
+  "askOwner": "Za nadogradnju paketa obratite se vlasniku ureda.",
+  "back": "Nazad na početnu",
+  "demoNote": "Demo: promjena paketa je simulirana, plaćanje se ne obrađuje.",
+  "sidebarPlan": "Paket {plan}",
+  "sidebarLocked": "{n} modula u višim paketima",
+  "sidebarAll": "Svi moduli uključeni"
+}

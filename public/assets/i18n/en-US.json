@@ -2198,7 +2198,11 @@
         "sso": "Single sign-on (SSO)",
         "sla": "Contractual SLA",
         "customIntegrations": "Custom integrations",
-        "dedicatedManager": "Dedicated account manager"
+        "dedicatedManager": "Dedicated account manager",
+        "everythingStarter": "Everything in Starter",
+        "payroll": "Payroll and HR",
+        "assets": "Fixed assets and depreciation",
+        "assistant": "AI assistant"
       }
     },
     "audit": {
@@ -2643,5 +2647,17 @@
       "citTitle": "Corporate income tax – estimate",
       "citNote": "Estimate = ledger profit × 10%. Does not account for non-deductible expenses or loss carry-forwards."
     }
+  },
+  "upgrade": {
+    "title": "The “{module}” module is available on the {plan} plan",
+    "current": "Your office is currently on the {plan} plan.",
+    "includes": "The {plan} plan includes",
+    "cta": "View plans and upgrade",
+    "askOwner": "Ask the office owner to upgrade the plan.",
+    "back": "Back to home",
+    "demoNote": "Demo: plan changes are simulated, no payment is processed.",
+    "sidebarPlan": "{plan} plan",
+    "sidebarLocked": "{n} modules in higher plans",
+    "sidebarAll": "All modules included"
   }
 }

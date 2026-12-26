@@ -1,6 +1,8 @@
 <div class="page">
   <app-page-header [title]="'tasks.title' | t" [subtitle]="'tasks.subtitle' | t">
-    <a class="btn btn-secondary" routerLink="/tasks/automation"><app-icon name="workflow" /> {{ 'tasks.automation.link' | t }}</a>
+    @if (session.hasFeature('automation')) {
+      <a class="btn btn-secondary" routerLink="/tasks/automation"><app-icon name="workflow" /> {{ 'tasks.automation.link' | t }}</a>
+    }
     <button type="button" class="btn btn-primary" (click)="createOpen.set(true)"><app-icon name="plus" /> {{ 'tasks.new' | t }}</button>
   </app-page-header>
 
