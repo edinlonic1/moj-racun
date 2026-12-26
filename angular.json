@@ -44,6 +44,12 @@
               ],
               "outputHashing": "all"
             },
+            "static": {
+              "outputHashing": "all",
+              "baseHref": "./",
+              "outputPath": "dist/static",
+              "define": { "STATIC_HOST": "true" }
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,
