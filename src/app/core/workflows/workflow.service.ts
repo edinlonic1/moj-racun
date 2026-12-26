@@ -17,6 +17,8 @@ import {
   TaskStatus,
 } from '../data/models';
 import { categorize, mockOcr } from './mock-ocr';
+import { nextEntryNumber } from '../data/ledger';
+import { invoiceTotals } from '../data/money';
 
 export interface UploadInput {
   clientId: string;
@@ -194,7 +196,9 @@ export class WorkflowService {
   approveDocument(docId: string, ocr: OcrResult): { entry: JournalEntry; invoice: Invoice } | null {
     const s = this.store.state();
     const doc = s.documents.find((d) => d.id === docId);
-    if (!doc) return null;
+    // Guard: approving twice would duplicate the purchase invoice and journal entry.
+    if (!doc || doc.status === 'approved' || doc.status === 'archived') return null;
+    if (!this.session.allowed('document.approve')) return null;
     let partner = s.partners.find(
       (p) => p.clientId === doc.clientId && p.kind === 'supplier' && p.name === ocr.supplier,
     );
@@ -211,11 +215,21 @@ export class WorkflowService {
       };
       newPartners.push(partner);
     }
-    const count = s.journalEntries.filter((j) => j.clientId === doc.clientId).length + 1;
+    // Invoice first: the journal entry is built from its totals so invoice, VAT recap and 4320 agree to the cent.
+    const invoiceLines = [
+      {
+        description: doc.name,
+        quantity: 1,
+        unitPrice: ocr.taxBase,
+        vatRate: ocr.taxBase ? Math.round((ocr.vat / ocr.taxBase) * 100) : 0,
+        discountPct: 0,
+      },
+    ];
+    const totals = invoiceTotals(invoiceLines);
     const entry: JournalEntry = {
       id: newId('je'),
       clientId: doc.clientId,
-      number: `NK-${ocr.issueDate.slice(0, 4)}-${String(count).padStart(4, '0')}`,
+      number: nextEntryNumber(s.journalEntries, doc.clientId, ocr.issueDate.slice(0, 4)),
       date: ocr.issueDate,
       description: `Ulazna faktura ${ocr.invoiceNumber} – ${ocr.supplier}`,
       source: { type: 'document', id: doc.id },
@@ -223,14 +237,14 @@ export class WorkflowService {
       lines: [
         {
           accountCode: ocr.suggestedAccountCode,
-          debit: ocr.taxBase,
+          debit: totals.net,
           credit: 0,
           description: ocr.supplier,
         },
-        ...(ocr.vat
-          ? [{ accountCode: '2700', debit: ocr.vat, credit: 0, description: 'Ulazni PDV' }]
+        ...(totals.vat
+          ? [{ accountCode: '2700', debit: totals.vat, credit: 0, description: 'Ulazni PDV' }]
           : []),
-        { accountCode: '4320', debit: 0, credit: ocr.total, description: ocr.supplier },
+        { accountCode: '4320', debit: 0, credit: totals.gross, description: ocr.supplier },
       ],
       createdBy: this.session.employeeId() ?? this.session.user().id,
       createdAt: nowIso(),
@@ -244,15 +258,7 @@ export class WorkflowService {
       issueDate: ocr.issueDate,
       dueDate: ocr.dueDate,
       currency: ocr.currency,
-      lines: [
-        {
-          description: doc.name,
-          quantity: 1,
-          unitPrice: ocr.taxBase,
-          vatRate: ocr.taxBase ? Math.round((ocr.vat / ocr.taxBase) * 100) : 0,
-          discountPct: 0,
-        },
-      ],
+      lines: invoiceLines,
       status: 'issued',
       paidAmount: 0,
       journalEntryId: entry.id,

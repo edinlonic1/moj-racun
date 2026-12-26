@@ -82,3 +82,19 @@ export function isBalanced(entry: Pick<JournalEntry, 'lines'>): boolean {
   const c = entry.lines.reduce((s, l) => s + l.credit, 0);
   return d === c && d > 0;
 }
+
+/** NK-YYYY-#### : next free sequence per client and year. */
+export function nextEntryNumber(
+  entries: readonly Pick<JournalEntry, 'clientId' | 'number'>[],
+  clientId: string,
+  year: string,
+): string {
+  const prefix = `NK-${year}-`;
+  let max = 0;
+  for (const e of entries) {
+    if (e.clientId === clientId && e.number.startsWith(prefix)) {
+      max = Math.max(max, Number(e.number.slice(prefix.length)) || 0);
+    }
+  }
+  return `${prefix}${String(max + 1).padStart(4, '0')}`;
+}

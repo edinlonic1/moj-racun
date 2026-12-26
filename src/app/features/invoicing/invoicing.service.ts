@@ -177,7 +177,10 @@ export class InvoicingService {
     if (!inv || inv.status === 'cancelled' || inv.paidAmount > 0) return false;
     if (inv.status !== 'draft') {
       if (!this.session.allowed('invoice.issue')) return false;
-      if (inv.journalEntryId && !this.accounting.reverse(inv.journalEntryId)) return false;
+      const je = this.store.state().journalEntries.find((e) => e.id === inv.journalEntryId);
+      // Invoices from document approval carry a DRAFT entry: discard it instead of reversing.
+      if (je?.status === 'draft') this.accounting.deleteDraft(je.id);
+      else if (je && !this.accounting.reverse(je.id)) return false;
     }
     this.store.update('invoices', (list) =>
       list.map((i) => (i.id === id ? { ...i, status: 'cancelled' as const } : i)),

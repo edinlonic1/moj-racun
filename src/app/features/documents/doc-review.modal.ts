@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, model, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, model, output, signal, untracked } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { SessionService } from '../../core/auth/session.service';
@@ -71,9 +71,16 @@ export class DocReviewModal {
 
   constructor() {
     this.form.valueChanges.subscribe(() => this.formValue.set(this.form.getRawValue()));
-    effect(() => {
+    // Keyed on id + OCR presence only: approving patches the document, which must not reset the form/success state.
+    const docKey = computed(() => {
       const d = this.doc();
-      if (!this.open() || !d?.ocr) return;
+      return d ? `${d.id}:${!!d.ocr}` : '';
+    });
+    effect(() => {
+      docKey();
+      if (!this.open()) return;
+      const d = untracked(this.doc);
+      if (!d?.ocr) return;
       this.submitted.set(false);
       this.approved.set(null);
       const o = d.ocr;

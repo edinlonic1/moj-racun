@@ -65,6 +65,7 @@
       "confirmReverse": "Za nalog {number} bit će kreiran novi proknjiženi nalog sa zamijenjenim stranama. Nastaviti?",
       "reversed": "Storno nalog {number} je kreiran.",
       "correct": "Ispravi",
+      "managedBySource": "Ovaj nalog je generisan iz drugog modula – storno i ispravke radite na izvornom dokumentu.",
       "confirmCorrect": "Nalog {number} će biti storniran, a zatim će se otvoriti novi nacrt s istim stavkama za ispravku.",
       "history": "Historija",
       "createdBy": "Kreirao: {name}",

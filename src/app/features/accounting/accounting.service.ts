@@ -94,8 +94,12 @@ export class AccountingService {
     return [];
   }
 
-  /** Create an already-posted entry (used by invoicing, banking, cash). Caller guarantees a balanced entry. */
+  /** Create an already-posted entry (used by invoicing, banking, cash, payroll, assets). Zero lines are dropped. */
   postEntry(input: Omit<EntryInput, 'id'> & { source: JournalEntry['source'] }): JournalEntry {
+    const lines = input.lines.filter((l) => l.debit !== 0 || l.credit !== 0);
+    const errors = validateEntry(lines, this.store.state().accounts);
+    // A generated entry that does not balance is a programming error: never post it silently.
+    if (errors.length) throw new Error(`Invalid generated journal entry (${errors.join(', ')}): ${input.description}`);
     const entry: JournalEntry = {
       id: newId('je'),
       clientId: input.clientId,
@@ -108,7 +112,7 @@ export class AccountingService {
       description: input.description,
       source: input.source,
       status: 'posted',
-      lines: input.lines,
+      lines,
       createdBy: this.author(),
       createdAt: nowIso(),
       postedAt: nowIso(),

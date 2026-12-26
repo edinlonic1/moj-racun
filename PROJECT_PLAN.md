@@ -16,9 +16,9 @@ Working product name: **MojRačun** (until a final brand is chosen). Grants modu
 | --- | --- | --- |
 | 1 Inspect & plan | workspace, tooling, docs (this file, ARCHITECTURE, FEATURES, DEMO_SCENARIOS, IMPLEMENTATION_STATUS) | done |
 | 2 Foundation | scaffold, routing, design system, i18n pipeline, shell, RBAC, demo data + persistence, workflows | done |
-| 3a Modules wave 1 | Dashboard, Clients/CRM, Documents+OCR · Accounting, Invoicing, Banking · MojPoticaj, Integrations, AI | in progress |
-| 3b Modules wave 2 | Tasks+Automation, Calendar, Client Portal · Tax/PDV, Payroll, Fixed assets, Reports · Settings, Platform admin/subscriptions, Presentation mode | planned |
-| 4 Polish & validate | navigation/workflow/i18n/responsive/dark checks with Playwright, tests, production build, independent review, docs | planned |
+| 3a Modules wave 1 | Dashboard, Clients/CRM, Documents+OCR · Accounting, Invoicing, Banking · MojPoticaj, Integrations, AI | done |
+| 3b Modules wave 2 | Tasks+Automation, Calendar, Client Portal · Tax/PDV, Payroll, Fixed assets, Reports · Settings, Platform admin/subscriptions, Presentation mode | done |
+| 4 Polish & validate | navigation/workflow/i18n/responsive/dark checks with Playwright, tests, production build, independent review, docs | done (see IMPLEMENTATION_STATUS.md) |
 
 ## Team / execution
 Orchestrator (architecture, foundation, integration, verification) + up to 3 parallel frontend engineers with disjoint file

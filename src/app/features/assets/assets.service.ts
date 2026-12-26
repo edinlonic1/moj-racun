@@ -9,6 +9,16 @@ import { monthCharge } from './assets.logic';
 
 export type PostResult = { ok: true; amount: number } | { ok: false; reason: 'future' | 'duplicate' | 'zero' };
 
+// shortcut: intangibles have no 01xx account in the simplified chart, booked with equipment until the chart is extended.
+const ASSET_ACCOUNT: Record<FixedAsset['category'], string> = {
+  buildings: '0220',
+  equipment: '0230',
+  intangible: '0230',
+  it: '0231',
+  vehicles: '0232',
+  furniture: '0233',
+};
+
 @Injectable({ providedIn: 'root' })
 export class AssetsService {
   private readonly store = inject(DemoStore);
@@ -23,6 +33,17 @@ export class AssetsService {
   add(a: Omit<FixedAsset, 'id' | 'status' | 'inventoryNo'>): FixedAsset {
     const asset: FixedAsset = { ...a, id: newId('fa'), inventoryNo: this.nextInventoryNo(), status: 'active' };
     this.store.update('fixedAssets', (l) => [...l, asset]);
+    // Acquisition entry, so later depreciation (C 0290) is offset by the asset's cost on the balance sheet.
+    this.accounting.postEntry({
+      clientId: asset.clientId,
+      date: asset.acquisitionDate,
+      description: `Nabavka OS ${asset.inventoryNo} – ${asset.name}`,
+      source: { type: 'manual' },
+      lines: [
+        { accountCode: ASSET_ACCOUNT[asset.category], debit: asset.cost, credit: 0, description: asset.name },
+        { accountCode: '4320', debit: 0, credit: asset.cost, description: asset.name },
+      ],
+    });
     this.workflow.audit('asset.add', asset.inventoryNo);
     return asset;
   }
@@ -35,7 +56,7 @@ export class AssetsService {
   isPosted(clientId: string, ym: string): boolean {
     return this.store
       .state()
-      .journalEntries.some((e) => e.clientId === clientId && e.source.type === 'depreciation' && e.source.id === ym && e.status !== 'reversed');
+      .journalEntries.some((e) => e.clientId === clientId && e.source.type === 'depreciation' && e.source.id === ym && e.status !== 'reversed' && !e.reversalOfId);
   }
 
   /** Posts D 5400 / C 0290 for all active assets of the client; one posting per client and month. */

@@ -259,7 +259,11 @@ export class UsersTab {
       danger: true,
     });
     if (!ok) return;
-    this.store.update('employees', (l) => l.filter((x) => x.id !== e.id));
+    // Remove the login too, so the demo role switcher no longer offers the person.
+    this.store.patch((st) => ({
+      employees: st.employees.filter((x) => x.id !== e.id),
+      users: st.users.filter((u) => u.employeeId !== e.id),
+    }));
     this.workflow.audit('user.deactivate', e.name);
     this.toast.success('settings.users.deactivated', { name: e.name });
   }

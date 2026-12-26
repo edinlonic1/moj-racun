@@ -19,7 +19,9 @@ export class TasksService {
   private readonly toast = inject(ToastService);
   private readonly i18n = inject(I18nService);
 
-  readonly today = today();
+  get today(): string {
+    return today();
+  }
   readonly scope = signal<'my' | 'team'>('team');
   readonly clientId = signal('');
   readonly assigneeId = signal('');

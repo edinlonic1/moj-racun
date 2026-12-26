@@ -138,6 +138,13 @@ export class DocUploadModal {
     const ids: string[] = [];
     const done = new Set<number>();
     this.timer = setInterval(() => {
+      // Closed mid-upload (Esc/backdrop): stop, so a reopened modal never shares this timer's indices.
+      if (!this.open()) {
+        if (this.timer) clearInterval(this.timer);
+        this.timer = null;
+        this.running.set(false);
+        return;
+      }
       this.items.update((l) =>
         l.map((it, i) => ({ ...it, progress: Math.min(100, it.progress + 9 + ((i * 7) % 11)) })),
       );

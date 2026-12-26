@@ -216,6 +216,8 @@ body {
   }
 
   .table {
+    /* containing block for sr-only cells, so they stay clipped by the overflow-x-auto wrapper */
+    position: relative;
     @apply w-full text-[13px] border-collapse;
   }
   .table th {

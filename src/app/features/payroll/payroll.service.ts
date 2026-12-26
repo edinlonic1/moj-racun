@@ -63,7 +63,7 @@ export class PayrollService {
     const run = this.store.state().payrollRuns.find((r) => r.id === id);
     if (!run || run.status !== 'approved') return false;
     const already = this.store.state().journalEntries.some(
-      (e) => e.source.type === 'payroll' && e.source.id === id && e.status !== 'reversed',
+      (e) => e.source.type === 'payroll' && e.source.id === id && e.status !== 'reversed' && !e.reversalOfId,
     );
     if (!already) {
       const date = [lastDayOf(run.period), today()].sort()[0];

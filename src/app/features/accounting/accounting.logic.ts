@@ -1,4 +1,5 @@
 import { AccountTotals, posted, turnover } from '../../core/data/ledger';
+export { nextEntryNumber } from '../../core/data/ledger';
 import { addDays } from '../../core/data/dates';
 import { Account, Cents, IsoDate, JournalEntry, JournalLine } from '../../core/data/models';
 
@@ -48,22 +49,6 @@ export function validateEntry(
   const t = lineTotals(lines);
   if (t.difference !== 0 || t.debit === 0) errors.add('unbalanced');
   return [...errors];
-}
-
-/** NK-YYYY-#### : next free sequence per client and year. */
-export function nextEntryNumber(
-  entries: readonly Pick<JournalEntry, 'clientId' | 'number'>[],
-  clientId: string,
-  year: string,
-): string {
-  const prefix = `NK-${year}-`;
-  let max = 0;
-  for (const e of entries) {
-    if (e.clientId === clientId && e.number.startsWith(prefix)) {
-      max = Math.max(max, Number(e.number.slice(prefix.length)) || 0);
-    }
-  }
-  return `${prefix}${String(max + 1).padStart(4, '0')}`;
 }
 
 /** Storno: same lines with debit/credit swapped, posted, linked to the original. */
