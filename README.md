@@ -48,4 +48,5 @@ Reset everything: avatar menu → *Resetuj demo podatke* (or Settings → Demo d
 - `DEMO_SCENARIOS.md` – the guided demo flows
 - `IMPLEMENTATION_STATUS.md` – status per module, verification results, known limitations, next steps
 - `docs/compliance/SECURITY_AND_DATA_PROTECTION.md` – data protection (BiH law 12/25, GDPR), threat model, legal safeguards, security roadmap
+- `docs/plans/PRODUCTION_PLAN.md` – production architecture, users/invitations, data import service, documents, mobile, effort estimate
 - `PROJECT_PLAN.md` – goals, phases, risks

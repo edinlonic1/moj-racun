@@ -29,8 +29,8 @@ const COLORS = ['#0f766e', '#7c3aed', '#b45309', '#be185d', '#1d4ed8', '#047857'
     <section class="card">
       <div class="card-header gap-3 flex-wrap">
         <h2 class="card-title">{{ 'settings.users.title' | t }}</h2>
-        <div class="flex items-center gap-2 ml-auto">
-          <app-search-input class="w-56" [placeholder]="'common.search' | t" [value]="table.query()" (valueChange)="table.setQuery($event)" />
+        <div class="flex items-center gap-2 ml-auto w-full sm:w-auto">
+          <app-search-input class="min-w-0 flex-1 sm:flex-none sm:w-56" [placeholder]="'common.search' | t" [value]="table.query()" (valueChange)="table.setQuery($event)" />
           <button type="button" class="btn btn-primary" [disabled]="!canManage()" (click)="openInvite()">
             <app-icon name="user-plus" [size]="15" /> {{ 'settings.users.invite' | t }}
           </button>

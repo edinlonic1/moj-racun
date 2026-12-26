@@ -47,7 +47,8 @@
     "hint": "PDF, images, Excel – multiple files at once",
     "note": "Files are kept in the browser only (demo). Purchase invoices automatically go through simulated OCR.",
     "start": "Upload ({n})",
-    "done": "Documents uploaded: {n}"
+    "done": "Documents uploaded: {n}",
+    "camera": "Photograph a document"
   },
   "detail": {
     "metadata": "Document details",

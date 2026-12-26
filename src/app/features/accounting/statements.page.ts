@@ -67,10 +67,10 @@ type Tab = 'balance' | 'income' | 'cash' | 'summary';
 
         @switch (tab()) {
           @case ('balance') {
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 lg:gap-6 px-5 pb-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 lg:gap-6 px-5 pb-5 [&>*]:min-w-0">
               <div>
                 <h3 class="text-[13px] font-semibold mb-2">{{ 'accounting.st.assets' | t }}</h3>
-                <table class="table">
+                <div class="overflow-x-auto"><table class="table">
                   <thead><tr><th>{{ 'common.name' | t }}</th><th class="num">{{ 'accounting.st.current' | t }}</th>@if (compare()) {<th class="num">{{ 'accounting.st.previous' | t }}</th>}</tr></thead>
                   <tbody>
                     @for (r of assetRows(); track r.code) {
@@ -78,11 +78,11 @@ type Tab = 'balance' | 'income' | 'cash' | 'summary';
                     }
                   </tbody>
                   <tfoot><tr class="font-bold bg-surface-3"><td>{{ 'accounting.st.totalAssets' | t }}</td><td class="num">{{ bs().totalAssets | money }}</td>@if (compare()) {<td class="num">{{ bsPrev().totalAssets | money }}</td>}</tr></tfoot>
-                </table>
+                </table></div>
               </div>
               <div class="mt-6 lg:mt-0">
                 <h3 class="text-[13px] font-semibold mb-2">{{ 'accounting.st.equityLiabilities' | t }}</h3>
-                <table class="table">
+                <div class="overflow-x-auto"><table class="table">
                   <thead><tr><th>{{ 'common.name' | t }}</th><th class="num">{{ 'accounting.st.current' | t }}</th>@if (compare()) {<th class="num">{{ 'accounting.st.previous' | t }}</th>}</tr></thead>
                   <tbody>
                     @for (r of liabRows(); track r.code) {
@@ -92,7 +92,7 @@ type Tab = 'balance' | 'income' | 'cash' | 'summary';
                     <tr><td>{{ 'accounting.st.currentResult' | t }}</td><td class="num" [class.text-danger]="bs().currentResult < 0">{{ bs().currentResult | money }}</td>@if (compare()) {<td class="num text-muted">{{ bsPrev().currentResult | money }}</td>}</tr>
                   </tbody>
                   <tfoot><tr class="font-bold bg-surface-3"><td>{{ 'accounting.st.totalEquityLiabilities' | t }}</td><td class="num">{{ bs().totalEquityLiabilities | money }}</td>@if (compare()) {<td class="num">{{ bsPrev().totalEquityLiabilities | money }}</td>}</tr></tfoot>
-                </table>
+                </table></div>
               </div>
             </div>
             <div class="px-5 pb-5 text-[13px]">
@@ -105,7 +105,7 @@ type Tab = 'balance' | 'income' | 'cash' | 'summary';
           }
           @case ('income') {
             <div class="px-5 pb-5 overflow-x-auto">
-              <table class="table">
+              <div class="overflow-x-auto"><table class="table">
                 <thead><tr><th>{{ 'common.name' | t }}</th><th class="num">{{ 'accounting.st.current' | t }}</th>@if (compare()) {<th class="num">{{ 'accounting.st.previous' | t }}</th><th class="num">{{ 'accounting.st.change' | t }}</th>}</tr></thead>
                 <tbody>
                   <tr class="bg-surface-2 font-semibold"><td colspan="4">{{ 'accounting.st.revenue' | t }}</td></tr>
@@ -122,12 +122,12 @@ type Tab = 'balance' | 'income' | 'cash' | 'summary';
                 <tfoot>
                   <tr class="font-bold bg-surface-3"><td>{{ (is().profit >= 0 ? 'accounting.st.profit' : 'accounting.st.loss') | t }}</td><td class="num" [class.text-danger]="is().profit < 0">{{ is().profit | money }}</td>@if (compare()) {<td class="num">{{ isPrev().profit | money }}</td><td class="num">{{ pct(is().profit, isPrev().profit) }}</td>}</tr>
                 </tfoot>
-              </table>
+              </table></div>
             </div>
           }
           @case ('cash') {
             <div class="px-5 pb-5 overflow-x-auto">
-              <table class="table">
+              <div class="overflow-x-auto"><table class="table">
                 <thead><tr><th>{{ 'common.name' | t }}</th><th class="num">{{ 'accounting.st.inflow' | t }}</th><th class="num">{{ 'accounting.st.outflow' | t }}</th><th class="num">{{ 'accounting.st.net' | t }}</th>@if (compare()) {<th class="num">{{ 'accounting.st.previous' | t }}</th>}</tr></thead>
                 <tbody>
                   <tr class="bg-surface-2 font-medium"><td [attr.colspan]="compare() ? 5 : 4">{{ 'accounting.st.cashOpening' | t }}: <span class="tabular">{{ cf().opening | money }}</span></td></tr>
@@ -145,13 +145,13 @@ type Tab = 'balance' | 'income' | 'cash' | 'summary';
                   <tr class="font-bold bg-surface-3"><td colspan="3">{{ 'accounting.st.netChange' | t }}</td><td class="num">{{ cf().net | money }}</td>@if (compare()) {<td class="num">{{ cfPrev().net | money }}</td>}</tr>
                   <tr class="font-bold"><td colspan="3">{{ 'accounting.st.cashClosing' | t }}</td><td class="num">{{ cf().closing | money }}</td>@if (compare()) {<td class="num">{{ cfPrev().closing | money }}</td>}</tr>
                 </tfoot>
-              </table>
+              </table></div>
               <p class="mt-3 text-xs text-muted">{{ 'accounting.st.cashNote' | t }}</p>
             </div>
           }
           @default {
             <div class="px-5 pb-5 overflow-x-auto">
-              <table class="table">
+              <div class="overflow-x-auto"><table class="table">
                 <thead><tr><th>{{ 'accounting.tb.class' | t }}</th><th class="num">{{ 'accounting.tb.turnover' | t }} {{ 'common.debit' | t }}</th><th class="num">{{ 'accounting.tb.turnover' | t }} {{ 'common.credit' | t }}</th><th class="num">{{ 'accounting.closing' | t }} {{ 'common.debit' | t }}</th><th class="num">{{ 'accounting.closing' | t }} {{ 'common.credit' | t }}</th></tr></thead>
                 <tbody>
                   @for (c of summary(); track c.cls) {
@@ -159,7 +159,7 @@ type Tab = 'balance' | 'income' | 'cash' | 'summary';
                   }
                 </tbody>
                 <tfoot><tr class="font-bold bg-surface-3"><td>{{ 'accounting.tb.grandTotal' | t }}</td><td class="num">{{ sumAll().turnDebit | money }}</td><td class="num">{{ sumAll().turnCredit | money }}</td><td class="num">{{ sumAll().closeDebit | money }}</td><td class="num">{{ sumAll().closeCredit | money }}</td></tr></tfoot>
-              </table>
+              </table></div>
             </div>
           }
         }

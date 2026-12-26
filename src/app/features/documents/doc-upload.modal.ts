@@ -49,6 +49,11 @@ interface Pending {
         <span class="text-xs text-muted">{{ 'documents.upload.hint' | t }}</span>
         <input type="file" multiple class="sr-only" (change)="onPick($event)" />
       </label>
+      <!-- Phones: open the camera directly to photograph a paper document. -->
+      <label class="btn btn-secondary w-full h-11 mt-3 cursor-pointer sm:hidden">
+        <app-icon name="smartphone" /> {{ 'documents.upload.camera' | t }}
+        <input type="file" accept="image/*" capture="environment" class="sr-only" (change)="onPick($event)" />
+      </label>
 
       @if (items().length) {
         <ul class="mt-4 space-y-2">

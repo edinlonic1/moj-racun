@@ -891,7 +891,8 @@
       "hint": "PDF, slike, Excel – više datoteka odjednom",
       "note": "Datoteke se čuvaju samo u pregledniku (demo). Ulazne fakture automatski prolaze simuliranu OCR obradu.",
       "start": "Učitaj ({n})",
-      "done": "Učitano dokumenata: {n}"
+      "done": "Učitano dokumenata: {n}",
+      "camera": "Fotografiši dokument"
     },
     "detail": {
       "metadata": "Podaci o dokumentu",
