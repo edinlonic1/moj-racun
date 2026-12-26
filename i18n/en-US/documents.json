@@ -19,7 +19,7 @@
   "emptyHint": "Upload your first document or change the filters.",
   "ocrRunning": "OCR in progress…",
   "ocrRunningShort": "OCR running",
-  "ocrSimulated": "OCR is simulated in this demo – data is generated from the file name. In production an external OCR service does this.",
+  "ocrSimulated": "Extracted data is a suggestion – check every field before approving. (Demo: OCR is simulated from the file name.)",
   "noInlinePreview": "Preview is not available for this file type – download the document.",
   "processingNow": "{n} in OCR processing",
   "queueEmpty": "The review queue is empty",

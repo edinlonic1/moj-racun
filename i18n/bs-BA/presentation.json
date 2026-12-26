@@ -1,6 +1,8 @@
 {
   "title": "Demo vodič",
   "subtitle": "Vođeni prikaz za klijente i partnere",
+  "roadmap": "Prikaži module iz plana razvoja",
+  "roadmapHint": "Plate, osnovna sredstva, poticaji, AI asistent i integracije – planirano za kasnije verzije.",
   "minimize": "Sakrij panel",
   "language": "Jezik",
   "reset": "Reset podataka",

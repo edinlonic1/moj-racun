@@ -65,7 +65,7 @@
   "error": "Something went wrong. Please try again.",
   "simulated": "Simulated",
   "simulatedNotice": "Simulated functionality in the demo – no real connection to an external system.",
-  "demoCalcNotice": "Demo calculation – not legally validated.",
+  "demoCalcNotice": "Working calculation – you check and confirm the result.",
   "thisMonth": "This month",
   "lastMonth": "Last month",
   "last3Months": "Last 3 months",

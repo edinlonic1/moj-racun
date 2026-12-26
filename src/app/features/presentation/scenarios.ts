@@ -43,6 +43,8 @@ export interface Scenario {
   id: number;
   audience: Audience;
   icon: string;
+  /** Uses modules planned for later versions; listed only while the demo shows the roadmap. */
+  roadmap?: boolean;
   steps: ScenarioStep[];
 }
 
@@ -113,6 +115,7 @@ export const SCENARIOS: Scenario[] = [
     id: 4,
     audience: 'staff',
     icon: 'gift',
+    roadmap: true,
     steps: [
       { route: at('/grants') },
       { route: at('/grants') },
@@ -127,6 +130,7 @@ export const SCENARIOS: Scenario[] = [
     id: 5,
     audience: 'staff',
     icon: 'plug',
+    roadmap: true,
     steps: [
       {
         role: 'u-owner',
@@ -189,6 +193,7 @@ export const SCENARIOS: Scenario[] = [
     id: 9,
     audience: 'client',
     icon: 'gift',
+    roadmap: true,
     steps: [
       { role: 'u-client', route: at('/portal/grants') },
       {

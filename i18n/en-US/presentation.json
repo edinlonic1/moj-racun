@@ -1,6 +1,8 @@
 {
   "title": "Guided demo",
   "subtitle": "Guided tour for clients and partners",
+  "roadmap": "Show roadmap modules",
+  "roadmapHint": "Payroll, fixed assets, grants, AI assistant and integrations – planned for later versions.",
   "minimize": "Hide panel",
   "language": "Language",
   "reset": "Reset data",

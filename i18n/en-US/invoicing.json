@@ -35,7 +35,8 @@
   },
   "sales": {
     "title": "Sales invoices",
-    "subtitle": "Invoices issued to clients' customers: issue, payment and reversal."
+    "subtitle": "Invoices issued to clients' customers: issue, payment and reversal.",
+    "fiscalNotice": "Record of sales invoices for bookkeeping. It does not replace a fiscal device or an e-invoicing system."
   },
   "purchases": {
     "title": "Purchase invoices",

@@ -2,7 +2,7 @@
   "vat": {
     "title": "VAT return",
     "subtitle": "VAT liability per client and month with a reconciliation check against the general ledger.",
-    "legalNotice": "Demo calculation – this is not a legally validated tax return. Field numbers are illustrative and electronic submission to the tax authority (UIO) is not connected.",
+    "legalNotice": "Working calculation from the entries you made. Check it before filing – MojRačun does not file returns or give tax advice. Field numbers are illustrative.",
     "period": "VAT period (month)",
     "dueDate": "Filing deadline",
     "invoices": "invoices",
@@ -70,6 +70,7 @@
   "calendar": {
     "title": "Tax calendar",
     "subtitle": "All client tax deadlines in one place – with overdue warnings.",
+    "reminderNotice": "Deadlines are reminders for your office. Check them against current regulations – the accountant stays responsible for deadlines and filings.",
     "list": "List",
     "month": "Month",
     "search": "Client, period, obligation…",

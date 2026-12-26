@@ -129,3 +129,17 @@ export function planIncludes(plan: PlanId, feature: Feature): boolean {
   const min = FEATURE_MIN_PLAN[feature];
   return !min || PLAN_ORDER.indexOf(plan) >= PLAN_ORDER.indexOf(min);
 }
+
+// ---------- Pilot edition (low legal risk) ----------
+
+/**
+ * Modules planned for later versions. The pilot edition is a helper for the accountant:
+ * documents, bookkeeping the accountant enters and confirms, reminders. Modules that compute
+ * legally binding figures, hold sensitive personal data, store third-party credentials or give
+ * advice stay hidden unless the demo shows the roadmap. See docs/plans/PRODUCTION_PLAN.md.
+ */
+export const ROADMAP_FEATURES: readonly Feature[] = ['payroll', 'assets', 'grants', 'assistant', 'integrations'];
+
+export function isRoadmap(feature: Feature): boolean {
+  return ROADMAP_FEATURES.includes(feature);
+}

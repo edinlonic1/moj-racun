@@ -65,7 +65,7 @@
   "error": "Došlo je do greške. Pokušajte ponovo.",
   "simulated": "Simulirano",
   "simulatedNotice": "Simulirana funkcionalnost u demo verziji – nema stvarne veze sa vanjskim sistemom.",
-  "demoCalcNotice": "Demo kalkulacija – nije zakonski validirana.",
+  "demoCalcNotice": "Radni obračun – vi provjeravate i potvrđujete rezultat.",
   "thisMonth": "Ovaj mjesec",
   "lastMonth": "Prošli mjesec",
   "last3Months": "Zadnja 3 mjeseca",

@@ -6,7 +6,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { I18N_PIPES } from '../../core/i18n/pipes';
 import { ConfirmService, ToastService } from '../../core/ui/ui.services';
 import { IconComponent } from '../../shared/ui/icon';
-import { EmptyStateComponent, KpiComponent, ModalComponent, PageHeaderComponent } from '../../shared/ui/primitives';
+import { EmptyStateComponent, KpiComponent, ModalComponent, NoticeComponent, PageHeaderComponent } from '../../shared/ui/primitives';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 import { PaginationComponent, SearchInputComponent, SortHeaderComponent, createTable } from '../../shared/ui/table';
 import { TaxService } from './tax.service';
@@ -26,7 +26,7 @@ interface Row {
 
 @Component({
   selector: 'app-tax-calendar-page',
-  imports: [...I18N_PIPES, PageHeaderComponent, KpiComponent, EmptyStateComponent, ModalComponent, IconComponent, StatusBadgeComponent, PaginationComponent, SearchInputComponent, SortHeaderComponent],
+  imports: [...I18N_PIPES, PageHeaderComponent, NoticeComponent, KpiComponent, EmptyStateComponent, ModalComponent, IconComponent, StatusBadgeComponent, PaginationComponent, SearchInputComponent, SortHeaderComponent],
   template: `
     <div class="page">
       <app-page-header [title]="'tax.calendar.title' | t" [subtitle]="'tax.calendar.subtitle' | t">
@@ -35,6 +35,7 @@ interface Row {
           <button type="button" class="tab" [class.active]="view() === 'calendar'" (click)="view.set('calendar')"><app-icon name="calendar-days" [size]="14" /> {{ 'tax.calendar.month' | t }}</button>
         </div>
       </app-page-header>
+      <div class="mb-4"><app-notice tone="info">{{ 'tax.calendar.reminderNotice' | t }}</app-notice></div>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
         @for (s of statuses; track s) {

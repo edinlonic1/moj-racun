@@ -48,7 +48,7 @@ async function fresh(browser, lang = 'bs-BA', userId = 'u-owner') {
     ([lang, userId]) => {
       localStorage.clear();
       localStorage.setItem('mojracun.lang', lang);
-      localStorage.setItem('mojracun.session', JSON.stringify({ userId, officeId: 'o1' }));
+      localStorage.setItem('mojracun.session', JSON.stringify({ userId, officeId: 'o1', roadmap: true }));
     },
     [lang, userId],
   );
@@ -117,7 +117,7 @@ scenarios[2] = async ({ page }) => {
   await page.goto(BASE + '/documents');
   await page.getByRole('button', { name: 'Učitaj dokument' }).first().click();
   await page.selectOption('#up-client', { label: 'Una Trade d.o.o.' });
-  await page.locator('app-doc-upload-modal input[type=file]').setInputFiles({
+  await page.locator('app-doc-upload-modal input[type=file][multiple]').setInputFiles({
     name: 'racun-hifa-test.jpg',
     mimeType: 'image/jpeg',
     buffer: Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4, 0xff, 0xd9]),

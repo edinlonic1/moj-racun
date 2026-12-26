@@ -8,5 +8,12 @@
   "demoNote": "Demo: plan changes are simulated, no payment is processed.",
   "sidebarPlan": "{plan} plan",
   "sidebarLocked": "{n} modules in higher plans",
-  "sidebarAll": "All modules included"
+  "sidebarAll": "All modules included",
+  "soon": "coming later",
+  "roadmap": {
+    "title": "The “{module}” module is coming in a later version",
+    "text": "The first version of MojRačun is a helper for the accountant: documents, clients, entries you enter and confirm, bank statements and reminders. This module is planned for a later version.",
+    "preview": "Show the roadmap in the demo",
+    "demoNote": "Demo: you can also turn the roadmap on in the Demo guide."
+  }
 }

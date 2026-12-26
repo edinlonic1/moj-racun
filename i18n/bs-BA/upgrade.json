@@ -8,5 +8,12 @@
   "demoNote": "Demo: promjena paketa je simulirana, plaćanje se ne obrađuje.",
   "sidebarPlan": "Paket {plan}",
   "sidebarLocked": "{n} modula u višim paketima",
-  "sidebarAll": "Svi moduli uključeni"
+  "sidebarAll": "Svi moduli uključeni",
+  "soon": "uskoro",
+  "roadmap": {
+    "title": "Modul „{module}“ dolazi u kasnijoj verziji",
+    "text": "Prva verzija MojRačuna je pomoćnik računovođi: dokumenti, klijenti, knjiženja koja vi unosite i potvrđujete, izvodi i podsjetnici. Ovaj modul planiramo u narednim verzijama.",
+    "preview": "Prikaži plan razvoja u demu",
+    "demoNote": "Demo: plan razvoja možete uključiti i u Demo vodiču."
+  }
 }

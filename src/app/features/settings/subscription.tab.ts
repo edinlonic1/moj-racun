@@ -77,7 +77,7 @@ interface Meter {
             <li class="flex gap-2"><app-icon name="database" [size]="14" class="mt-0.5 text-subtle" /> {{ limitText(id, 'storageMb') }}</li>
             <li class="flex gap-2"><app-icon name="sparkles" [size]="14" class="mt-0.5 text-subtle" /> {{ limitText(id, 'aiCredits') }} {{ 'settings.sub.meter.ai' | t | lowercase }}</li>
             @for (f of plans[id].features; track f) {
-              <li class="flex gap-2"><app-icon name="check" [size]="14" class="mt-0.5 text-success" /> {{ 'settings.plan.feature.' + f | t }}</li>
+              <li class="flex gap-2"><app-icon name="check" [size]="14" class="mt-0.5 text-success" /> <span>{{ 'settings.plan.feature.' + f | t }}@if (!session.inEdition($any(f))) { <span class="badge badge-neutral ml-1">{{ 'upgrade.soon' | t }}</span> }</span></li>
             }
           </ul>
           <button type="button" class="btn mt-5" [class]="id === office().plan ? 'btn-secondary' : 'btn-primary'"
@@ -122,7 +122,7 @@ interface Meter {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SubscriptionTab {
-  private readonly session = inject(SessionService);
+  protected readonly session = inject(SessionService);
   private readonly data = inject(ScopedData);
   private readonly store = inject(DemoStore);
   private readonly toast = inject(ToastService);

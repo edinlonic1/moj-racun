@@ -19,7 +19,7 @@
   "emptyHint": "Učitajte prvi dokument ili promijenite filtere.",
   "ocrRunning": "OCR u toku…",
   "ocrRunningShort": "OCR u toku",
-  "ocrSimulated": "OCR je simuliran u demo verziji – podaci se generišu iz naziva datoteke. U produkciji OCR vrši vanjska usluga.",
+  "ocrSimulated": "Očitani podaci su prijedlog – provjerite svako polje prije odobrenja. (Demo: OCR je simuliran iz naziva datoteke.)",
   "noInlinePreview": "Pregled ovog tipa datoteke nije dostupan – preuzmite dokument.",
   "processingNow": "{n} u OCR obradi",
   "queueEmpty": "Red za pregled je prazan",

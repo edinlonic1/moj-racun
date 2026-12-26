@@ -125,7 +125,7 @@
     "title": "Financial statements",
     "subtitle": "Balance sheet, income statement and cash flow derived from posted entries.",
     "demoTitle": "Demo reports.",
-    "demoText": "Reports are informative and not legally validated; do not use for filing with authorities.",
+    "demoText": "Working reports from your entries. Check them before submitting – MojRačun does not submit them to authorities.",
     "demoShort": "DEMO – not legally validated",
     "printPdf": "Print / PDF",
     "compare": "Compare with previous period",

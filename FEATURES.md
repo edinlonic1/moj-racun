@@ -31,6 +31,13 @@ Legend: **Real** = works fully inside the POC · **Simulated** = realistic behav
 | Client portal | Mobile-friendly: home, documents & upload, requests, invoices, messages, deadlines, grants, profile | Real |
 | Presentation mode | 6 guided scenarios with step panel and one-click reset | Real |
 
+## Pilot edition (default) and roadmap
+The app is positioned as a helper for the accountant: they enter, check and confirm; MojRačun organises and reminds.
+Payroll, fixed assets, MojPoticaj grants, AI assistant and integrations are **roadmap modules**, hidden by default
+(`ROADMAP_FEATURES` in `core/auth/permissions.ts`). A direct link shows a "coming in a later version" page; plan cards mark
+them "coming later". Demo guide → "Show roadmap modules" turns them on (and their scenarios 4, 5 and 9). Calculation
+screens say the accountant checks and files; sales invoices say they are records, not fiscal invoices.
+
 ## Subscription tiers (enforced in the app)
 Modules are gated by the office's plan (`FEATURE_MIN_PLAN` in `core/auth/permissions.ts`), on top of role permissions.
 Locked modules are hidden from the menu; a direct link opens an upgrade page; the sidebar shows the plan and how many modules

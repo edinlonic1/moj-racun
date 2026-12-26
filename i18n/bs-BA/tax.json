@@ -2,7 +2,7 @@
   "vat": {
     "title": "PDV prijava",
     "subtitle": "Obračun obaveze za PDV po klijentu i mjesecu s kontrolom usklađenosti sa glavnom knjigom.",
-    "legalNotice": "Demo kalkulacija – ovo nije zakonski validirana poreska prijava. Brojevi polja su ilustrativni, a elektronsko podnošenje prema UIO nije povezano.",
+    "legalNotice": "Radni obračun iz knjiženja koja ste vi unijeli. Provjerite ga prije prijave – MojRačun ne podnosi prijave i ne daje poreske savjete. Brojevi polja su ilustrativni.",
     "period": "PDV period (mjesec)",
     "dueDate": "Rok za podnošenje",
     "invoices": "faktura",
@@ -70,6 +70,7 @@
   "calendar": {
     "title": "Poreski kalendar",
     "subtitle": "Svi poreski rokovi klijenata na jednom mjestu – s upozorenjima o prekoračenju.",
+    "reminderNotice": "Rokovi su podsjetnici za vaš ured. Provjerite ih prema važećim propisima – odgovornost za rokove i prijave ostaje na računovođi.",
     "list": "Lista",
     "month": "Mjesec",
     "search": "Klijent, period, obaveza…",

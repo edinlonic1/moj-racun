@@ -10,6 +10,13 @@ We hold an accounting office's entire client book: ledgers, bank transactions, i
 are also bound by professional and tax secrecy, so a breach at our end becomes their regulatory problem and their client
 relationships. The biggest risks are a **cross-tenant leak** and **account takeover**, not an exotic attack.
 
+### Scope decision: helper, not decision-maker
+The pilot edition leaves out the modules with the highest legal risk: payroll (binding calculations, JMBG, health data),
+filing or submitting anything to authorities, fiscal invoicing, bank connections and payments, stored third-party
+credentials, the AI chat assistant and grant eligibility advice. Calculations that remain (PDV worksheet, statements) are
+labelled as working tools from the accountant's own entries; OCR results are suggestions the accountant confirms; deadlines
+are reminders the office confirms. Details: `docs/plans/PRODUCTION_PLAN.md` section 0.
+
 ## 2. Legal landscape
 
 | Area | What applies | What it means for us |

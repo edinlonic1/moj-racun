@@ -35,7 +35,8 @@
   },
   "sales": {
     "title": "Izlazne fakture",
-    "subtitle": "Fakture izdate kupcima klijenata: izdavanje, naplata i storno."
+    "subtitle": "Fakture izdate kupcima klijenata: izdavanje, naplata i storno.",
+    "fiscalNotice": "Evidencija izlaznih faktura za knjigovodstvo. Ne zamjenjuje fiskalni uređaj niti sistem e-fakturisanja."
   },
   "purchases": {
     "title": "Ulazne fakture",

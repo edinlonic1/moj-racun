@@ -4,6 +4,30 @@ Scope: everything the demo shows, built on a real backend, database and security
 organisations are set up, the data-import service, and documents (upload, view, edit, print).
 Security requirements: `docs/compliance/SECURITY_AND_DATA_PROTECTION.md`.
 
+## 0. Product principle and pilot edition (decided 26.12.2026)
+
+**MojRačun is a helper for the accountant, not a replacement.** We make uploading, organising and finding things faster;
+the accountant enters, checks and confirms. Where we calculate (PDV worksheet, trial balance, statements), it is a working
+tool built from the accountant's own entries, and the accountant decides what is filed. We do not file returns, issue
+fiscal invoices, move money or give tax, payroll or grant advice. This keeps our legal exposure low while the
+time savings (documents, client chasing, reconciliation, reminders) stay.
+
+| In the pilot edition | Later versions (roadmap) | Why later |
+| --- | --- | --- |
+| Clients, client portal, invitations | Payroll & HR | Binding calculations, JMBG and sick-leave (health) data |
+| Documents: upload, phone scan, OCR as a suggestion the accountant confirms | Fixed assets | Another calculation we would own; not needed on day one |
+| Bookkeeping the accountant enters and posts; ledger, trial balance, working statements | MojPoticaj grants | Eligibility advice → liability if wrong |
+| Sales/purchase invoices as **records** (not fiscal invoices) | AI assistant (chat) | Answers read as advice; data sent to an AI provider |
+| Bank statement import (file upload), reconciliation suggestions | Integrations hub | Stores third-party credentials |
+| PDV working calculation, deadline reminders (office confirms dates) | E-filing, fiscal e-invoicing, live bank APIs | Official submissions and payments |
+| Tasks, calendar, reports, assisted import approved by the office | | |
+
+In the demo this is the default: roadmap modules are hidden (`ROADMAP_FEATURES` in `core/auth/permissions.ts`), a direct
+link explains they come later, and the Demo guide has a "Show roadmap modules" switch for pitching the vision.
+
+Open question for a lawyer before the pilot: whether recording sales invoices in our software falls under the FBiH
+fiscalisation law (Sl. novine FBiH 9/26) requirements for software. If yes, sales invoices move to the roadmap too.
+
 ## 1. Target architecture (short)
 
 | Layer | Choice | Why |
@@ -135,6 +159,8 @@ open invoices, staff, client workers for payroll, fixed assets register, histori
 
 ## 6. Estimate
 
+The table below is the **full v1.0** (every demo module). The pilot edition from section 0 is at the end of this section.
+
 ### Assumptions
 - **Team**: 2 backend (.NET), 1.5 frontend (Angular), 0.5 QA/DevOps, you as product owner, plus external lawyer and pen
   tester.
@@ -181,6 +207,13 @@ open invoices, staff, client workers for payroll, fixed assets register, histori
 
 Smaller team: 2 developers using AI-assisted development → pilot in about 6 months, v1.0 in about 11–12 months.
 Legal review, pen test and bank partnerships take calendar time regardless of team size, so start them early.
+
+### Pilot edition only (section 0 scope)
+Drops payroll (5), fixed assets (2), MojPoticaj (2), AI assistant (3), integrations hub (5) and most of billing/platform
+admin (3), and shrinks invoicing and tax to records and working calculations (−3): ≈ 77 pw, **≈ 95 pw with
+contingency** at the full-team process above. A **lean first release** cuts further: phone photo upload instead of
+multi-page scan → PDF, one bank statement format, no automation engine or realtime notifications, manual billing, and
+smaller frontend/QA packages: **≈ 25–35 pw**. These are judgement-based estimates, not a task-level breakdown.
 
 ### Outside the estimate (third parties)
 - Live bank APIs (PSD2-style): depends on each bank's offer and contracts.

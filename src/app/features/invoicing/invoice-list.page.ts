@@ -11,7 +11,7 @@ import { ScopedData } from '../../core/data/scoped-data';
 import { I18N_PIPES } from '../../core/i18n/pipes';
 import { ConfirmService, ToastService } from '../../core/ui/ui.services';
 import { IconComponent } from '../../shared/ui/icon';
-import { DrawerComponent, EmptyStateComponent, ModalComponent, PageHeaderComponent } from '../../shared/ui/primitives';
+import { DrawerComponent, EmptyStateComponent, ModalComponent, NoticeComponent, PageHeaderComponent } from '../../shared/ui/primitives';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 import {
   PaginationComponent,
@@ -36,6 +36,7 @@ const STATUSES: InvoiceStatus[] = ['draft', 'issued', 'partially_paid', 'paid', 
     ReactiveFormsModule,
     RouterLink,
     PageHeaderComponent,
+    NoticeComponent,
     EmptyStateComponent,
     DrawerComponent,
     ModalComponent,
@@ -60,6 +61,9 @@ const STATUSES: InvoiceStatus[] = ['draft', 'issued', 'partially_paid', 'paid', 
           <app-icon name="plus" [size]="15" />{{ (kind() === 'sales' ? 'invoicing.editor.newSales' : 'invoicing.editor.newPurchase') | t }}
         </button>
       </app-page-header>
+      @if (kind() === 'sales') {
+        <div class="mb-4"><app-notice tone="info">{{ 'invoicing.sales.fiscalNotice' | t }}</app-notice></div>
+      }
 
       <div class="card mb-4">
         <div class="card-body pt-4 flex flex-wrap items-end gap-3">

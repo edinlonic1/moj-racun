@@ -21,7 +21,7 @@ async function ctxFor(browser, userId, lang, theme, width) {
         localStorage.clear();
         localStorage.setItem('mojracun.lang', lang);
         localStorage.setItem('mojracun.theme', theme);
-        localStorage.setItem('mojracun.session', JSON.stringify({ userId, officeId: 'o1' }));
+        localStorage.setItem('mojracun.session', JSON.stringify({ userId, officeId: 'o1', roadmap: true }));
       }
     },
     [userId, lang, theme],

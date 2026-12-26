@@ -26,16 +26,17 @@ Status date: 26.12.2026. POC, frontend only (Angular 22, localStorage persistenc
 | Settings | Done | |
 | Platform admin & subscriptions | Done (simulated billing) | Plan tiers gate modules (menu, routes, portal, widgets) |
 | Client portal | Done | Mobile-first, checked at 390 px |
-| Presentation mode | Done | 6 scenarios, reset |
+| Presentation mode | Done | 6 staff + 3 client scenarios, reset; roadmap switch |
+| Pilot edition | Done | Roadmap modules hidden by default; "accountant in charge" notices |
 
 ## Verification (run in this session)
 | Check | Command | Result |
 | --- | --- | --- |
-| Unit tests | `npm test` | 19 files, 84 tests passed |
+| Unit tests | `npm test` | 20 files, 85 tests passed |
 | Production build | `npm run build` | Success (initial bundle ≈ 507 kB; warning budget raised to 650 kB) |
 | i18n key parity | `npm run i18n` | bs-BA and en-US key sets identical (build fails otherwise) |
 | Route sweep | `node e2e/sweep.cjs` (every nav route + portal; bs/en × light/dark; 1280 px, portal also 390 px) | No console errors, no untranslated keys, no horizontal overflow; RBAC redirects correct |
-| Scenario E2E | `node e2e/scenarios.cjs` (needs dev server on :4300 and `NODE_PATH` pointing at global Playwright) | All 6 demo scenarios pass |
+| Scenario E2E | `node e2e/scenarios.cjs` (needs dev server on :4300 and `NODE_PATH` pointing at global Playwright; runs with roadmap on) | All 6 demo scenarios pass |
 
 ## Independent review (fixed)
 - Double approval of a document created duplicate invoices/entries → guarded in `WorkflowService` and review modal no longer resets after approval (regression test added).

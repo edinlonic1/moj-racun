@@ -67,6 +67,13 @@ const ROLES = [
                 }
               </div>
             </div>
+            <label class="flex items-start gap-2 cursor-pointer text-[12.5px]">
+              <input type="checkbox" class="mt-0.5 accent-[var(--accent)]" [checked]="session.showRoadmap()" (change)="session.setRoadmap($any($event.target).checked)" />
+              <span>
+                <span class="font-medium">{{ 'presentation.roadmap' | t }}</span>
+                <span class="block text-[11px] text-subtle">{{ 'presentation.roadmapHint' | t }}</span>
+              </span>
+            </label>
           </div>
 
           <!-- scenarios -->
@@ -143,7 +150,11 @@ export class PresentationPanelComponent {
   private readonly audience = computed<Audience>(() => (this.session.isClient() ? 'client' : 'staff'));
   /** Scenarios for the identity being presented; a running cross-role scenario stays listed while it hops into the portal. */
   protected readonly scenarios = computed(() =>
-    SCENARIOS.filter((s) => s.audience === this.audience() || s.id === this.pres.scenario()),
+    SCENARIOS.filter(
+      (s) =>
+        (s.audience === this.audience() && (!s.roadmap || this.session.showRoadmap())) ||
+        s.id === this.pres.scenario(),
+    ),
   );
   private readonly current = computed(() => SCENARIOS.find((s) => s.id === this.pres.scenario()) ?? null);
 

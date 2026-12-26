@@ -2,13 +2,15 @@ import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { DemoStore } from '../data/demo-store';
 import { Office, User } from '../data/models';
-import { Action, Feature, ROLE_ACTIONS, ROLE_SECTIONS, Section, isClientRole, planIncludes } from './permissions';
+import { Action, Feature, ROLE_ACTIONS, ROLE_SECTIONS, Section, isClientRole, isRoadmap, planIncludes } from './permissions';
 
 const KEY = 'mojracun.session';
 
 interface SessionPrefs {
   userId: string;
   officeId: string | null;
+  /** Demo only: show modules planned for later versions. */
+  roadmap?: boolean;
 }
 
 /**
@@ -70,9 +72,25 @@ export class SessionService {
     return ROLE_SECTIONS[this.role()].includes(section);
   }
 
-  /** Subscription check for the active office; the platform operator is never plan-limited. */
+  /** Demo switch: roadmap modules visible (otherwise the pilot edition scope applies). */
+  readonly showRoadmap = computed(() => !!this.prefs().roadmap);
+
+  setRoadmap(on: boolean): void {
+    this.prefs.update((p) => ({ ...p, roadmap: on }));
+    // Guards only run on navigation: leave a roadmap screen that just disappeared.
+    if (!on && this.router.url.split(/[/?#]/).some((seg) => isRoadmap(seg as Feature))) {
+      this.router.navigateByUrl(this.homeUrl());
+    }
+  }
+
+  /** Part of the shipped edition (pilot scope, or roadmap shown in the demo). */
+  inEdition(feature: Feature): boolean {
+    return !isRoadmap(feature) || this.showRoadmap();
+  }
+
+  /** Edition + subscription check for the active office; the platform operator is never plan-limited. */
   hasFeature(feature: Feature): boolean {
-    return this.isPlatformAdmin() || planIncludes(this.office().plan, feature);
+    return this.inEdition(feature) && (this.isPlatformAdmin() || planIncludes(this.office().plan, feature));
   }
 
   allowed(action: Action): boolean {
@@ -81,7 +99,7 @@ export class SessionService {
   }
 
   switchUser(userId: string): void {
-    this.prefs.set({ userId, officeId: null });
+    this.prefs.update((p) => ({ ...p, userId, officeId: null }));
     this.router.navigateByUrl(this.homeUrl());
   }
 
