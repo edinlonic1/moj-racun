@@ -1,0 +1,103 @@
+{
+  "industry": {
+    "trade": "Trade",
+    "construction": "Construction",
+    "food": "Food industry",
+    "energy": "Energy",
+    "consulting": "Consulting",
+    "it": "IT & software",
+    "agriculture": "Agriculture",
+    "tourism": "Tourism",
+    "manufacturing": "Manufacturing",
+    "transport": "Transport & logistics",
+    "healthcare": "Healthcare & services",
+    "wood": "Wood industry"
+  },
+  "legalForm": {
+    "doo": "LLC (d.o.o.)",
+    "dd": "JSC (d.d.)",
+    "sp": "Sole trader",
+    "obrt": "Craft",
+    "udruzenje": "Association",
+    "zadruga": "Cooperative"
+  },
+  "size": {
+    "micro": "Micro",
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large"
+  },
+  "service": {
+    "bookkeeping": "Bookkeeping",
+    "payroll": "Payroll",
+    "vat": "VAT",
+    "annual_statements": "Annual statements",
+    "consulting": "Consulting",
+    "grants": "Grants"
+  },
+  "docCategory": {
+    "purchase_invoice": "Purchase invoices",
+    "sales_invoice": "Sales invoices",
+    "bank_statement": "Bank statements",
+    "contract": "Contracts",
+    "payroll": "Payroll documents",
+    "tax": "Tax documents",
+    "registration": "Business registration",
+    "grant_application": "Grant applications",
+    "other": "Other documents"
+  },
+  "obligation": {
+    "pdv_return": "VAT return",
+    "mip_1023": "MIP-1023 (payroll taxes)",
+    "gip_1022": "GIP-1022 (annual payroll)",
+    "cit_return": "Corporate income tax",
+    "annual_statements": "Annual financial statements",
+    "statistics": "Statistics report"
+  },
+  "accountType": {
+    "asset": "Asset",
+    "liability": "Liability",
+    "equity": "Equity",
+    "revenue": "Revenue",
+    "expense": "Expense",
+    "off_balance": "Off-balance"
+  },
+  "grantCategory": {
+    "employment": "Employment",
+    "sme": "SME development",
+    "youth": "Youth",
+    "women": "Women entrepreneurship",
+    "energy": "Energy efficiency",
+    "digital": "Digital transformation",
+    "agriculture": "Agriculture",
+    "equipment": "Equipment",
+    "tourism": "Tourism",
+    "export": "Export"
+  },
+  "plan": {
+    "starter": "Starter",
+    "professional": "Professional",
+    "business": "Business",
+    "enterprise": "Enterprise"
+  },
+  "assetCategory": {
+    "buildings": "Buildings",
+    "vehicles": "Vehicles",
+    "equipment": "Equipment",
+    "it": "IT equipment",
+    "furniture": "Furniture",
+    "intangible": "Intangible assets"
+  },
+  "absenceType": {
+    "vacation": "Vacation",
+    "sick": "Sick leave",
+    "unpaid": "Unpaid leave",
+    "other": "Other"
+  },
+  "source": {
+    "office": "Office",
+    "portal": "Client portal",
+    "email": "E-mail",
+    "integration": "Integration"
+  }
+}

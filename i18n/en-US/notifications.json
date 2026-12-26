@@ -1,0 +1,17 @@
+{
+  "documentsAwaiting": "{count} documents awaiting review",
+  "integrationError": "Sync error: {name}",
+  "deadlineSoon": "{obligation} deadline in {days} days",
+  "grantMatched": "New grant for {client} ({match}% match)",
+  "taskAssigned": "Task assigned to you: {task}",
+  "requestFulfilled": "{client} uploaded: {title}",
+  "trialEnding": "Trial ends in {days} days",
+  "applicationUpdate": "Grant application updated: {grant}",
+  "portal": {
+    "grantSuggested": "Your accountant suggests a grant: {grant}",
+    "reportShared": "A report was shared with you: {report}",
+    "documentRequested": "Your accountant requests a document: {title}",
+    "applicationStatus": "Application “{grant}” status: {status}",
+    "invoiceIssued": "New invoice for accounting services"
+  }
+}

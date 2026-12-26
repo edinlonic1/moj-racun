@@ -1,0 +1,104 @@
+{
+  "client": {
+    "active": "Active",
+    "onboarding": "Onboarding",
+    "suspended": "Suspended",
+    "archived": "Archived"
+  },
+  "invoice": {
+    "draft": "Draft",
+    "issued": "Issued",
+    "partially_paid": "Partially paid",
+    "paid": "Paid",
+    "overdue": "Overdue",
+    "cancelled": "Cancelled"
+  },
+  "journal": {
+    "draft": "Draft",
+    "posted": "Posted",
+    "reversed": "Reversed"
+  },
+  "task": {
+    "new": "New",
+    "in_progress": "In Progress",
+    "waiting_client": "Waiting for Client",
+    "review": "Under Review",
+    "done": "Completed",
+    "overdue": "Overdue"
+  },
+  "priority": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "urgent": "Urgent"
+  },
+  "document": {
+    "uploaded": "Uploaded",
+    "processing": "Processing",
+    "review": "Needs review",
+    "approved": "Approved",
+    "archived": "Archived"
+  },
+  "deadline": {
+    "pending": "Pending",
+    "in_progress": "In progress",
+    "submitted": "Submitted",
+    "overdue": "Overdue"
+  },
+  "payroll": {
+    "draft": "Draft",
+    "calculated": "Calculated",
+    "approved": "Approved",
+    "paid": "Paid"
+  },
+  "transaction": {
+    "unmatched": "Unmatched",
+    "matched": "Matched",
+    "ignored": "Ignored"
+  },
+  "application": {
+    "interested": "Interested",
+    "eligibility": "Eligibility Review",
+    "preparing": "Preparing Documents",
+    "submitted": "Submitted",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "grant": {
+    "open": "Open",
+    "closing_soon": "Closing soon",
+    "closed": "Closed",
+    "upcoming": "Upcoming"
+  },
+  "connection": {
+    "available": "Available",
+    "connected": "Connected",
+    "not_connected": "Not Connected",
+    "requires_configuration": "Requires Configuration",
+    "error": "Error"
+  },
+  "subscription": {
+    "trial": "Trial",
+    "active": "Active",
+    "past_due": "Past due",
+    "cancelled": "Cancelled"
+  },
+  "request": {
+    "open": "Open",
+    "fulfilled": "Fulfilled"
+  },
+  "asset": {
+    "active": "In use",
+    "disposed": "Disposed"
+  },
+  "absence": {
+    "requested": "Requested",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "contract": {
+    "active": "Active",
+    "expired": "Expired",
+    "draft": "Draft"
+  }
+}

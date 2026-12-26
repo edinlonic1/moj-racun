@@ -1,0 +1,9 @@
+{
+  "platform_admin": "Platform Administrator",
+  "office_owner": "Accounting Firm Owner",
+  "senior_accountant": "Senior Accountant",
+  "accountant": "Accountant",
+  "assistant": "Office Assistant",
+  "client_owner": "Business Client Owner",
+  "client_employee": "Business Client Employee"
+}

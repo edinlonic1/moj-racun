@@ -1,0 +1,10 @@
+{
+  "created": "Zadatak kreiran",
+  "createdByAutomation": "Kreirano automatizacijom",
+  "statusChanged": "Status promijenjen: {status}",
+  "requestSent": "Zahtjev poslan klijentu",
+  "clientUploaded": "Klijent je dostavio dokument",
+  "documentApproved": "Dokument odobren i proknjižen kao nacrt",
+  "commented": "Dodan komentar",
+  "assigned": "Dodijeljeno: {name}"
+}

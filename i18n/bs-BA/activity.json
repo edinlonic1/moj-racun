@@ -1,0 +1,13 @@
+{
+  "invoice_received": "{client}: primljena ulazna faktura od {partner}",
+  "invoice_issued": "{client}: izdata faktura {number}",
+  "document_uploaded": "{client}: učitan dokument {name}",
+  "client_added": "Dodan novi klijent: {client}",
+  "task_completed": "{client}: završen zadatak „{task}”",
+  "grant_discovered": "{client}: pronađen poticaj „{grant}”",
+  "payment_received": "{client}: primljena uplata {amount}",
+  "deadline_approaching": "{client}: približava se rok za {obligation}",
+  "entry_posted": "{client}: proknjiženo {count} naloga",
+  "integration_synced": "{name}: sinhronizovano {count} stavki",
+  "request_fulfilled": "{client}: dostavljen traženi dokument „{title}”"
+}

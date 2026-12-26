@@ -1,0 +1,10 @@
+{
+  "created": "Task created",
+  "createdByAutomation": "Created by automation",
+  "statusChanged": "Status changed: {status}",
+  "requestSent": "Request sent to client",
+  "clientUploaded": "Client uploaded the document",
+  "documentApproved": "Document approved, draft entry created",
+  "commented": "Comment added",
+  "assigned": "Assigned to: {name}"
+}

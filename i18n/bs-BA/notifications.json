@@ -1,0 +1,17 @@
+{
+  "documentsAwaiting": "{count} dokumenta čekaju pregled",
+  "integrationError": "Greška u sinhronizaciji: {name}",
+  "deadlineSoon": "Rok za {obligation} ističe za {days} dana",
+  "grantMatched": "Novi poticaj za {client} ({match}% podudaranja)",
+  "taskAssigned": "Dodijeljen vam je zadatak: {task}",
+  "requestFulfilled": "{client} je dostavio: {title}",
+  "trialEnding": "Probni period ističe za {days} dana",
+  "applicationUpdate": "Prijava za poticaj ažurirana: {grant}",
+  "portal": {
+    "grantSuggested": "Vaš računovođa predlaže poticaj: {grant}",
+    "reportShared": "Podijeljen je izvještaj: {report}",
+    "documentRequested": "Računovođa traži dokument: {title}",
+    "applicationStatus": "Status prijave „{grant}”: {status}",
+    "invoiceIssued": "Nova faktura za računovodstvene usluge"
+  }
+}

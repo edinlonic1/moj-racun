@@ -1,1 +1,285 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+/* tone classes built dynamically in TS (KpiComponent, NoticeComponent, StatusBadge) */
+@source inline('{bg,text,border}-{success,warning,danger,info,accent}{,-soft,/25,/30}');
+@source inline('bg-surface-3 text-muted');
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens (light) ---------- */
+:root {
+  color-scheme: light;
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --brand: #0b1f44; /* deep navy */
+  --brand-2: #13306a;
+  --accent: #2557d6;
+  --accent-soft: #e8eefc;
+  --success: #15803d;
+  --success-soft: #e7f6ec;
+  --warning: #c2410c;
+  --warning-soft: #fdf0e6;
+  --danger: #b91c1c;
+  --danger-soft: #fdeaea;
+  --info: #0369a1;
+  --info-soft: #e5f3fb;
+  --ring: rgb(37 87 214 / 0.35);
+  /* chart series: validated categorical slots, fixed order (dataviz reference palette) */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --grid: #e9edf3;
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-lg: 0 10px 30px -10px rgb(15 23 42 / 0.25);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0a0f1c;
+  --surface: #111827;
+  --surface-2: #0f1626;
+  --surface-3: #1a2336;
+  --border: #1f2a40;
+  --border-strong: #2d3b57;
+  --text: #e6ebf5;
+  --muted: #a3aec4;
+  --subtle: #7d89a3;
+  --brand: #0b1f44;
+  --brand-2: #1b3a7a;
+  --accent: #5b8cff;
+  --accent-soft: #17264a;
+  --success: #34c46a;
+  --success-soft: #0f2a1b;
+  --warning: #f08a4b;
+  --warning-soft: #33200f;
+  --danger: #f06363;
+  --danger-soft: #3a1515;
+  --info: #4cb6ea;
+  --info-soft: #0c2836;
+  --ring: rgb(91 140 255 / 0.4);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  --grid: #1c2639;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 30px -10px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --shadow-card: var(--shadow);
+  --shadow-pop: var(--shadow-lg);
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  @apply bg-bg text-fg font-sans antialiased;
+  font-size: 14px;
+  font-feature-settings:
+    'cv11',
+    'ss01',
+    'tnum' 0;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+::selection {
+  background: var(--accent-soft);
+}
+
+/* ---------- Component primitives (use these classes in templates) ---------- */
+@layer components {
+  .card {
+    @apply bg-surface border border-line rounded-xl shadow-card;
+  }
+  .card-header {
+    @apply flex items-center justify-between gap-3 px-5 pt-4 pb-3;
+  }
+  .card-title {
+    @apply text-[13px] font-semibold text-fg tracking-tight;
+  }
+  .card-body {
+    @apply px-5 pb-5;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 h-9 px-3.5 rounded-lg text-[13px] font-medium whitespace-nowrap transition-colors select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-sm {
+    @apply h-8 px-2.5 text-xs;
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:brightness-110 shadow-sm;
+  }
+  .btn-secondary {
+    @apply bg-surface text-fg border border-line-strong hover:bg-surface-3;
+  }
+  .btn-ghost {
+    @apply text-muted hover:bg-surface-3 hover:text-fg;
+  }
+  .btn-danger {
+    @apply bg-danger text-white hover:brightness-110;
+  }
+  .btn-icon {
+    @apply inline-flex items-center justify-center size-9 rounded-lg text-muted hover:bg-surface-3 hover:text-fg transition-colors cursor-pointer;
+  }
+
+  .label {
+    @apply block text-xs font-medium text-muted mb-1.5;
+  }
+  .input,
+  .select,
+  .textarea {
+    @apply w-full h-9 px-3 rounded-lg border border-line-strong bg-surface text-[13px] text-fg placeholder:text-subtle outline-none transition focus:border-accent focus:ring-4 focus:ring-[var(--ring)];
+  }
+  .textarea {
+    @apply h-auto py-2 min-h-20;
+  }
+  .input.invalid,
+  .select.invalid,
+  .textarea.invalid {
+    @apply border-danger focus:ring-danger/20;
+  }
+  .field-error {
+    @apply mt-1 text-xs text-danger;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 h-5.5 px-2 rounded-md text-[11px] font-semibold whitespace-nowrap;
+  }
+  .badge-neutral {
+    @apply bg-surface-3 text-muted;
+  }
+  .badge-accent {
+    @apply bg-accent-soft text-accent;
+  }
+  .badge-success {
+    @apply bg-success-soft text-success;
+  }
+  .badge-warning {
+    @apply bg-warning-soft text-warning;
+  }
+  .badge-danger {
+    @apply bg-danger-soft text-danger;
+  }
+  .badge-info {
+    @apply bg-info-soft text-info;
+  }
+  .badge-demo {
+    @apply bg-warning-soft text-warning border border-warning/30 uppercase tracking-wide text-[10px];
+  }
+
+  .table {
+    @apply w-full text-[13px] border-collapse;
+  }
+  .table th {
+    @apply text-left text-[11px] font-semibold uppercase tracking-wide text-subtle bg-surface-2 px-4 py-2.5 border-b border-line whitespace-nowrap;
+  }
+  .table td {
+    @apply px-4 py-3 border-b border-line align-middle;
+  }
+  .table tbody tr {
+    @apply transition-colors;
+  }
+  .table tbody tr:hover {
+    @apply bg-surface-2;
+  }
+  .table .num {
+    @apply text-right tabular;
+  }
+
+  .tabs {
+    @apply flex items-center gap-1 border-b border-line overflow-x-auto;
+  }
+  .tab {
+    @apply relative h-10 px-3 text-[13px] font-medium text-muted hover:text-fg whitespace-nowrap cursor-pointer;
+  }
+  .tab.active {
+    @apply text-accent after:absolute after:inset-x-2 after:-bottom-px after:h-0.5 after:bg-accent after:rounded-full;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-line-strong text-xs font-medium text-muted hover:bg-surface-3 cursor-pointer;
+  }
+  .chip.active {
+    @apply bg-accent-soft border-accent/40 text-accent;
+  }
+
+  .page {
+    @apply px-6 py-6 max-w-[1600px] mx-auto w-full;
+  }
+  .muted {
+    @apply text-muted;
+  }
+  .kbd {
+    @apply inline-flex items-center h-5 px-1.5 rounded border border-line-strong bg-surface-2 text-[10px] font-semibold text-subtle;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-in {
+  animation: fade-in 0.18s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

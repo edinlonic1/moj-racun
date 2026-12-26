@@ -1,0 +1,428 @@
+{
+  "activity": {
+    "invoice_received": "{client}: purchase invoice received from {partner}",
+    "invoice_issued": "{client}: invoice {number} issued",
+    "document_uploaded": "{client}: document {name} uploaded",
+    "client_added": "New client added: {client}",
+    "task_completed": "{client}: task “{task}” completed",
+    "grant_discovered": "{client}: grant “{grant}” discovered",
+    "payment_received": "{client}: payment of {amount} received",
+    "deadline_approaching": "{client}: {obligation} deadline approaching",
+    "entry_posted": "{client}: {count} entries posted",
+    "integration_synced": "{name}: {count} items synchronized",
+    "request_fulfilled": "{client}: requested document “{title}” delivered"
+  },
+  "brand": {
+    "name": "MojRačun",
+    "tagline": "Your Business. Under Control.",
+    "demoData": "Fictional demo data"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "edit": "Edit",
+    "delete": "Delete",
+    "add": "Add",
+    "create": "Create",
+    "back": "Back",
+    "search": "Search",
+    "filter": "Filter",
+    "filters": "Filters",
+    "clearFilters": "Clear filters",
+    "all": "All",
+    "allClients": "All clients",
+    "allEmployees": "All employees",
+    "status": "Status",
+    "actions": "Actions",
+    "details": "Details",
+    "view": "View",
+    "open": "Open",
+    "download": "Download",
+    "export": "Export",
+    "exportCsv": "Export CSV",
+    "exportPdf": "Export PDF",
+    "print": "Print",
+    "upload": "Upload",
+    "archive": "Archive",
+    "restore": "Restore",
+    "name": "Name",
+    "date": "Date",
+    "amount": "Amount",
+    "total": "Total",
+    "client": "Client",
+    "employee": "Employee",
+    "description": "Description",
+    "type": "Type",
+    "category": "Category",
+    "period": "Period",
+    "from": "From",
+    "to": "To",
+    "yes": "Yes",
+    "no": "No",
+    "loading": "Loading…",
+    "noData": "No data",
+    "noResults": "No results match your criteria.",
+    "showingOf": "Showing {from}–{to} of {total}",
+    "previous": "Previous",
+    "next": "Next",
+    "justNow": "just now",
+    "minutesAgo": "{n} min ago",
+    "hoursAgo": "{n} h ago",
+    "daysAgo": "{n} d ago",
+    "comingSoon": "Coming soon",
+    "comingSoonText": "This module is planned for the next development phase.",
+    "required": "Required field",
+    "invalidEmail": "Invalid e-mail address",
+    "invalidAmount": "Invalid amount",
+    "invalidJib": "JIB must have 13 digits",
+    "minLength": "At least {n} characters",
+    "saved": "Changes saved.",
+    "created": "Created successfully.",
+    "deleted": "Deleted.",
+    "error": "Something went wrong. Please try again.",
+    "simulated": "Simulated",
+    "simulatedNotice": "Simulated functionality in the demo – no real connection to an external system.",
+    "demoCalcNotice": "Demo calculation – not legally validated.",
+    "thisMonth": "This month",
+    "lastMonth": "Last month",
+    "last3Months": "Last 3 months",
+    "last6Months": "Last 6 months",
+    "thisYear": "This year",
+    "today": "Today",
+    "days": "days",
+    "viewAll": "View all",
+    "more": "More",
+    "debit": "Debit",
+    "credit": "Credit",
+    "balance": "Balance",
+    "currency": "Currency",
+    "notes": "Notes",
+    "select": "Select…",
+    "assignee": "Assignee",
+    "dueDate": "Due date",
+    "priority": "Priority",
+    "email": "E-mail",
+    "phone": "Phone"
+  },
+  "enums": {
+    "industry": {
+      "trade": "Trade",
+      "construction": "Construction",
+      "food": "Food industry",
+      "energy": "Energy",
+      "consulting": "Consulting",
+      "it": "IT & software",
+      "agriculture": "Agriculture",
+      "tourism": "Tourism",
+      "manufacturing": "Manufacturing",
+      "transport": "Transport & logistics",
+      "healthcare": "Healthcare & services",
+      "wood": "Wood industry"
+    },
+    "legalForm": {
+      "doo": "LLC (d.o.o.)",
+      "dd": "JSC (d.d.)",
+      "sp": "Sole trader",
+      "obrt": "Craft",
+      "udruzenje": "Association",
+      "zadruga": "Cooperative"
+    },
+    "size": {
+      "micro": "Micro",
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "service": {
+      "bookkeeping": "Bookkeeping",
+      "payroll": "Payroll",
+      "vat": "VAT",
+      "annual_statements": "Annual statements",
+      "consulting": "Consulting",
+      "grants": "Grants"
+    },
+    "docCategory": {
+      "purchase_invoice": "Purchase invoices",
+      "sales_invoice": "Sales invoices",
+      "bank_statement": "Bank statements",
+      "contract": "Contracts",
+      "payroll": "Payroll documents",
+      "tax": "Tax documents",
+      "registration": "Business registration",
+      "grant_application": "Grant applications",
+      "other": "Other documents"
+    },
+    "obligation": {
+      "pdv_return": "VAT return",
+      "mip_1023": "MIP-1023 (payroll taxes)",
+      "gip_1022": "GIP-1022 (annual payroll)",
+      "cit_return": "Corporate income tax",
+      "annual_statements": "Annual financial statements",
+      "statistics": "Statistics report"
+    },
+    "accountType": {
+      "asset": "Asset",
+      "liability": "Liability",
+      "equity": "Equity",
+      "revenue": "Revenue",
+      "expense": "Expense",
+      "off_balance": "Off-balance"
+    },
+    "grantCategory": {
+      "employment": "Employment",
+      "sme": "SME development",
+      "youth": "Youth",
+      "women": "Women entrepreneurship",
+      "energy": "Energy efficiency",
+      "digital": "Digital transformation",
+      "agriculture": "Agriculture",
+      "equipment": "Equipment",
+      "tourism": "Tourism",
+      "export": "Export"
+    },
+    "plan": {
+      "starter": "Starter",
+      "professional": "Professional",
+      "business": "Business",
+      "enterprise": "Enterprise"
+    },
+    "assetCategory": {
+      "buildings": "Buildings",
+      "vehicles": "Vehicles",
+      "equipment": "Equipment",
+      "it": "IT equipment",
+      "furniture": "Furniture",
+      "intangible": "Intangible assets"
+    },
+    "absenceType": {
+      "vacation": "Vacation",
+      "sick": "Sick leave",
+      "unpaid": "Unpaid leave",
+      "other": "Other"
+    },
+    "source": {
+      "office": "Office",
+      "portal": "Client portal",
+      "email": "E-mail",
+      "integration": "Integration"
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "clients": "Clients",
+    "accounting": "Accounting",
+    "generalLedger": "General Ledger",
+    "journalEntries": "Journal Entries",
+    "chartOfAccounts": "Chart of Accounts",
+    "trialBalance": "Trial Balance",
+    "financialStatements": "Financial Statements",
+    "invoicing": "Sales & Invoicing",
+    "salesInvoices": "Sales Invoices",
+    "purchaseInvoices": "Purchase Invoices",
+    "customers": "Customers",
+    "suppliers": "Suppliers",
+    "banking": "Banking & Cash",
+    "bankAccounts": "Bank Accounts",
+    "transactions": "Transactions",
+    "reconciliation": "Reconciliation",
+    "cashRegister": "Cash Register",
+    "tax": "Tax & Compliance",
+    "vat": "VAT / PDV",
+    "taxCalendar": "Tax Calendar",
+    "taxReports": "Tax Reports",
+    "payroll": "Payroll & HR",
+    "employees": "Employees",
+    "payrollRuns": "Payroll",
+    "absences": "Absences",
+    "assets": "Fixed Assets",
+    "documents": "Documents",
+    "tasks": "Tasks & Workflow",
+    "calendar": "Calendar",
+    "grants": "Grants",
+    "assistant": "AI Assistant",
+    "integrations": "Integrations",
+    "reports": "Reports & Analytics",
+    "settings": "Settings",
+    "admin": "Platform Admin"
+  },
+  "notifications": {
+    "documentsAwaiting": "{count} documents awaiting review",
+    "integrationError": "Sync error: {name}",
+    "deadlineSoon": "{obligation} deadline in {days} days",
+    "grantMatched": "New grant for {client} ({match}% match)",
+    "taskAssigned": "Task assigned to you: {task}",
+    "requestFulfilled": "{client} uploaded: {title}",
+    "trialEnding": "Trial ends in {days} days",
+    "applicationUpdate": "Grant application updated: {grant}",
+    "portal": {
+      "grantSuggested": "Your accountant suggests a grant: {grant}",
+      "reportShared": "A report was shared with you: {report}",
+      "documentRequested": "Your accountant requests a document: {title}",
+      "applicationStatus": "Application “{grant}” status: {status}",
+      "invoiceIssued": "New invoice for accounting services"
+    }
+  },
+  "portalNav": {
+    "home": "Home",
+    "requests": "Requests",
+    "documents": "Documents",
+    "invoices": "Invoices",
+    "reports": "Reports",
+    "grants": "Grants",
+    "messages": "Messages",
+    "profile": "Company"
+  },
+  "roles": {
+    "platform_admin": "Platform Administrator",
+    "office_owner": "Accounting Firm Owner",
+    "senior_accountant": "Senior Accountant",
+    "accountant": "Accountant",
+    "assistant": "Office Assistant",
+    "client_owner": "Business Client Owner",
+    "client_employee": "Business Client Employee"
+  },
+  "shell": {
+    "mainNav": "Main navigation",
+    "collapse": "Collapse menu",
+    "openMenu": "Open menu",
+    "search": "Global search",
+    "searchPlaceholder": "Search clients, invoices, documents…",
+    "noResults": "No results.",
+    "pages": "Pages",
+    "navigate": "navigate",
+    "open": "open",
+    "organizations": "Accounting offices",
+    "presentationMode": "Presentation",
+    "exitPresentation": "Exit presentation",
+    "language": "Language",
+    "toggleTheme": "Light/dark theme",
+    "notifications": "Notifications",
+    "markAllRead": "Mark all as read",
+    "noNotifications": "No new notifications.",
+    "userMenu": "User menu",
+    "demoRole": "Demo role",
+    "resetDemo": "Reset demo data",
+    "resetTitle": "Reset demo data?",
+    "resetMessage": "All changes made in the demo will be discarded and the data restored to its initial state.",
+    "resetConfirm": "Reset",
+    "resetDone": "Demo data restored.",
+    "switchedRole": "You are now signed in as {name}.",
+    "switchedOffice": "Active office: {name}"
+  },
+  "status": {
+    "client": {
+      "active": "Active",
+      "onboarding": "Onboarding",
+      "suspended": "Suspended",
+      "archived": "Archived"
+    },
+    "invoice": {
+      "draft": "Draft",
+      "issued": "Issued",
+      "partially_paid": "Partially paid",
+      "paid": "Paid",
+      "overdue": "Overdue",
+      "cancelled": "Cancelled"
+    },
+    "journal": {
+      "draft": "Draft",
+      "posted": "Posted",
+      "reversed": "Reversed"
+    },
+    "task": {
+      "new": "New",
+      "in_progress": "In Progress",
+      "waiting_client": "Waiting for Client",
+      "review": "Under Review",
+      "done": "Completed",
+      "overdue": "Overdue"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "urgent": "Urgent"
+    },
+    "document": {
+      "uploaded": "Uploaded",
+      "processing": "Processing",
+      "review": "Needs review",
+      "approved": "Approved",
+      "archived": "Archived"
+    },
+    "deadline": {
+      "pending": "Pending",
+      "in_progress": "In progress",
+      "submitted": "Submitted",
+      "overdue": "Overdue"
+    },
+    "payroll": {
+      "draft": "Draft",
+      "calculated": "Calculated",
+      "approved": "Approved",
+      "paid": "Paid"
+    },
+    "transaction": {
+      "unmatched": "Unmatched",
+      "matched": "Matched",
+      "ignored": "Ignored"
+    },
+    "application": {
+      "interested": "Interested",
+      "eligibility": "Eligibility Review",
+      "preparing": "Preparing Documents",
+      "submitted": "Submitted",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "grant": {
+      "open": "Open",
+      "closing_soon": "Closing soon",
+      "closed": "Closed",
+      "upcoming": "Upcoming"
+    },
+    "connection": {
+      "available": "Available",
+      "connected": "Connected",
+      "not_connected": "Not Connected",
+      "requires_configuration": "Requires Configuration",
+      "error": "Error"
+    },
+    "subscription": {
+      "trial": "Trial",
+      "active": "Active",
+      "past_due": "Past due",
+      "cancelled": "Cancelled"
+    },
+    "request": {
+      "open": "Open",
+      "fulfilled": "Fulfilled"
+    },
+    "asset": {
+      "active": "In use",
+      "disposed": "Disposed"
+    },
+    "absence": {
+      "requested": "Requested",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "contract": {
+      "active": "Active",
+      "expired": "Expired",
+      "draft": "Draft"
+    }
+  },
+  "taskHistory": {
+    "created": "Task created",
+    "createdByAutomation": "Created by automation",
+    "statusChanged": "Status changed: {status}",
+    "requestSent": "Request sent to client",
+    "clientUploaded": "Client uploaded the document",
+    "documentApproved": "Document approved, draft entry created",
+    "commented": "Comment added",
+    "assigned": "Assigned to: {name}"
+  }
+}

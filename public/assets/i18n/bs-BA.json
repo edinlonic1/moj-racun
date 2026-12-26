@@ -1,0 +1,428 @@
+{
+  "activity": {
+    "invoice_received": "{client}: primljena ulazna faktura od {partner}",
+    "invoice_issued": "{client}: izdata faktura {number}",
+    "document_uploaded": "{client}: učitan dokument {name}",
+    "client_added": "Dodan novi klijent: {client}",
+    "task_completed": "{client}: završen zadatak „{task}”",
+    "grant_discovered": "{client}: pronađen poticaj „{grant}”",
+    "payment_received": "{client}: primljena uplata {amount}",
+    "deadline_approaching": "{client}: približava se rok za {obligation}",
+    "entry_posted": "{client}: proknjiženo {count} naloga",
+    "integration_synced": "{name}: sinhronizovano {count} stavki",
+    "request_fulfilled": "{client}: dostavljen traženi dokument „{title}”"
+  },
+  "brand": {
+    "name": "MojRačun",
+    "tagline": "Vaše poslovanje. Pod kontrolom.",
+    "demoData": "Fiktivni demo podaci"
+  },
+  "common": {
+    "save": "Sačuvaj",
+    "cancel": "Odustani",
+    "confirm": "Potvrdi",
+    "close": "Zatvori",
+    "edit": "Uredi",
+    "delete": "Obriši",
+    "add": "Dodaj",
+    "create": "Kreiraj",
+    "back": "Nazad",
+    "search": "Pretraga",
+    "filter": "Filter",
+    "filters": "Filteri",
+    "clearFilters": "Očisti filtere",
+    "all": "Sve",
+    "allClients": "Svi klijenti",
+    "allEmployees": "Svi zaposleni",
+    "status": "Status",
+    "actions": "Akcije",
+    "details": "Detalji",
+    "view": "Pregled",
+    "open": "Otvori",
+    "download": "Preuzmi",
+    "export": "Izvoz",
+    "exportCsv": "Izvoz CSV",
+    "exportPdf": "Izvoz PDF",
+    "print": "Štampaj",
+    "upload": "Učitaj",
+    "archive": "Arhiviraj",
+    "restore": "Vrati",
+    "name": "Naziv",
+    "date": "Datum",
+    "amount": "Iznos",
+    "total": "Ukupno",
+    "client": "Klijent",
+    "employee": "Zaposleni",
+    "description": "Opis",
+    "type": "Vrsta",
+    "category": "Kategorija",
+    "period": "Period",
+    "from": "Od",
+    "to": "Do",
+    "yes": "Da",
+    "no": "Ne",
+    "loading": "Učitavanje…",
+    "noData": "Nema podataka",
+    "noResults": "Nema rezultata za zadane kriterije.",
+    "showingOf": "Prikazano {from}–{to} od {total}",
+    "previous": "Prethodna",
+    "next": "Sljedeća",
+    "justNow": "upravo sada",
+    "minutesAgo": "prije {n} min",
+    "hoursAgo": "prije {n} h",
+    "daysAgo": "prije {n} d",
+    "comingSoon": "Uskoro",
+    "comingSoonText": "Ovaj modul je planiran za sljedeću fazu razvoja.",
+    "required": "Obavezno polje",
+    "invalidEmail": "Neispravna e-mail adresa",
+    "invalidAmount": "Neispravan iznos",
+    "invalidJib": "JIB mora imati 13 cifara",
+    "minLength": "Najmanje {n} znakova",
+    "saved": "Promjene su sačuvane.",
+    "created": "Uspješno kreirano.",
+    "deleted": "Obrisano.",
+    "error": "Došlo je do greške. Pokušajte ponovo.",
+    "simulated": "Simulirano",
+    "simulatedNotice": "Simulirana funkcionalnost u demo verziji – nema stvarne veze sa vanjskim sistemom.",
+    "demoCalcNotice": "Demo kalkulacija – nije zakonski validirana.",
+    "thisMonth": "Ovaj mjesec",
+    "lastMonth": "Prošli mjesec",
+    "last3Months": "Zadnja 3 mjeseca",
+    "last6Months": "Zadnjih 6 mjeseci",
+    "thisYear": "Ova godina",
+    "today": "Danas",
+    "days": "dana",
+    "viewAll": "Prikaži sve",
+    "more": "Više",
+    "debit": "Duguje",
+    "credit": "Potražuje",
+    "balance": "Saldo",
+    "currency": "Valuta",
+    "notes": "Napomena",
+    "select": "Odaberite…",
+    "assignee": "Odgovorna osoba",
+    "dueDate": "Rok",
+    "priority": "Prioritet",
+    "email": "E-mail",
+    "phone": "Telefon"
+  },
+  "enums": {
+    "industry": {
+      "trade": "Trgovina",
+      "construction": "Građevinarstvo",
+      "food": "Prehrambena industrija",
+      "energy": "Energetika",
+      "consulting": "Konsalting",
+      "it": "IT i softver",
+      "agriculture": "Poljoprivreda",
+      "tourism": "Turizam",
+      "manufacturing": "Proizvodnja",
+      "transport": "Transport i logistika",
+      "healthcare": "Zdravstvo i usluge",
+      "wood": "Drvna industrija"
+    },
+    "legalForm": {
+      "doo": "d.o.o.",
+      "dd": "d.d.",
+      "sp": "Samostalni poduzetnik",
+      "obrt": "Obrt",
+      "udruzenje": "Udruženje",
+      "zadruga": "Zadruga"
+    },
+    "size": {
+      "micro": "Mikro",
+      "small": "Malo",
+      "medium": "Srednje",
+      "large": "Veliko"
+    },
+    "service": {
+      "bookkeeping": "Knjigovodstvo",
+      "payroll": "Obračun plata",
+      "vat": "PDV",
+      "annual_statements": "Godišnji izvještaji",
+      "consulting": "Savjetovanje",
+      "grants": "Poticaji"
+    },
+    "docCategory": {
+      "purchase_invoice": "Ulazne fakture",
+      "sales_invoice": "Izlazne fakture",
+      "bank_statement": "Izvodi banke",
+      "contract": "Ugovori",
+      "payroll": "Dokumenti o platama",
+      "tax": "Poreski dokumenti",
+      "registration": "Registracija firme",
+      "grant_application": "Prijave za poticaje",
+      "other": "Ostali dokumenti"
+    },
+    "obligation": {
+      "pdv_return": "PDV prijava",
+      "mip_1023": "MIP-1023 (porez i doprinosi)",
+      "gip_1022": "GIP-1022 (godišnja prijava)",
+      "cit_return": "Porez na dobit",
+      "annual_statements": "Godišnji finansijski izvještaji",
+      "statistics": "Statistički izvještaj"
+    },
+    "accountType": {
+      "asset": "Aktiva",
+      "liability": "Obaveze",
+      "equity": "Kapital",
+      "revenue": "Prihodi",
+      "expense": "Rashodi",
+      "off_balance": "Vanbilansno"
+    },
+    "grantCategory": {
+      "employment": "Zapošljavanje",
+      "sme": "Razvoj MSP",
+      "youth": "Mladi poduzetnici",
+      "women": "Žensko poduzetništvo",
+      "energy": "Energetska efikasnost",
+      "digital": "Digitalizacija",
+      "agriculture": "Poljoprivreda",
+      "equipment": "Modernizacija opreme",
+      "tourism": "Turizam",
+      "export": "Izvoz"
+    },
+    "plan": {
+      "starter": "Starter",
+      "professional": "Professional",
+      "business": "Business",
+      "enterprise": "Enterprise"
+    },
+    "assetCategory": {
+      "buildings": "Građevinski objekti",
+      "vehicles": "Vozila",
+      "equipment": "Oprema",
+      "it": "IT oprema",
+      "furniture": "Namještaj",
+      "intangible": "Nematerijalna sredstva"
+    },
+    "absenceType": {
+      "vacation": "Godišnji odmor",
+      "sick": "Bolovanje",
+      "unpaid": "Neplaćeno odsustvo",
+      "other": "Ostalo"
+    },
+    "source": {
+      "office": "Ured",
+      "portal": "Klijentski portal",
+      "email": "E-mail",
+      "integration": "Integracija"
+    }
+  },
+  "nav": {
+    "dashboard": "Kontrolna tabla",
+    "clients": "Klijenti",
+    "accounting": "Računovodstvo",
+    "generalLedger": "Glavna knjiga",
+    "journalEntries": "Nalozi za knjiženje",
+    "chartOfAccounts": "Kontni plan",
+    "trialBalance": "Bruto bilans",
+    "financialStatements": "Finansijski izvještaji",
+    "invoicing": "Prodaja i fakturisanje",
+    "salesInvoices": "Izlazne fakture",
+    "purchaseInvoices": "Ulazne fakture",
+    "customers": "Kupci",
+    "suppliers": "Dobavljači",
+    "banking": "Banka i blagajna",
+    "bankAccounts": "Bankovni računi",
+    "transactions": "Transakcije",
+    "reconciliation": "Usaglašavanje",
+    "cashRegister": "Blagajna",
+    "tax": "Porezi i usklađenost",
+    "vat": "PDV",
+    "taxCalendar": "Poreski kalendar",
+    "taxReports": "Poreski izvještaji",
+    "payroll": "Plate i kadrovi",
+    "employees": "Zaposleni",
+    "payrollRuns": "Obračun plata",
+    "absences": "Odsustva",
+    "assets": "Stalna sredstva",
+    "documents": "Dokumenti",
+    "tasks": "Zadaci i tokovi",
+    "calendar": "Kalendar",
+    "grants": "Poticaji",
+    "assistant": "AI asistent",
+    "integrations": "Integracije",
+    "reports": "Izvještaji i analitika",
+    "settings": "Postavke",
+    "admin": "Administracija platforme"
+  },
+  "notifications": {
+    "documentsAwaiting": "{count} dokumenta čekaju pregled",
+    "integrationError": "Greška u sinhronizaciji: {name}",
+    "deadlineSoon": "Rok za {obligation} ističe za {days} dana",
+    "grantMatched": "Novi poticaj za {client} ({match}% podudaranja)",
+    "taskAssigned": "Dodijeljen vam je zadatak: {task}",
+    "requestFulfilled": "{client} je dostavio: {title}",
+    "trialEnding": "Probni period ističe za {days} dana",
+    "applicationUpdate": "Prijava za poticaj ažurirana: {grant}",
+    "portal": {
+      "grantSuggested": "Vaš računovođa predlaže poticaj: {grant}",
+      "reportShared": "Podijeljen je izvještaj: {report}",
+      "documentRequested": "Računovođa traži dokument: {title}",
+      "applicationStatus": "Status prijave „{grant}”: {status}",
+      "invoiceIssued": "Nova faktura za računovodstvene usluge"
+    }
+  },
+  "portalNav": {
+    "home": "Početna",
+    "requests": "Zahtjevi",
+    "documents": "Dokumenti",
+    "invoices": "Fakture",
+    "reports": "Izvještaji",
+    "grants": "Poticaji",
+    "messages": "Poruke",
+    "profile": "Firma"
+  },
+  "roles": {
+    "platform_admin": "Administrator platforme",
+    "office_owner": "Vlasnik ureda",
+    "senior_accountant": "Viši računovođa",
+    "accountant": "Računovođa",
+    "assistant": "Administrativni asistent",
+    "client_owner": "Vlasnik firme (klijent)",
+    "client_employee": "Zaposleni klijenta"
+  },
+  "shell": {
+    "mainNav": "Glavna navigacija",
+    "collapse": "Skupi meni",
+    "openMenu": "Otvori meni",
+    "search": "Globalna pretraga",
+    "searchPlaceholder": "Pretražite klijente, fakture, dokumente…",
+    "noResults": "Nema rezultata.",
+    "pages": "Stranice",
+    "navigate": "kretanje",
+    "open": "otvori",
+    "organizations": "Računovodstveni uredi",
+    "presentationMode": "Prezentacija",
+    "exitPresentation": "Izađi iz prezentacije",
+    "language": "Jezik",
+    "toggleTheme": "Svijetla/tamna tema",
+    "notifications": "Obavijesti",
+    "markAllRead": "Označi sve kao pročitano",
+    "noNotifications": "Nema novih obavijesti.",
+    "userMenu": "Korisnički meni",
+    "demoRole": "Demo uloga",
+    "resetDemo": "Resetuj demo podatke",
+    "resetTitle": "Resetovati demo podatke?",
+    "resetMessage": "Sve promjene napravljene u demo verziji bit će izbrisane i podaci vraćeni na početno stanje.",
+    "resetConfirm": "Resetuj",
+    "resetDone": "Demo podaci su vraćeni na početno stanje.",
+    "switchedRole": "Prijavljeni ste kao {name}.",
+    "switchedOffice": "Aktivni ured: {name}"
+  },
+  "status": {
+    "client": {
+      "active": "Aktivan",
+      "onboarding": "U uvođenju",
+      "suspended": "Suspendovan",
+      "archived": "Arhiviran"
+    },
+    "invoice": {
+      "draft": "Nacrt",
+      "issued": "Izdata",
+      "partially_paid": "Djelimično plaćena",
+      "paid": "Plaćena",
+      "overdue": "Dospjela",
+      "cancelled": "Stornirana"
+    },
+    "journal": {
+      "draft": "Nacrt",
+      "posted": "Proknjiženo",
+      "reversed": "Stornirano"
+    },
+    "task": {
+      "new": "Novo",
+      "in_progress": "U toku",
+      "waiting_client": "Čeka klijenta",
+      "review": "Na pregledu",
+      "done": "Završeno",
+      "overdue": "Kasni"
+    },
+    "priority": {
+      "low": "Nizak",
+      "medium": "Srednji",
+      "high": "Visok",
+      "urgent": "Hitno"
+    },
+    "document": {
+      "uploaded": "Učitan",
+      "processing": "OCR obrada",
+      "review": "Čeka pregled",
+      "approved": "Odobren",
+      "archived": "Arhiviran"
+    },
+    "deadline": {
+      "pending": "Na čekanju",
+      "in_progress": "U pripremi",
+      "submitted": "Predano",
+      "overdue": "Prekoračen rok"
+    },
+    "payroll": {
+      "draft": "Nacrt",
+      "calculated": "Obračunato",
+      "approved": "Odobreno",
+      "paid": "Isplaćeno"
+    },
+    "transaction": {
+      "unmatched": "Neupareno",
+      "matched": "Upareno",
+      "ignored": "Zanemareno"
+    },
+    "application": {
+      "interested": "Zainteresovan",
+      "eligibility": "Provjera uslova",
+      "preparing": "Priprema dokumentacije",
+      "submitted": "Predano",
+      "approved": "Odobreno",
+      "rejected": "Odbijeno"
+    },
+    "grant": {
+      "open": "Otvoren",
+      "closing_soon": "Uskoro ističe",
+      "closed": "Zatvoren",
+      "upcoming": "Najavljen"
+    },
+    "connection": {
+      "available": "Dostupno",
+      "connected": "Povezano",
+      "not_connected": "Nije povezano",
+      "requires_configuration": "Potrebna konfiguracija",
+      "error": "Greška"
+    },
+    "subscription": {
+      "trial": "Probni period",
+      "active": "Aktivna",
+      "past_due": "Kasni plaćanje",
+      "cancelled": "Otkazana"
+    },
+    "request": {
+      "open": "Otvoren",
+      "fulfilled": "Ispunjen"
+    },
+    "asset": {
+      "active": "U upotrebi",
+      "disposed": "Otpisano"
+    },
+    "absence": {
+      "requested": "Zatraženo",
+      "approved": "Odobreno",
+      "rejected": "Odbijeno"
+    },
+    "contract": {
+      "active": "Aktivan",
+      "expired": "Istekao",
+      "draft": "Nacrt"
+    }
+  },
+  "taskHistory": {
+    "created": "Zadatak kreiran",
+    "createdByAutomation": "Kreirano automatizacijom",
+    "statusChanged": "Status promijenjen: {status}",
+    "requestSent": "Zahtjev poslan klijentu",
+    "clientUploaded": "Klijent je dostavio dokument",
+    "documentApproved": "Dokument odobren i proknjižen kao nacrt",
+    "commented": "Dodan komentar",
+    "assigned": "Dodijeljeno: {name}"
+  }
+}

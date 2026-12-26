@@ -1,0 +1,96 @@
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { DemoStore } from '../data/demo-store';
+import { Office, User } from '../data/models';
+import { Action, ROLE_ACTIONS, ROLE_SECTIONS, Section, isClientRole } from './permissions';
+
+const KEY = 'mojracun.session';
+
+interface SessionPrefs {
+  userId: string;
+  officeId: string | null;
+}
+
+/**
+ * Simulated authentication: the demo role switcher picks a seeded user.
+ * Production: replace with real auth (OIDC) and enforce everything here again on the server.
+ */
+@Injectable({ providedIn: 'root' })
+export class SessionService {
+  private readonly store = inject(DemoStore);
+  private readonly router = inject(Router);
+  private readonly prefs = signal<SessionPrefs>(this.load());
+
+  readonly user = computed<User>(() => {
+    const users = this.store.state().users;
+    return (
+      users.find((u) => u.id === this.prefs().userId) ?? users.find((u) => u.id === 'u-owner')!
+    );
+  });
+  readonly role = computed(() => this.user().role);
+  readonly isClient = computed(() => isClientRole(this.role()));
+  readonly isPlatformAdmin = computed(() => this.role() === 'platform_admin');
+
+  /** Offices the current user may switch between. */
+  readonly offices = computed<Office[]>(() => {
+    const u = this.user();
+    const all = this.store.state().offices;
+    if (u.role === 'platform_admin') return all;
+    if (u.clientId) {
+      const client = this.store.state().clients.find((c) => c.id === u.clientId);
+      return all.filter((o) => o.id === client?.officeId);
+    }
+    return all.filter((o) => u.officeIds.includes(o.id));
+  });
+
+  readonly officeId = computed<string>(() => {
+    const allowed = this.offices();
+    const wanted = this.prefs().officeId;
+    return (allowed.find((o) => o.id === wanted) ?? allowed[0])?.id ?? 'o1';
+  });
+  readonly office = computed(() =>
+    this.store.state().offices.find((o) => o.id === this.officeId())!,
+  );
+  /** Business client the user is bound to (portal roles). */
+  readonly clientId = computed<string | null>(() => this.user().clientId ?? null);
+  /** Staff record of the current user, if any. */
+  readonly employeeId = computed<string | null>(() => this.user().employeeId ?? null);
+
+  constructor() {
+    effect(() => localStorage.setItem(KEY, JSON.stringify(this.prefs())));
+  }
+
+  can(section: Section): boolean {
+    return ROLE_SECTIONS[this.role()].includes(section);
+  }
+
+  allowed(action: Action): boolean {
+    return ROLE_ACTIONS[this.role()].includes(action);
+  }
+
+  switchUser(userId: string): void {
+    this.prefs.set({ userId, officeId: null });
+    this.router.navigateByUrl(this.homeUrl());
+  }
+
+  switchOffice(officeId: string): void {
+    if (!this.offices().some((o) => o.id === officeId)) return;
+    this.prefs.update((p) => ({ ...p, officeId }));
+  }
+
+  homeUrl(): string {
+    if (this.isClient()) return '/portal';
+    if (this.isPlatformAdmin()) return '/admin';
+    return '/dashboard';
+  }
+
+  private load(): SessionPrefs {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) return JSON.parse(raw) as SessionPrefs;
+    } catch {
+      // ignore
+    }
+    return { userId: 'u-owner', officeId: 'o1' };
+  }
+}

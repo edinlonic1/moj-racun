@@ -1,0 +1,104 @@
+{
+  "client": {
+    "active": "Aktivan",
+    "onboarding": "U uvođenju",
+    "suspended": "Suspendovan",
+    "archived": "Arhiviran"
+  },
+  "invoice": {
+    "draft": "Nacrt",
+    "issued": "Izdata",
+    "partially_paid": "Djelimično plaćena",
+    "paid": "Plaćena",
+    "overdue": "Dospjela",
+    "cancelled": "Stornirana"
+  },
+  "journal": {
+    "draft": "Nacrt",
+    "posted": "Proknjiženo",
+    "reversed": "Stornirano"
+  },
+  "task": {
+    "new": "Novo",
+    "in_progress": "U toku",
+    "waiting_client": "Čeka klijenta",
+    "review": "Na pregledu",
+    "done": "Završeno",
+    "overdue": "Kasni"
+  },
+  "priority": {
+    "low": "Nizak",
+    "medium": "Srednji",
+    "high": "Visok",
+    "urgent": "Hitno"
+  },
+  "document": {
+    "uploaded": "Učitan",
+    "processing": "OCR obrada",
+    "review": "Čeka pregled",
+    "approved": "Odobren",
+    "archived": "Arhiviran"
+  },
+  "deadline": {
+    "pending": "Na čekanju",
+    "in_progress": "U pripremi",
+    "submitted": "Predano",
+    "overdue": "Prekoračen rok"
+  },
+  "payroll": {
+    "draft": "Nacrt",
+    "calculated": "Obračunato",
+    "approved": "Odobreno",
+    "paid": "Isplaćeno"
+  },
+  "transaction": {
+    "unmatched": "Neupareno",
+    "matched": "Upareno",
+    "ignored": "Zanemareno"
+  },
+  "application": {
+    "interested": "Zainteresovan",
+    "eligibility": "Provjera uslova",
+    "preparing": "Priprema dokumentacije",
+    "submitted": "Predano",
+    "approved": "Odobreno",
+    "rejected": "Odbijeno"
+  },
+  "grant": {
+    "open": "Otvoren",
+    "closing_soon": "Uskoro ističe",
+    "closed": "Zatvoren",
+    "upcoming": "Najavljen"
+  },
+  "connection": {
+    "available": "Dostupno",
+    "connected": "Povezano",
+    "not_connected": "Nije povezano",
+    "requires_configuration": "Potrebna konfiguracija",
+    "error": "Greška"
+  },
+  "subscription": {
+    "trial": "Probni period",
+    "active": "Aktivna",
+    "past_due": "Kasni plaćanje",
+    "cancelled": "Otkazana"
+  },
+  "request": {
+    "open": "Otvoren",
+    "fulfilled": "Ispunjen"
+  },
+  "asset": {
+    "active": "U upotrebi",
+    "disposed": "Otpisano"
+  },
+  "absence": {
+    "requested": "Zatraženo",
+    "approved": "Odobreno",
+    "rejected": "Odbijeno"
+  },
+  "contract": {
+    "active": "Aktivan",
+    "expired": "Istekao",
+    "draft": "Nacrt"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "invoice_received": "{client}: purchase invoice received from {partner}",
+  "invoice_issued": "{client}: invoice {number} issued",
+  "document_uploaded": "{client}: document {name} uploaded",
+  "client_added": "New client added: {client}",
+  "task_completed": "{client}: task “{task}” completed",
+  "grant_discovered": "{client}: grant “{grant}” discovered",
+  "payment_received": "{client}: payment of {amount} received",
+  "deadline_approaching": "{client}: {obligation} deadline approaching",
+  "entry_posted": "{client}: {count} entries posted",
+  "integration_synced": "{name}: {count} items synchronized",
+  "request_fulfilled": "{client}: requested document “{title}” delivered"
+}
