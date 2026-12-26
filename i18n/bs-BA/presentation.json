@@ -123,5 +123,49 @@
       "title": "Izvještaji ureda",
       "text": "U modulu Izvještaji pogledajte analitiku cijelog ureda."
     }
+  },
+  "s7": {
+    "title": "Slanje dokumentacije",
+    "desc": "Klijent šalje račune i poruke računovođi kroz portal.",
+    "step1": {
+      "title": "Početna portala",
+      "text": "Emir vidi otvorene zahtjeve, rokove i stanje svoje firme na jednom mjestu."
+    },
+    "step2": {
+      "title": "Učitajte dokument",
+      "text": "U „Dokumenti“ kliknite „Učitaj“ i pošaljite račun ili izvod – računovođa ga odmah vidi."
+    },
+    "step3": {
+      "title": "Pošaljite poruku",
+      "text": "U „Poruke“ napišite računovođi kratku poruku uz poslani dokument."
+    }
+  },
+  "s8": {
+    "title": "Pregled poslovanja",
+    "desc": "Prihodi, rashodi i fakture firme iz ugla klijenta.",
+    "step1": {
+      "title": "Ključni pokazatelji",
+      "text": "Na početnoj stranici pogledajte prihode, rashode i otvorene stavke."
+    },
+    "step2": {
+      "title": "Izvještaji",
+      "text": "U „Izvještaji“ pogledajte mjesečni prihod i rashod i rezultat poslovanja."
+    },
+    "step3": {
+      "title": "Fakture",
+      "text": "U „Fakture“ filtrirajte izlazne i ulazne fakture po statusu."
+    }
+  },
+  "s9": {
+    "title": "Poticaji za moju firmu",
+    "desc": "Klijent vidi odgovarajuće poticaje i iskazuje interes.",
+    "step1": {
+      "title": "Preporučeni poticaji",
+      "text": "Pogledajte poticaje koji odgovaraju firmi i zašto se podudaraju."
+    },
+    "step2": {
+      "title": "Iskažite interes",
+      "text": "Kliknite „Zainteresovan sam“ – računovođa dobija obavijest i pokreće prijavu."
+    }
   }
 }

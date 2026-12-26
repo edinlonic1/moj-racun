@@ -85,14 +85,14 @@ const PAD = { top: 10, right: 12, bottom: 26, left: 56 };
     >
       @for (t of ticks(); track t) {
         <line
-          [attr.x1]="pad.left"
-          [attr.x2]="w() - pad.right"
+          [attr.x1]="pad().left"
+          [attr.x2]="w() - pad().right"
           [attr.y1]="y(t)"
           [attr.y2]="y(t)"
           stroke="var(--grid)"
         />
         <text
-          [attr.x]="pad.left - 8"
+          [attr.x]="pad().left - 8"
           [attr.y]="y(t) + 4"
           text-anchor="end"
           class="fill-[var(--subtle)] text-[10.5px] tabular"
@@ -129,8 +129,8 @@ const PAD = { top: 10, right: 12, bottom: 26, left: 56 };
         <line
           [attr.x1]="x(hover()!)"
           [attr.x2]="x(hover()!)"
-          [attr.y1]="pad.top"
-          [attr.y2]="height() - pad.bottom"
+          [attr.y1]="pad().top"
+          [attr.y2]="height() - pad().bottom"
           stroke="var(--border-strong)"
           stroke-dasharray="3 3"
         />
@@ -191,7 +191,11 @@ export class LineChartComponent {
   readonly fmt = input<Fmt>(defaultFmt);
   readonly fmtAxis = input<Fmt>(defaultFmt);
   readonly ariaLabel = input('');
-  protected readonly pad = PAD;
+  // Left margin grows with the widest y-axis label (≈6.5 px per char at 11 px), so long amounts never clip.
+  protected readonly pad = computed(() => ({
+    ...PAD,
+    left: Math.max(PAD.left, Math.ceil(Math.max(...this.ticks().map((t) => this.fmtAxis()(t).length)) * 6.5) + 14),
+  }));
   protected readonly w = useWidth();
   protected readonly hover = signal<number | null>(null);
   protected readonly max = computed(() =>
@@ -202,10 +206,10 @@ export class LineChartComponent {
 
   x(i: number): number {
     const n = Math.max(1, this.labels().length - 1);
-    return PAD.left + (i / n) * (this.w() - PAD.left - PAD.right);
+    return this.pad().left + (i / n) * (this.w() - this.pad().left - this.pad().right);
   }
   y(v: number): number {
-    return PAD.top + (1 - v / this.max()) * (this.height() - PAD.top - PAD.bottom);
+    return this.pad().top + (1 - v / this.max()) * (this.height() - this.pad().top - this.pad().bottom);
   }
   showLabel(i: number): boolean {
     const n = this.labels().length;
@@ -227,7 +231,7 @@ export class LineChartComponent {
     const px = e.clientX - rect.left;
     const n = this.labels().length;
     if (!n) return;
-    const i = Math.round(((px - PAD.left) / (this.w() - PAD.left - PAD.right)) * (n - 1));
+    const i = Math.round(((px - this.pad().left) / (this.w() - this.pad().left - this.pad().right)) * (n - 1));
     this.hover.set(Math.min(n - 1, Math.max(0, i)));
   }
   protected readonly tipX = computed(() => {
@@ -255,14 +259,14 @@ export class LineChartComponent {
     >
       @for (t of ticks(); track t) {
         <line
-          [attr.x1]="pad.left"
-          [attr.x2]="w() - pad.right"
+          [attr.x1]="pad().left"
+          [attr.x2]="w() - pad().right"
           [attr.y1]="y(t)"
           [attr.y2]="y(t)"
           stroke="var(--grid)"
         />
         <text
-          [attr.x]="pad.left - 8"
+          [attr.x]="pad().left - 8"
           [attr.y]="y(t) + 4"
           text-anchor="end"
           class="fill-[var(--subtle)] text-[10.5px] tabular"
@@ -273,18 +277,18 @@ export class LineChartComponent {
       @for (l of labels(); track $index; let i = $index) {
         <rect
           [attr.x]="groupX(i)"
-          [attr.y]="pad.top"
+          [attr.y]="pad().top"
           [attr.width]="groupW()"
-          [attr.height]="height() - pad.top - pad.bottom"
+          [attr.height]="height() - pad().top - pad().bottom"
           fill="transparent"
           (mouseenter)="hover.set(i)"
         />
         @if (hover() === i) {
           <rect
             [attr.x]="groupX(i)"
-            [attr.y]="pad.top"
+            [attr.y]="pad().top"
             [attr.width]="groupW()"
-            [attr.height]="height() - pad.top - pad.bottom"
+            [attr.height]="height() - pad().top - pad().bottom"
             fill="var(--surface-3)"
             opacity="0.6"
             class="pointer-events-none"
@@ -348,7 +352,11 @@ export class BarChartComponent {
   readonly fmt = input<Fmt>(defaultFmt);
   readonly fmtAxis = input<Fmt>(defaultFmt);
   readonly ariaLabel = input('');
-  protected readonly pad = PAD;
+  // Left margin grows with the widest y-axis label (≈6.5 px per char at 11 px), so long amounts never clip.
+  protected readonly pad = computed(() => ({
+    ...PAD,
+    left: Math.max(PAD.left, Math.ceil(Math.max(...this.ticks().map((t) => this.fmtAxis()(t).length)) * 6.5) + 14),
+  }));
   protected readonly w = useWidth();
   protected readonly hover = signal<number | null>(null);
   protected readonly col = color;
@@ -361,14 +369,14 @@ export class BarChartComponent {
   });
   protected readonly ticks = computed(() => [0, 0.25, 0.5, 0.75, 1].map((f) => f * this.max()));
   protected readonly groupW = computed(
-    () => (this.w() - PAD.left - PAD.right) / Math.max(1, this.labels().length),
+    () => (this.w() - this.pad().left - this.pad().right) / Math.max(1, this.labels().length),
   );
 
   groupX(i: number): number {
-    return PAD.left + i * this.groupW();
+    return this.pad().left + i * this.groupW();
   }
   y(v: number): number {
-    return PAD.top + (1 - v / this.max()) * (this.height() - PAD.top - PAD.bottom);
+    return this.pad().top + (1 - v / this.max()) * (this.height() - this.pad().top - this.pad().bottom);
   }
   /** Bars with 4px rounded data-end anchored to the baseline, 2px gap between neighbours. */
   bars(i: number): { key: string; d: string; fill: string }[] {

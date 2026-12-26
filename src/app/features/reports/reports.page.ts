@@ -86,9 +86,9 @@ interface View {
                 <app-empty icon="bar-chart-3" [title]="'common.noData' | t" />
               } @else {
                 @switch (view().chart) {
-                  @case ('bar') { <app-bar-chart [labels]="view().labels ?? []" [series]="view().series ?? []" [height]="260" [fmt]="view().fmt" [fmtAxis]="view().fmt" [ariaLabel]="'reports.r.' + current() + '.name' | t" /> }
-                  @case ('stacked') { <app-bar-chart [labels]="view().labels ?? []" [series]="view().series ?? []" [stacked]="true" [height]="260" [fmt]="view().fmt" [ariaLabel]="'reports.r.' + current() + '.name' | t" /> }
-                  @case ('line') { <app-line-chart [labels]="view().labels ?? []" [series]="view().series ?? []" [height]="260" [fmt]="view().fmt" [ariaLabel]="'reports.r.' + current() + '.name' | t" /> }
+                  @case ('bar') { <app-bar-chart [labels]="view().labels ?? []" [series]="view().series ?? []" [height]="260" [fmt]="view().fmt" [fmtAxis]="axisFmt()" [ariaLabel]="'reports.r.' + current() + '.name' | t" /> }
+                  @case ('stacked') { <app-bar-chart [labels]="view().labels ?? []" [series]="view().series ?? []" [stacked]="true" [height]="260" [fmt]="view().fmt" [fmtAxis]="axisFmt()" [ariaLabel]="'reports.r.' + current() + '.name' | t" /> }
+                  @case ('line') { <app-line-chart [labels]="view().labels ?? []" [series]="view().series ?? []" [height]="260" [fmt]="view().fmt" [fmtAxis]="axisFmt()" [ariaLabel]="'reports.r.' + current() + '.name' | t" /> }
                   @case ('donut') { <app-donut-chart [items]="view().items ?? []" [fmt]="view().fmt" [ariaLabel]="'reports.r.' + current() + '.name' | t" /> }
                   @case ('rank') { <app-rank-bars [items]="view().items ?? []" [fmt]="view().fmt" /> }
                 }
@@ -150,6 +150,9 @@ export class ReportsPage {
     return this.i18n.lang();
   }
   private money = (v: number) => formatMoney(Math.round(v), this.lang());
+  private moneyCompact = (v: number) => formatMoney(Math.round(v), this.lang(), 'BAM', true);
+  /** Axis ticks use compact amounts ("1 mil. KM"); tooltips and table keep full precision. */
+  protected readonly axisFmt = computed(() => (this.view().fmt === this.money ? this.moneyCompact : this.view().fmt));
   private n0 = (v: number) => formatNumber(v, this.lang(), 0);
   private mc = (v: number): Cell => [this.money(v), v / 100];
   private nc = (v: number, digits = 0): Cell => [formatNumber(v, this.lang(), digits), v];

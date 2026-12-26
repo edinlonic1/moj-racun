@@ -123,5 +123,49 @@
       "title": "Office reports",
       "text": "See office-wide analytics in Reports."
     }
+  },
+  "s7": {
+    "title": "Sending documents",
+    "desc": "The client sends invoices and messages to the accountant through the portal.",
+    "step1": {
+      "title": "Portal home",
+      "text": "Emir sees open requests, deadlines and the state of his company in one place."
+    },
+    "step2": {
+      "title": "Upload a document",
+      "text": "In “Documents” click “Upload” and send an invoice or statement – the accountant sees it immediately."
+    },
+    "step3": {
+      "title": "Send a message",
+      "text": "In “Messages” write the accountant a short note about the document."
+    }
+  },
+  "s8": {
+    "title": "Business overview",
+    "desc": "Revenue, expenses and invoices from the client’s point of view.",
+    "step1": {
+      "title": "Key figures",
+      "text": "On the home page review revenue, expenses and open items."
+    },
+    "step2": {
+      "title": "Reports",
+      "text": "In “Reports” review monthly revenue, expenses and the result."
+    },
+    "step3": {
+      "title": "Invoices",
+      "text": "In “Invoices” filter sales and purchase invoices by status."
+    }
+  },
+  "s9": {
+    "title": "Grants for my company",
+    "desc": "The client sees matching grants and expresses interest.",
+    "step1": {
+      "title": "Recommended grants",
+      "text": "Review the grants that fit the company and why they match."
+    },
+    "step2": {
+      "title": "Express interest",
+      "text": "Click “I’m interested” – the accountant is notified and starts the application."
+    }
   }
 }

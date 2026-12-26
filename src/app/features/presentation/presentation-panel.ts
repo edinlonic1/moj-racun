@@ -7,7 +7,7 @@ import { I18N_PIPES } from '../../core/i18n/pipes';
 import { ConfirmService, PresentationService, ToastService } from '../../core/ui/ui.services';
 import { IconComponent } from '../../shared/ui/icon';
 import { PresentationProgress } from './progress';
-import { SCENARIOS, Scenario, ScenarioStep, takeSnapshot } from './scenarios';
+import { Audience, SCENARIOS, Scenario, ScenarioStep, takeSnapshot } from './scenarios';
 
 const ROLES = [
   { id: 'u-owner', key: 'owner' },
@@ -72,12 +72,12 @@ const ROLES = [
           <!-- scenarios -->
           <div class="px-4 py-3 space-y-2">
             <div class="text-[11px] font-semibold uppercase tracking-wide text-subtle">{{ 'presentation.scenarios' | t }}</div>
-            @for (sc of scenarios; track sc.id) {
+            @for (sc of scenarios(); track sc.id; let n = $index) {
               <section class="rounded-lg border" [class]="pres.scenario() === sc.id ? 'border-accent/50 bg-accent-soft/40' : 'border-line'">
                 <button type="button" class="w-full flex items-center gap-3 px-3 py-2.5 text-left cursor-pointer" [attr.aria-expanded]="pres.scenario() === sc.id" (click)="select(sc)">
                   <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent"><app-icon [name]="sc.icon" [size]="16" /></span>
                   <span class="flex-1 min-w-0">
-                    <span class="block text-[13px] font-semibold text-fg">{{ sc.id }}. {{ 'presentation.s' + sc.id + '.title' | t }}</span>
+                    <span class="block text-[13px] font-semibold text-fg">{{ n + 1 }}. {{ 'presentation.s' + sc.id + '.title' | t }}</span>
                     @if (pres.scenario() !== sc.id) {
                       <span class="block text-xs text-muted truncate">{{ 'presentation.s' + sc.id + '.desc' | t }}</span>
                     }
@@ -140,7 +140,11 @@ export class PresentationPanelComponent {
   private readonly progress = inject(PresentationProgress);
 
   protected readonly roles = ROLES;
-  protected readonly scenarios = SCENARIOS;
+  private readonly audience = computed<Audience>(() => (this.session.isClient() ? 'client' : 'staff'));
+  /** Scenarios for the identity being presented; a running cross-role scenario stays listed while it hops into the portal. */
+  protected readonly scenarios = computed(() =>
+    SCENARIOS.filter((s) => s.audience === this.audience() || s.id === this.pres.scenario()),
+  );
   private readonly current = computed(() => SCENARIOS.find((s) => s.id === this.pres.scenario()) ?? null);
 
   /** Derived completion per step of the selected scenario. */
@@ -159,6 +163,9 @@ export class PresentationPanelComponent {
   protected switchRole(id: string): void {
     if (this.session.user().id === id) return;
     this.session.switchUser(id);
+    // A deliberate identity switch starts fresh: drop a scenario that does not belong to the new audience.
+    const sc = SCENARIOS.find((s) => s.id === this.pres.scenario());
+    if (sc && sc.audience !== this.audience()) this.pres.scenario.set(null);
     this.toast.info('shell.switchedRole', { name: this.userName(id) });
   }
 
