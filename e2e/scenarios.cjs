@@ -4,8 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const BASE = process.env.BASE || 'http://localhost:4300';
-const SHOTS =
-  'C:/Users/Lonic/AppData/Local/Temp/claude/f9a6ddd00a34256a/16ca9bc9-b8e5-557b-a3c7-37f35c7913cd/scratchpad/qa';
+const SHOTS = process.env.SHOTS || require('path').join(__dirname, 'screenshots');
 fs.mkdirSync(SHOTS, { recursive: true });
 
 const results = [];
