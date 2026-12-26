@@ -1,0 +1,127 @@
+{
+  "title": "Demo vodič",
+  "subtitle": "Vođeni prikaz za klijente i partnere",
+  "minimize": "Sakrij panel",
+  "language": "Jezik",
+  "reset": "Reset podataka",
+  "actingAs": "Nastupam kao",
+  "role": {
+    "owner": "Vlasnik ureda",
+    "accountant": "Računovođa",
+    "client": "Klijent"
+  },
+  "scenarios": "Scenariji",
+  "takeMeThere": "Vodi me tamo",
+  "next": "Dalje",
+  "progress": "Završeno {done} od {total} koraka",
+  "restart": "Ponovi",
+  "footer": "Svi podaci su izmišljeni. Napredak se prepoznaje iz podataka.",
+  "s1": {
+    "title": "Novi klijent",
+    "desc": "Dodajte klijenta i pratite ugovor, zadatak uvođenja i aktivnost.",
+    "step1": {
+      "title": "Otvorite listu klijenata",
+      "text": "Kliknite „Novi klijent“ u gornjem desnom uglu."
+    },
+    "step2": {
+      "title": "Unesite podatke i sačuvajte",
+      "text": "Popunite formu (JIB ima 13 cifara), dodijelite računovođu i sačuvajte."
+    },
+    "step3": {
+      "title": "Profil klijenta",
+      "text": "Pogledajte nacrt ugovora, zadatak uvođenja i zapis aktivnosti."
+    },
+    "step4": {
+      "title": "Kontrolna tabla",
+      "text": "Broj klijenata na kontrolnoj tabli se ažurirao."
+    }
+  },
+  "s2": {
+    "title": "Ulazna faktura i OCR",
+    "desc": "Učitajte račun, pregledajte OCR i proknjižite nalog.",
+    "step1": {
+      "title": "Učitajte dokument",
+      "text": "Prevucite datoteku (npr. racun-hifa.jpg) i odaberite klijenta."
+    },
+    "step2": {
+      "title": "Sačekajte OCR",
+      "text": "Simulirana obrada traje oko 2 sekunde. Zatim kliknite „Pregledaj“."
+    },
+    "step3": {
+      "title": "Provjerite i odobrite",
+      "text": "Ispravite polja, provjerite pouzdanost i kliknite „Odobri“."
+    },
+    "step4": {
+      "title": "Proknjižite nalog",
+      "text": "U nalozima za knjiženje pronađite nacrt i proknjižite ga."
+    }
+  },
+  "s3": {
+    "title": "Nedostajuća dokumentacija",
+    "desc": "Zatražite dokument od klijenta i pratite ga kroz portal.",
+    "step1": {
+      "title": "Zatražite dokument",
+      "text": "Na profilu Una Trade kliknite „Zatraži dokument“ i odaberite „Izvod banke“."
+    },
+    "step2": {
+      "title": "Prijavite se kao klijent",
+      "text": "Emir Delić vidi obavijest i otvoreni zahtjev u portalu."
+    },
+    "step3": {
+      "title": "Učitajte dokument",
+      "text": "Klijent učitava traženi dokument i zahtjev postaje ispunjen."
+    },
+    "step4": {
+      "title": "Povratak u ured",
+      "text": "Zadatak je prešao u „Na pregledu“ i stigla je obavijest."
+    }
+  },
+  "s4": {
+    "title": "Otkrivanje poticaja",
+    "desc": "Pronađite poticaj za klijenta i pokrenite prijavu.",
+    "step1": {
+      "title": "Otvorite MojPoticaj",
+      "text": "Pregledajte aktuelne pozive i filtere."
+    },
+    "step2": {
+      "title": "Pametno uparivanje",
+      "text": "Odaberite klijenta Una Trade i pogledajte rangirana podudaranja s razlozima."
+    },
+    "step3": {
+      "title": "Pokrenite prijavu",
+      "text": "Kliknite „Pokreni prijavu“ – prijava se pojavljuje u toku."
+    },
+    "step4": {
+      "title": "Pogled klijenta",
+      "text": "Klijent vidi prijavu u svom portalu."
+    }
+  },
+  "s5": {
+    "title": "Povezivanje sistema",
+    "desc": "Povežite vanjski sistem i pokrenite sinhronizaciju (simulirano).",
+    "step1": {
+      "title": "Povežite integraciju",
+      "text": "Odaberite Gmail ili Pantheon, unesite demo podatke, testirajte i povežite."
+    },
+    "step2": {
+      "title": "Detalji veze",
+      "text": "Pogledajte postavke, mapiranja i status veze."
+    },
+    "step3": {
+      "title": "Sinhronizujte",
+      "text": "Kliknite „Sinhronizuj“ i pogledajte zapise."
+    }
+  },
+  "s6": {
+    "title": "Finansijsko izvještavanje",
+    "desc": "Demo P&L, pokazatelji i izvoz.",
+    "step1": {
+      "title": "Finansijski pregled klijenta",
+      "text": "Na profilu klijenta otvorite finansijski pregled i izvezite CSV."
+    },
+    "step2": {
+      "title": "Izvještaji ureda",
+      "text": "U modulu Izvještaji pogledajte analitiku cijelog ureda."
+    }
+  }
+}

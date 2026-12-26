@@ -1,0 +1,244 @@
+{
+  "subtitle": "Profile, office, users, tax rules, subscription and production readiness.",
+  "tabs": {
+    "profile": "Profile",
+    "office": "Office",
+    "users": "Users & roles",
+    "tax-rules": "Tax rules",
+    "subscription": "Subscription",
+    "audit": "Audit log",
+    "security": "Security & production",
+    "demo-data": "Demo data"
+  },
+  "profile": {
+    "account": "My account",
+    "office": "Office",
+    "sessionHint": "Sign-in is simulated: switch the user with the demo role switcher in the header.",
+    "appearance": "Appearance & language",
+    "language": "Application language",
+    "theme": "Theme",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "theme_system": "System",
+    "notifications": "Notifications",
+    "notifSaved": "Notification preferences saved.",
+    "notif": {
+      "deadlines": "Tax deadlines",
+      "deadlinesHint": "Reminders for VAT returns, MIP-1023 and annual statements.",
+      "documents": "New documents",
+      "documentsHint": "Notify when a client uploads a document or OCR finishes.",
+      "tasks": "Tasks",
+      "tasksHint": "Task assignments and status changes.",
+      "grants": "New grants",
+      "grantsHint": "Alert when a call matching your clients appears.",
+      "digest": "Weekly e-mail digest",
+      "digestHint": "Activity summary every Monday (simulated)."
+    }
+  },
+  "office": {
+    "readOnly": "Only the office owner and the administrator can change office details. This view is read-only.",
+    "details": "Office details",
+    "name": "Office name",
+    "address": "Address",
+    "city": "City",
+    "branding": "Branding",
+    "uploadLogo": "Upload logo",
+    "logoSimulated": "Logo upload is simulated in the demo.",
+    "brandColor": "Brand color",
+    "brandHint": "The color is used in your office's client portal."
+  },
+  "users": {
+    "title": "Office staff",
+    "role": "Role",
+    "invite": "Invite user",
+    "inviteHint": "The new team member gets access to the office with the selected role.",
+    "inviteSimulated": "Simulated: no invitation e-mail is sent, the user is only added to the staff list.",
+    "sendInvite": "Send invitation",
+    "invited": "Invitation for {email} simulated (no e-mail sent).",
+    "limitReached": "Your plan's employee limit has been reached. Upgrade the subscription.",
+    "roleChanged": "{name}: new role – {role}.",
+    "deactivate": "Deactivate",
+    "deactivateTitle": "Deactivate user?",
+    "deactivateMessage": "{name} will be removed from the office staff list.",
+    "deactivated": "{name} was deactivated.",
+    "cannotSelf": "You cannot deactivate your own account.",
+    "inUse": "{name} still has open tasks or clients. Reassign them to another accountant first.",
+    "matrixTitle": "Permission matrix",
+    "matrixSubtitle": "Overview of the simulated RBAC model by role (read-only).",
+    "rbacNotice": "In the demo RBAC is simulated in the browser. In production the same rules must be enforced on the server for every request.",
+    "matrixSection": "Module / access",
+    "matrixActions": "Actions",
+    "portalSection": "Client portal",
+    "action": {
+      "client": {
+        "edit": "Edit clients",
+        "archive": "Archive clients"
+      },
+      "journal": {
+        "post": "Post journal entries",
+        "reverse": "Reverse journal entries"
+      },
+      "invoice": {
+        "issue": "Issue invoices"
+      },
+      "payroll": {
+        "approve": "Approve payroll"
+      },
+      "document": {
+        "approve": "Approve documents"
+      },
+      "integration": {
+        "manage": "Manage integrations"
+      },
+      "subscription": {
+        "manage": "Manage subscription"
+      },
+      "automation": {
+        "manage": "Manage automations"
+      },
+      "settings": {
+        "manage": "Manage settings"
+      }
+    }
+  },
+  "tax": {
+    "notice": "Demo configuration: rates only illustrate working with dated rules and are not legally validated.",
+    "title": "Tax rates and rules",
+    "add": "Add rule",
+    "edit": "Edit rule",
+    "code": "Code",
+    "rate": "Rate",
+    "validFrom": "Valid from",
+    "validTo": "Valid to",
+    "openEnded": "Open-ended",
+    "nameBs": "Name (Bosnian)",
+    "nameEn": "Name (English)",
+    "rateInvalid": "Rate must be between 0 and 100.",
+    "error_range": "'Valid to' cannot be earlier than 'valid from'.",
+    "error_overlap": "The validity period overlaps another rule with the same code."
+  },
+  "sub": {
+    "demoNotice": "Demo pricing assumptions – no payment is processed and no card details are requested.",
+    "current": "Current plan",
+    "trialEnds": "Trial ends",
+    "meter": {
+      "clients": "Clients",
+      "employees": "Employees",
+      "storage": "Storage",
+      "ai": "AI/OCR credits"
+    },
+    "plans": "Plans & pricing",
+    "currentBadge": "Current",
+    "perMonth": "/ mo",
+    "perYear": "/ yr",
+    "custom": "Custom",
+    "select": "Choose plan",
+    "contactSales": "Contact sales",
+    "salesToast": "Enterprise is quoted individually. Sales contact is simulated.",
+    "ownerOnly": "Only the office owner can manage the subscription.",
+    "upgradeTitle": "Change plan",
+    "upgradeSub": "Simulated upgrade flow",
+    "choosePlan": "Choose a plan",
+    "period": "Billing period",
+    "monthly": "Monthly",
+    "yearly": "Yearly (−{pct}%)",
+    "total": "Total to be billed",
+    "blocked": "The selected plan does not fit current usage ({what}). Reduce usage or choose a larger plan.",
+    "noPayment": "Demo: no payment is processed. Confirming only changes the plan in the demo data.",
+    "confirm": "Confirm change",
+    "changed": "Plan changed to {plan}. Subscription is active (simulated)."
+  },
+  "plan": {
+    "feature": {
+      "bookkeeping": "Bookkeeping and general ledger",
+      "documents": "Document management",
+      "portalBasic": "Basic client portal",
+      "portal": "Client portal with your branding",
+      "ocr": "OCR and AI document processing",
+      "tasks": "Tasks and workflows",
+      "grants": "MojPoticaj grant discovery",
+      "reports": "Reports and analytics",
+      "supportEmail": "E-mail support",
+      "everythingPro": "Everything in Professional",
+      "integrations": "External system integrations",
+      "automation": "Advanced automation",
+      "multiOffice": "Multiple offices / branches",
+      "supportPriority": "Priority support",
+      "everythingBusiness": "Everything in Business",
+      "sso": "Single sign-on (SSO)",
+      "sla": "Contractual SLA",
+      "customIntegrations": "Custom integrations",
+      "dedicatedManager": "Dedicated account manager"
+    }
+  },
+  "audit": {
+    "notice": "Audit trail concept: in production every change is recorded on the server, immutable and with the user's IP address. Here you see actions performed in this demo session.",
+    "title": "Audit log",
+    "time": "Time",
+    "user": "User",
+    "action": "Action",
+    "target": "Target",
+    "empty": "No recorded actions yet",
+    "emptyHint": "Approve a document, change a role or settings and the action will appear here."
+  },
+  "security": {
+    "intro": "This is a demo. The list below shows clearly what is simulated and what is required before going to production.",
+    "status_demo": "Demo: simulated",
+    "status_required": "Required for production",
+    "item": {
+      "auth": {
+        "title": "Authentication (OIDC)",
+        "text": "Sign-in is a role switcher in the browser. Production needs real sign-in (OIDC/OAuth2), MFA and session management."
+      },
+      "authz": {
+        "title": "Server-side authorization",
+        "text": "RBAC is currently enforced only in the UI. Every API request must check role and ownership on the server."
+      },
+      "tenant": {
+        "title": "Database-level tenant isolation",
+        "text": "Office separation is simulated by in-app filtering. Isolation at database level is required (tenant key, row-level security)."
+      },
+      "encryption": {
+        "title": "Data encryption",
+        "text": "TLS in transit and encryption at rest with key management. Demo data is stored unencrypted in the browser."
+      },
+      "backup": {
+        "title": "Backup and disaster recovery",
+        "text": "Regular backups, tested restore (RPO/RTO) and a disaster recovery plan."
+      },
+      "pentest": {
+        "title": "Security testing",
+        "text": "Penetration tests, dependency scanning and code review before go-live."
+      },
+      "gdpr": {
+        "title": "GDPR and personal data protection",
+        "text": "Compliance with GDPR and the BiH Law on Personal Data Protection: legal basis, processing agreements, retention, deletion and data export."
+      },
+      "tax": {
+        "title": "Accounting and tax validation",
+        "text": "Chart of accounts, VAT and payroll are demo calculations. Certified experts must validate them against current FBiH/RS/BD regulations."
+      },
+      "integrations": {
+        "title": "Real integrations",
+        "text": "Connections to banks, Pantheon, Gmail and public registries are simulated. Real APIs, OAuth and secure secret storage are required."
+      },
+      "monitoring": {
+        "title": "Monitoring and alerting",
+        "text": "Central logs, metrics, uptime monitoring and incident alerts, plus a defined response process."
+      }
+    }
+  },
+  "demo": {
+    "notice": "All data is fictional and stored only in your browser (localStorage).",
+    "state": "Demo data state",
+    "seededAt": "Data generated",
+    "clients": "Clients",
+    "invoices": "Invoices",
+    "documents": "Documents",
+    "entries": "Journal entries",
+    "actions": "Actions",
+    "export": "Export state as JSON",
+    "exported": "Demo state exported.",
+    "reset": "Reset demo data"
+  }
+}

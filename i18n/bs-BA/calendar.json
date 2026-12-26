@@ -1,0 +1,15 @@
+{
+  "title": "Kalendar",
+  "subtitle": "Porezni rokovi, zadaci, rokovi za poticaje i obračuni plata na jednom mjestu.",
+  "newEvent": "Novi događaj",
+  "newEventHint": "Kreira lični podsjetnik kao zadatak.",
+  "fieldTitle": "Naziv podsjetnika",
+  "reminderDesc": "Lični podsjetnik kreiran iz kalendara.",
+  "created": "Podsjetnik je kreiran kao zadatak.",
+  "more": "+{n} još",
+  "openItem": "Otvori",
+  "emptyAgenda": "Nema događaja u ovom mjesecu za odabrane filtere.",
+  "payrollEvent": "Obračun plata {period}",
+  "view": { "month": "Mjesec", "week": "Sedmica", "agenda": "Agenda" },
+  "type": { "tax": "Porezni rokovi", "task": "Zadaci", "grant": "Poticaji", "payroll": "Plate" }
+}

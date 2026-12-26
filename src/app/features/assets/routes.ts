@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
-import { ComingSoonComponent } from '../../shared/ui/coming-soon';
 
-export const routes: Routes = [{ path: '**', component: ComingSoonComponent, data: { titleKey: 'nav.assets' } }];
+export const routes: Routes = [
+  { path: '', pathMatch: 'full', loadComponent: () => import('./assets.page').then((m) => m.AssetsPage) },
+  { path: '**', redirectTo: '' },
+];

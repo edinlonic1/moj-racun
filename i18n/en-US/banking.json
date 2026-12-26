@@ -1,0 +1,94 @@
+{
+  "accounts": {
+    "title": "Bank accounts",
+    "subtitle": "Client accounts with balance, trend and connection status.",
+    "balance": "Current balance",
+    "trend": "Balance trend over the last 12 weeks",
+    "viaApi": "via {bank} API (simulated)",
+    "lastSync": "Last sync",
+    "manual": "Manual statement entry",
+    "transactions": "Transactions",
+    "reconcile": "Reconciliation"
+  },
+  "tx": {
+    "title": "Transactions",
+    "subtitle": "Bank account movements: manual entry and statement import.",
+    "import": "Import statement",
+    "add": "New transaction",
+    "account": "Account",
+    "direction": "Direction",
+    "in": "Inflow",
+    "out": "Outflow",
+    "counterparty": "Counterparty",
+    "reference": "Reference",
+    "searchPh": "Partner, description, reference…",
+    "reconcile": "Reconcile",
+    "added": "Transaction added.",
+    "importHint": "Choose an account and a statement file.",
+    "importSimulated": "Simulated: the file is not parsed. Five plausible lines are generated, including one that matches an open invoice.",
+    "statementFile": "Statement file",
+    "runImport": "Import (simulated)",
+    "imported": "Imported {n} lines (simulated).",
+    "err": {
+      "noFile": "Choose a statement file."
+    }
+  },
+  "rec": {
+    "title": "Bank reconciliation",
+    "subtitle": "Match statement lines to open invoices; journal entries are created automatically.",
+    "autoMatch": "Auto-match high confidence ({n})",
+    "autoDone": "Auto-matched: {n}.",
+    "statementBalance": "Statement balance",
+    "bookBalance": "Book balance (account 2410)",
+    "unbooked": "Unbooked (unmatched and ignored)",
+    "unexplained": "Unexplained difference",
+    "reconciled": "Reconciled",
+    "foreignNotice": "Foreign-currency account: the demo ledger only carries BAM, so the difference is indicative only.",
+    "transactions": "Statement lines",
+    "openInvoices": "Open invoices",
+    "forTx": "for line",
+    "match": "Match",
+    "matched": "Matched to invoice {number} and posted.",
+    "bookFee": "Book as bank fee",
+    "feeBooked": "Fee posted (5500 / 2410).",
+    "ignore": "Ignore",
+    "ignored": "Line ignored.",
+    "restore": "Restore",
+    "allMatched": "All lines are matched.",
+    "noInvoices": "No open invoices for this line.",
+    "noAccount": "The client has no bank accounts.",
+    "sales": "sales",
+    "purchase": "purchase",
+    "conf": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "err": {
+      "cannotMatch": "Cannot match (amount exceeds the open amount or wrong direction)."
+    }
+  },
+  "cash": {
+    "title": "Cash register",
+    "subtitle": "Cash receipts and payouts with a running balance; every entry posts to account 2430.",
+    "add": "New entry",
+    "addHint": "A receipt posts D 2430 / C counter account, a payout D counter account / C 2430.",
+    "balance": "Cash balance",
+    "receipts": "Receipts",
+    "payouts": "Payouts",
+    "receipt": "Receipt",
+    "payout": "Payout",
+    "number": "No.",
+    "counterAccount": "Counter account",
+    "empty": "No cash entries in the selected period.",
+    "emptyHint": "Add the first receipt or payout.",
+    "added": "Cash entry {number} posted.",
+    "dailyReport": "Daily cash report",
+    "cashier": "Cashier",
+    "accountant": "Accountant",
+    "err": {
+      "invalid": "Enter a valid amount greater than zero.",
+      "insufficient": "A payout cannot exceed the cash balance."
+    }
+  }
+}

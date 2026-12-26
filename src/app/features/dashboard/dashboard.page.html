@@ -1,0 +1,248 @@
+<div class="page">
+  <app-page-header
+    [title]="('dashboard.greeting' | t: { name: firstName() })"
+    [subtitle]="greetDate() + ' · ' + session.office().name"
+    [demo]="true"
+  >
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="flex items-center gap-1" role="group" [attr.aria-label]="'dashboard.range' | t">
+        @for (r of ranges; track r) {
+          <button type="button" class="chip" [class.active]="range() === r" (click)="range.set(r)">
+            {{ rangeKey[r] | t }}
+          </button>
+        }
+      </div>
+      <select
+        class="select !w-auto min-w-44"
+        [attr.aria-label]="'common.employee' | t"
+        [value]="employeeId()"
+        (change)="employeeId.set($any($event.target).value)"
+      >
+        <option value="">{{ 'common.allEmployees' | t }}</option>
+        @for (e of data.employees(); track e.id) {
+          <option [value]="e.id">{{ e.name }}</option>
+        }
+      </select>
+    </div>
+  </app-page-header>
+
+  <!-- KPI row -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <app-kpi
+      [label]="'dashboard.kpi.clients' | t"
+      [value]="kpi().total"
+      icon="building-2"
+      link="/clients"
+      [hint]="'dashboard.kpi.clientsHint' | t: { n: kpi().total - kpi().active }"
+    />
+    <app-kpi
+      [label]="'dashboard.kpi.activeClients' | t"
+      [value]="kpi().active"
+      icon="check-circle-2"
+      tone="success"
+      link="/clients"
+    />
+    <app-kpi
+      [label]="'dashboard.kpi.revenue' | t"
+      [value]="kpi().revenue | money"
+      icon="coins"
+      tone="success"
+      link="/reports"
+      [hint]="'dashboard.kpi.revenueHint' | t"
+    />
+    <app-kpi
+      [label]="'dashboard.kpi.outstanding' | t"
+      [value]="kpi().outstanding | money"
+      icon="receipt"
+      tone="warning"
+      link="/invoicing/sales"
+      [hint]="'dashboard.kpi.outstandingHint' | t: { n: kpi().outstandingCount, o: kpi().overdue }"
+    />
+    <app-kpi
+      [label]="'dashboard.kpi.documents' | t"
+      [value]="kpi().docs"
+      icon="file-search"
+      tone="info"
+      link="/documents"
+      [hint]="'dashboard.kpi.documentsHint' | t: { n: kpi().review }"
+    />
+    <app-kpi
+      [label]="'dashboard.kpi.deadlines' | t"
+      [value]="kpi().deadlines"
+      icon="alarm-clock"
+      [tone]="kpi().late ? 'danger' : 'warning'"
+      link="/tax/calendar"
+      [hint]="'dashboard.kpi.deadlinesHint' | t: { n: kpi().late }"
+    />
+    <app-kpi
+      [label]="'dashboard.kpi.tasks' | t"
+      [value]="kpi().tasks"
+      icon="list-checks"
+      link="/tasks"
+      [hint]="'dashboard.kpi.tasksHint' | t: { n: kpi().urgent }"
+    />
+    <app-kpi
+      [label]="'dashboard.kpi.grants' | t"
+      [value]="kpi().grants"
+      icon="gift"
+      tone="accent"
+      link="/grants"
+      [hint]="'dashboard.kpi.grantsHint' | t"
+    />
+  </div>
+
+  <!-- Charts row 1 -->
+  <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 mt-4">
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">{{ 'dashboard.charts.officeRevenueTitle' | t }}</h2>
+        <span class="text-xs text-subtle">{{ 'dashboard.charts.derivedHint' | t }}</span>
+      </div>
+      <div class="card-body">
+        <app-line-chart
+          [labels]="trendLabels()"
+          [series]="trendSeries()"
+          [fmt]="fmtMoney"
+          [fmtAxis]="fmtCompact"
+          [height]="250"
+          [ariaLabel]="'dashboard.charts.officeRevenueTitle' | t"
+        />
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">{{ 'dashboard.charts.pnlTitle' | t }}</h2>
+        <span class="text-xs text-subtle">{{ 'dashboard.charts.pnlHint' | t }}</span>
+      </div>
+      <div class="card-body">
+        <app-bar-chart
+          [labels]="pnlLabels()"
+          [series]="pnlSeries()"
+          [fmt]="fmtMoney"
+          [fmtAxis]="fmtCompact"
+          [height]="250"
+          [ariaLabel]="'dashboard.charts.pnlTitle' | t"
+        />
+      </div>
+    </section>
+  </div>
+
+  <!-- Charts row 2 -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 mt-4">
+    <section class="card">
+      <div class="card-header"><h2 class="card-title">{{ 'dashboard.charts.industryTitle' | t }}</h2></div>
+      <div class="card-body">
+        @if (industryItems().length) {
+          <app-donut-chart [items]="industryItems()" [ariaLabel]="'dashboard.charts.industryTitle' | t" />
+        } @else {
+          <app-empty icon="building-2" [title]="'common.noData' | t" />
+        }
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header"><h2 class="card-title">{{ 'dashboard.charts.docsTitle' | t }}</h2></div>
+      <div class="card-body">
+        <app-bar-chart
+          [labels]="pnlLabels()"
+          [series]="docSeries()"
+          [stacked]="true"
+          [height]="210"
+          [ariaLabel]="'dashboard.charts.docsTitle' | t"
+        />
+      </div>
+    </section>
+    <section class="card lg:col-span-2 xl:col-span-1">
+      <div class="card-header"><h2 class="card-title">{{ 'dashboard.charts.tasksTitle' | t }}</h2></div>
+      <div class="card-body">
+        <app-donut-chart [items]="taskItems()" [ariaLabel]="'dashboard.charts.tasksTitle' | t" />
+      </div>
+    </section>
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 mt-4">
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">{{ 'dashboard.charts.profitTitle' | t }}</h2>
+        <span class="text-xs text-subtle">{{ 'dashboard.charts.profitHint' | t }}</span>
+      </div>
+      <div class="card-body">
+        @if (profitItems().length) {
+          <app-rank-bars [items]="profitItems()" [fmt]="fmtMoney" [slot]="2" />
+        } @else {
+          <app-empty icon="trophy" [title]="'common.noData' | t" />
+        }
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">{{ 'dashboard.activity' | t }}</h2>
+      </div>
+      <div class="px-5 pb-4">
+        @if (feed().length) {
+          <ul class="divide-y divide-line">
+            @for (a of feed(); track a.id) {
+              <li class="flex items-start gap-3 py-2.5">
+                <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                  <app-icon [name]="a.icon" [size]="15" />
+                </span>
+                <div class="min-w-0 flex-1">
+                  @if (a.clientId) {
+                    <a [routerLink]="['/clients', a.clientId]" class="text-[13px] text-fg hover:text-accent">{{ activityText(a) }}</a>
+                  } @else {
+                    <span class="text-[13px] text-fg">{{ activityText(a) }}</span>
+                  }
+                  <div class="text-xs text-subtle mt-0.5">{{ a.actor }} · {{ a.at | ago }}</div>
+                </div>
+              </li>
+            }
+          </ul>
+        } @else {
+          <app-empty icon="activity" [title]="'dashboard.noActivity' | t" />
+        }
+      </div>
+    </section>
+
+    <section class="card overflow-hidden">
+      <div class="card-header">
+        <h2 class="card-title">{{ 'dashboard.deadlines' | t }}</h2>
+        <a routerLink="/tax/calendar" class="text-xs text-accent hover:underline">{{ 'common.viewAll' | t }}</a>
+      </div>
+      @if (deadlineRows().length) {
+        <div class="overflow-x-auto">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>{{ 'dashboard.col.deadline' | t }}</th>
+                <th>{{ 'dashboard.col.obligation' | t }}</th>
+                <th>{{ 'dashboard.col.status' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (d of deadlineRows(); track d.id) {
+                <tr>
+                  <td class="whitespace-nowrap">
+                    <div class="tabular font-medium">{{ d.dueDate | date }}</div>
+                    <span class="badge mt-1" [class]="tone(d.left)">
+                      {{ (d.left < 0 ? 'dashboard.daysLate' : 'dashboard.daysLeft') | t: { n: d.left < 0 ? -d.left : d.left } }}
+                    </span>
+                  </td>
+                  <td class="min-w-0">
+                    <div class="text-[13px]">{{ 'enums.obligation.' + d.type | t }}</div>
+                    <div class="flex items-center gap-1.5 text-xs text-muted mt-0.5">
+                      @if (d.who) { <app-avatar [name]="d.who.name" [color]="d.who.color" [size]="18" /> }
+                      <a [routerLink]="['/clients', d.clientId]" class="hover:text-accent truncate">{{ d.client?.name }}</a>
+                    </div>
+                  </td>
+                  <td><app-status domain="deadline" [value]="d.state" /></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <app-empty icon="calendar-clock" [title]="'dashboard.noDeadlines' | t" />
+      }
+    </section>
+  </div>
+</div>

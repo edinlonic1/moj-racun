@@ -1,0 +1,108 @@
+<app-modal
+  [(open)]="open"
+  size="xl"
+  [title]="'documents.review.title' | t"
+  [subtitle]="doc()?.name ?? ''"
+>
+  @if (doc(); as d) {
+    @if (approved(); as entry) {
+      <div class="flex flex-col items-center text-center py-10 gap-3">
+        <span class="inline-flex size-12 items-center justify-center rounded-full bg-success-soft text-success"><app-icon name="check-circle-2" [size]="26" /></span>
+        <h3 class="text-[16px] font-semibold">{{ 'documents.review.doneTitle' | t }}</h3>
+        <p class="text-[13px] text-muted max-w-md">{{ 'documents.review.doneText' | t: { number: entry.number } }}</p>
+        <div class="flex gap-2 mt-2">
+          <a routerLink="/accounting/journal" [queryParams]="{ open: entry.id }" class="btn btn-primary" (click)="open.set(false)">
+            <app-icon name="book-open" /> {{ 'documents.review.openEntry' | t }}
+          </a>
+          <button type="button" class="btn btn-secondary" (click)="open.set(false)">{{ 'common.close' | t }}</button>
+        </div>
+      </div>
+    } @else {
+      <app-notice tone="warning">{{ 'documents.ocrSimulated' | t }}</app-notice>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-4">
+        <div>
+          <app-doc-preview [doc]="d" />
+          <div class="mt-3 flex items-center justify-between text-xs text-muted">
+            <span>{{ client()?.name }}</span>
+            <button type="button" class="text-accent hover:underline" (click)="details.emit(d.id)">{{ 'documents.review.details' | t }}</button>
+          </div>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="approve()" id="review-form" novalidate class="space-y-3.5">
+          @if (d.ocr; as o) {
+            <div class="flex items-center justify-between rounded-lg border border-line px-3.5 py-2.5">
+              <span class="text-[13px] font-medium">{{ 'documents.review.confidence' | t }}</span>
+              <span class="badge" [class]="o.confidence >= low ? 'badge-success' : 'badge-warning'">{{ pct(o.confidence) }}%</span>
+            </div>
+          }
+
+          @for (f of [
+            { k: 'supplier', l: 'documents.review.supplier' },
+            { k: 'supplierJib', l: 'documents.review.supplierJib' },
+            { k: 'invoiceNumber', l: 'documents.review.invoiceNumber' }
+          ]; track f.k) {
+            <div>
+              <div class="flex items-center justify-between">
+                <label class="label" [for]="'rv-' + f.k">{{ f.l | t }}</label>
+                <span class="badge mb-1.5" [class]="isLow(f.k) ? 'badge-warning' : 'badge-success'">{{ pct(conf(f.k)) }}%</span>
+              </div>
+              <input [id]="'rv-' + f.k" class="input" [formControlName]="f.k" [class.invalid]="invalid(f.k)" [class.!border-warning]="isLow(f.k)" />
+              @if (invalid(f.k)) { <div class="field-error">{{ (f.k === 'supplierJib' ? 'common.invalidJib' : 'common.required') | t }}</div> }
+            </div>
+          }
+
+          <div class="grid grid-cols-2 gap-3">
+            @for (f of [
+              { k: 'issueDate', l: 'documents.review.issueDate' },
+              { k: 'dueDate', l: 'documents.review.dueDate' }
+            ]; track f.k) {
+              <div>
+                <div class="flex items-center justify-between">
+                  <label class="label" [for]="'rv-' + f.k">{{ f.l | t }}</label>
+                  <span class="badge mb-1.5" [class]="isLow(f.k) ? 'badge-warning' : 'badge-success'">{{ pct(conf(f.k)) }}%</span>
+                </div>
+                <input [id]="'rv-' + f.k" type="date" class="input" [formControlName]="f.k" [class.invalid]="invalid(f.k)" [class.!border-warning]="isLow(f.k)" />
+              </div>
+            }
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            @for (f of [
+              { k: 'taxBase', l: 'documents.review.taxBase' },
+              { k: 'vat', l: 'documents.review.vat' },
+              { k: 'total', l: 'documents.review.total' }
+            ]; track f.k) {
+              <div>
+                <div class="flex items-center justify-between">
+                  <label class="label" [for]="'rv-' + f.k">{{ f.l | t }}</label>
+                  <span class="badge mb-1.5" [class]="isLow(f.k) ? 'badge-warning' : 'badge-success'">{{ pct(conf(f.k)) }}%</span>
+                </div>
+                <input [id]="'rv-' + f.k" class="input tabular text-right" inputmode="decimal" [formControlName]="f.k" [class.invalid]="invalid(f.k) || (submitted() && !sumOk())" [class.!border-warning]="isLow(f.k)" />
+              </div>
+            }
+          </div>
+          @if (!sumOk() && (submitted() || form.dirty)) {
+            <div class="field-error">{{ 'documents.review.sumMismatch' | t }}</div>
+          }
+
+          <div>
+            <label class="label" for="rv-acc">{{ 'documents.review.account' | t }}</label>
+            <select id="rv-acc" class="select" formControlName="suggestedAccountCode">
+              @for (a of accounts(); track a.code) { <option [value]="a.code">{{ a.code }} – {{ a.name | lt }}</option> }
+            </select>
+            <p class="mt-1 text-xs text-subtle">{{ 'documents.review.accountHint' | t }}</p>
+          </div>
+        </form>
+      </div>
+    }
+  }
+  @if (!approved()) {
+    <div footer class="contents">
+      <button type="button" class="btn btn-ghost mr-auto" (click)="reject(true)"><app-icon name="send" /> {{ 'documents.review.requestCopy' | t }}</button>
+      <button type="button" class="btn btn-secondary" (click)="reject(false)"><app-icon name="x-circle" /> {{ 'documents.review.reject' | t }}</button>
+      <button type="submit" form="review-form" class="btn btn-primary" [disabled]="!session.allowed('document.approve')" [attr.title]="session.allowed('document.approve') ? null : ('documents.review.noPermission' | t)">
+        <app-icon name="check" /> {{ 'documents.review.approve' | t }}
+      </button>
+    </div>
+  }
+</app-modal>

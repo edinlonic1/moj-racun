@@ -1,0 +1,142 @@
+<div class="page">
+  <app-page-header [title]="'nav.clients' | t" [subtitle]="'clients.subtitle' | t" [demo]="true">
+    @if (session.allowed('client.edit')) {
+      <button type="button" class="btn btn-primary" (click)="add()">
+        <app-icon name="user-plus" /> {{ 'clients.add' | t }}
+      </button>
+    }
+  </app-page-header>
+
+  <div class="flex flex-wrap items-center gap-2 mb-4">
+    <button type="button" class="chip" [class.active]="!status()" (click)="setStatus('')">
+      {{ 'common.all' | t }}
+    </button>
+    @for (s of statuses; track s) {
+      <button type="button" class="chip" [class.active]="status() === s" (click)="setStatus(s)">
+        {{ 'status.client.' + s | t }}
+        <span class="tabular text-subtle">{{ counts()[s] ?? 0 }}</span>
+      </button>
+    }
+    <span class="mx-1 h-5 w-px bg-line"></span>
+    <button type="button" class="chip" [class.active]="mine()" (click)="toggleMine()" [disabled]="!session.employeeId()">
+      <app-icon name="user" [size]="13" /> {{ 'clients.myClients' | t }}
+    </button>
+  </div>
+
+  <div class="card overflow-hidden">
+    <div class="flex flex-wrap items-center gap-3 p-4 border-b border-line">
+      <div class="w-full sm:w-72">
+        <app-search-input
+          [value]="table.query()"
+          [placeholder]="'clients.searchPlaceholder' | t"
+          (valueChange)="table.setQuery($event)"
+        />
+      </div>
+      <select class="select !w-auto" [attr.aria-label]="'clients.col.industry' | t" [value]="industry()" (change)="set(industry, $any($event.target).value)">
+        <option value="">{{ 'clients.allIndustries' | t }}</option>
+        @for (i of industries; track i) { <option [value]="i">{{ 'enums.industry.' + i | t }}</option> }
+      </select>
+      <select class="select !w-auto" [attr.aria-label]="'clients.col.accountant' | t" [value]="accountant()" (change)="set(accountant, $any($event.target).value)">
+        <option value="">{{ 'common.allEmployees' | t }}</option>
+        @for (e of data.employees(); track e.id) { <option [value]="e.id">{{ e.name }}</option> }
+      </select>
+      <select class="select !w-auto" [attr.aria-label]="'clients.col.vat' | t" [value]="vat()" (change)="set(vat, $any($event.target).value)">
+        <option value="">{{ 'clients.vatAny' | t }}</option>
+        <option value="yes">{{ 'clients.vatYes' | t }}</option>
+        <option value="no">{{ 'clients.vatNo' | t }}</option>
+      </select>
+      @if (filtersActive()) {
+        <button type="button" class="btn btn-ghost btn-sm" (click)="clear()">
+          <app-icon name="x" [size]="14" /> {{ 'common.clearFilters' | t }}
+        </button>
+      }
+      <span class="ml-auto text-xs text-muted tabular">{{ table.total() }} / {{ data.clients().length }}</span>
+    </div>
+
+    @if (table.total() === 0) {
+      <app-empty icon="building-2" [title]="'clients.empty' | t" [message]="'common.noResults' | t">
+        @if (filtersActive()) {
+          <button type="button" class="btn btn-secondary" (click)="clear()">{{ 'common.clearFilters' | t }}</button>
+        }
+      </app-empty>
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th><app-sort-header key="name" [table]="table">{{ 'clients.col.company' | t }}</app-sort-header></th>
+              <th>{{ 'clients.col.vat' | t }}</th>
+              <th><app-sort-header key="industry" [table]="table">{{ 'clients.col.industry' | t }}</app-sort-header></th>
+              <th><app-sort-header key="city" [table]="table">{{ 'clients.col.city' | t }}</app-sort-header></th>
+              <th>{{ 'clients.col.contact' | t }}</th>
+              <th class="num"><app-sort-header key="fee" [table]="table">{{ 'clients.col.fee' | t }}</app-sort-header></th>
+              <th><app-sort-header key="accountant" [table]="table">{{ 'clients.col.accountant' | t }}</app-sort-header></th>
+              <th><app-sort-header key="status" [table]="table">{{ 'common.status' | t }}</app-sort-header></th>
+              <th class="num"><app-sort-header key="tasks" [table]="table">{{ 'clients.col.tasks' | t }}</app-sort-header></th>
+              <th><span class="sr-only">{{ 'common.actions' | t }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of table.rows(); track c.id) {
+              <tr>
+                <td>
+                  <a [routerLink]="['/clients', c.id]" class="font-medium text-fg hover:text-accent">{{ c.name }}</a>
+                  <div class="text-xs text-subtle tabular">{{ 'enums.legalForm.' + c.legalForm | t }} · JIB {{ c.jib }}</div>
+                </td>
+                <td class="tabular text-muted">{{ c.vatNumber ?? '—' }}</td>
+                <td class="text-muted">{{ 'enums.industry.' + c.industry | t }}</td>
+                <td class="text-muted">{{ c.city }}</td>
+                <td>
+                  <div>{{ c.contactPerson }}</div>
+                  <div class="text-xs text-subtle">{{ c.phone }} · {{ c.email }}</div>
+                </td>
+                <td class="num">{{ c.monthlyFee | money }}</td>
+                <td>
+                  @if (data.employee(c.accountantId); as e) {
+                    <span class="inline-flex items-center gap-2">
+                      <app-avatar [name]="e.name" [color]="e.color" [size]="24" />
+                      <span class="text-[13px]">{{ e.name }}</span>
+                    </span>
+                  }
+                </td>
+                <td><app-status domain="client" [value]="c.status" /></td>
+                <td class="num">
+                  @if (openTasks().get(c.id); as n) {
+                    <a [routerLink]="['/clients', c.id]" [queryParams]="{ tab: 'tasks' }" class="badge badge-info">{{ n }}</a>
+                  } @else { <span class="text-subtle">0</span> }
+                </td>
+                <td class="whitespace-nowrap text-right">
+                  @if (session.allowed('client.edit')) {
+                    <button type="button" class="btn-icon size-8" [attr.aria-label]="'common.edit' | t" (click)="edit(c)">
+                      <app-icon name="pencil" [size]="15" />
+                    </button>
+                  }
+                  @if (session.allowed('client.archive')) {
+                    @if (c.status === 'archived') {
+                      <button type="button" class="btn-icon size-8" [attr.aria-label]="'common.restore' | t" (click)="restore(c)">
+                        <app-icon name="rotate-ccw" [size]="15" />
+                      </button>
+                    } @else {
+                      <button type="button" class="btn-icon size-8" [attr.aria-label]="'common.archive' | t" (click)="archive(c)">
+                        <app-icon name="archive" [size]="15" />
+                      </button>
+                    }
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-pagination
+        [page]="table.page()"
+        [pageCount]="table.pageCount()"
+        [total]="table.total()"
+        [pageSize]="table.pageSize()"
+        (pageChange)="table.page.set($event)"
+      />
+    }
+  </div>
+</div>
+
+<app-client-form-drawer [(open)]="drawerOpen" [client]="editing()" />

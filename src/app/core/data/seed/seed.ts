@@ -35,11 +35,11 @@ import {
   AccountingService,
   ObligationType,
 } from '../models';
-import { invoiceTotals, toCents } from '../money';
+import { invoiceTotals, splitGross, toCents } from '../money';
 import { calculatePayroll } from '../payroll';
 import { ACCOUNTS, GRANT_DEFS, TAX_RULES } from './reference';
 
-export const DEMO_STATE_VERSION = 1;
+export const DEMO_STATE_VERSION = 2;
 
 function mulberry32(seed: number) {
   let a = seed;
@@ -1002,8 +1002,9 @@ export function createSeed(now: Date = new Date()): DemoState {
     const custs = partners.filter((p) => p.clientId === c.id && p.kind === 'customer');
     const sups = partners.filter((p) => p.clientId === c.id && p.kind === 'supplier');
     const vatRate = c.vatNumber ? 17 : 0;
-    const scale = c.size === 'medium' ? 2.2 : c.size === 'micro' ? 0.4 : 1;
-    const salesCount = c.officeId === 'o1' ? 3 : 2;
+    // sales volume grows with headcount so payroll-heavy clients still look profitable
+    const scale = (c.size === 'medium' ? 2.2 : c.size === 'micro' ? 0.4 : 1) * Math.min(3, Math.max(1, c.employeesCount / 4));
+    const salesCount = c.officeId === 'o1' ? 4 : 2;
     const purchaseCount = c.officeId === 'o1' ? 2 : 1;
     let sn = 0;
     let pn = 0;
@@ -1028,7 +1029,7 @@ export function createSeed(now: Date = new Date()): DemoState {
           lines.push({
             description: desc,
             quantity: 1,
-            unitPrice: toCents(int(min, max)),
+            unitPrice: toCents(Math.round(int(min, max) * Math.min(scale, 1) * 0.6)),
             vatRate: 17,
             discountPct: 0,
           });
@@ -1371,29 +1372,47 @@ export function createSeed(now: Date = new Date()): DemoState {
       });
   }
 
-  // ---------- Cash register ----------
+  // ---------- Cash register (every entry is booked against 2430) ----------
   const cashEntries: CashEntry[] = [];
   for (const cid of ['c11', 'c13', 'c10']) {
-    for (let i = 0; i < 6; i++) {
-      const date = addDays(T, -int(0, 40));
+    const client = clients.find((c) => c.id === cid)!;
+    const rows = Array.from({ length: 6 }, () => {
       const isIn = rand() > 0.35;
-      cashEntries.push({
-        id: nid('ca'),
-        clientId: cid,
-        date,
-        number: `BL-${String(i + 1).padStart(3, '0')}`,
-        description: isIn
-          ? 'Dnevni pazar'
-          : pick([
-              'Kupovina sitnog inventara',
-              'Uplata pazara na račun',
-              'Akontacija putnih troškova',
-            ]),
-        amount: (isIn ? 1 : -1) * toCents(int(80, 1600)),
-      });
-    }
+      return {
+        date: addDays(T, -int(0, 40)),
+        isIn,
+        description: isIn ? 'Dnevni pazar' : pick(['Kupovina sitnog inventara', 'Uplata pazara na račun', 'Akontacija putnih troškova']),
+        // payouts stay smaller than takings so the register never goes negative
+        amount: isIn ? toCents(int(400, 1600)) : -toCents(int(80, 350)),
+      };
+    }).sort((a, b) => a.date.localeCompare(b.date));
+    rows.forEach((r, i) => {
+      const number = `BL-${String(i + 1).padStart(3, '0')}`;
+      cashEntries.push({ id: nid('ca'), clientId: cid, date: r.date, number, description: r.description, amount: r.amount });
+      const abs = Math.abs(r.amount);
+      let lines: JournalEntry['lines'];
+      if (r.isIn) {
+        const { net, vat } = client.vatNumber ? splitGross(abs, 17) : { net: abs, vat: 0 };
+        lines = [
+          { accountCode: '2430', debit: abs, credit: 0, description: number },
+          { accountCode: client.industry === 'trade' ? '6010' : '6110', debit: 0, credit: net, description: r.description },
+          ...(vat ? [{ accountCode: '4700', debit: 0, credit: vat, description: 'PDV' }] : []),
+        ];
+      } else {
+        const counter = r.description.startsWith('Uplata pazara') ? '2410' : '5390';
+        lines = [
+          { accountCode: counter, debit: abs, credit: 0, description: r.description },
+          { accountCode: '2430', debit: 0, credit: abs, description: number },
+        ];
+      }
+      const je = postedJE(cid, r.date, `Blagajna ${number} – ${r.description}`, { type: 'manual' }, lines, client.accountantId);
+      if (!r.isIn && r.description.startsWith('Uplata pazara')) {
+        // the deposit also appears on the bank statement, already booked by this entry
+        const ba = bankAccounts.find((b) => b.clientId === cid && b.currency === 'BAM')!;
+        bankTransactions.push({ id: nid('bt'), bankAccountId: ba.id, clientId: cid, date: r.date, description: 'Polog pazara', counterparty: client.name, reference: number, amount: abs, status: 'matched', journalEntryId: je.id, statementId: `IZ-${r.date.slice(0, 7)}` });
+      }
+    });
   }
-
   // ---------- Other documents ----------
   const docFor = (
     c: Client,

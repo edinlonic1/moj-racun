@@ -1,0 +1,47 @@
+{
+  "greeting": "Dobar dan, {name}",
+  "range": "Period",
+  "activity": "Aktivnosti",
+  "noActivity": "Nema aktivnosti u odabranom periodu.",
+  "deadlines": "Nadolazeći rokovi",
+  "noDeadlines": "Nema otvorenih rokova.",
+  "daysLeft": "za {n} d",
+  "daysLate": "kasni {n} d",
+  "col": {
+    "deadline": "Rok",
+    "obligation": "Obaveza / klijent",
+    "status": "Status"
+  },
+  "kpi": {
+    "clients": "Ukupno klijenata",
+    "clientsHint": "{n} neaktivnih / u uvođenju",
+    "activeClients": "Aktivni klijenti",
+    "revenue": "Mjesečni prihod ureda",
+    "revenueHint": "zbir mjesečnih naknada",
+    "outstanding": "Neplaćene fakture",
+    "outstandingHint": "{n} faktura, {o} dospjelih",
+    "documents": "Dokumenti na obradi",
+    "documentsHint": "{n} čeka pregled",
+    "deadlines": "Poreski rokovi (30 dana)",
+    "deadlinesHint": "{n} s prekoračenim rokom",
+    "tasks": "Zadaci u toku",
+    "tasksHint": "{n} hitnih ili kasni",
+    "grants": "Pronađeni poticaji",
+    "grantsHint": "podobna podudaranja (MojPoticaj)"
+  },
+  "charts": {
+    "officeRevenueTitle": "Prihod ureda – 12 mjeseci",
+    "derivedHint": "iz naknada klijenata i evidencije sati",
+    "officeRevenue": "Prihod od naknada",
+    "workCost": "Trošak rada (sati × satnica)",
+    "pnlTitle": "Prihodi i rashodi klijenata",
+    "pnlHint": "knjiženi nalozi, min. 3 mjeseca",
+    "revenue": "Prihodi",
+    "expenses": "Rashodi",
+    "industryTitle": "Klijenti po djelatnosti",
+    "docsTitle": "Obrada dokumenata po mjesecima",
+    "tasksTitle": "Zadaci po statusu",
+    "profitTitle": "Najprofitabilniji klijenti",
+    "profitHint": "naknada minus trošak sati"
+  }
+}

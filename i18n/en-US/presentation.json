@@ -1,0 +1,127 @@
+{
+  "title": "Guided demo",
+  "subtitle": "Guided tour for clients and partners",
+  "minimize": "Hide panel",
+  "language": "Language",
+  "reset": "Reset data",
+  "actingAs": "Acting as",
+  "role": {
+    "owner": "Office owner",
+    "accountant": "Accountant",
+    "client": "Client"
+  },
+  "scenarios": "Scenarios",
+  "takeMeThere": "Take me there",
+  "next": "Next",
+  "progress": "{done} of {total} steps done",
+  "restart": "Restart",
+  "footer": "All data is fictional. Progress is detected from the data.",
+  "s1": {
+    "title": "Managing a new client",
+    "desc": "Add a client and follow the contract, onboarding task and activity.",
+    "step1": {
+      "title": "Open the client list",
+      "text": "Click \"New client\" at the top right."
+    },
+    "step2": {
+      "title": "Enter details and save",
+      "text": "Fill in the form (JIB has 13 digits), assign an accountant and save."
+    },
+    "step3": {
+      "title": "Client profile",
+      "text": "See the draft contract, onboarding task and activity entry."
+    },
+    "step4": {
+      "title": "Dashboard",
+      "text": "The client count on the dashboard has updated."
+    }
+  },
+  "s2": {
+    "title": "Purchase invoice & OCR",
+    "desc": "Upload an invoice, review the OCR and post the entry.",
+    "step1": {
+      "title": "Upload a document",
+      "text": "Drag a file (e.g. racun-hifa.jpg) and pick the client."
+    },
+    "step2": {
+      "title": "Wait for OCR",
+      "text": "Simulated processing takes about 2 seconds. Then click \"Review\"."
+    },
+    "step3": {
+      "title": "Check and approve",
+      "text": "Adjust fields, check confidence and click \"Approve\"."
+    },
+    "step4": {
+      "title": "Post the entry",
+      "text": "Find the draft in journal entries and post it."
+    }
+  },
+  "s3": {
+    "title": "Missing documentation",
+    "desc": "Request a document from the client and follow it through the portal.",
+    "step1": {
+      "title": "Request a document",
+      "text": "On the Una Trade profile click \"Request document\" and choose \"Bank statement\"."
+    },
+    "step2": {
+      "title": "Sign in as the client",
+      "text": "Emir Delić sees the notification and the open request in the portal."
+    },
+    "step3": {
+      "title": "Upload the document",
+      "text": "The client uploads the requested document and the request becomes fulfilled."
+    },
+    "step4": {
+      "title": "Back in the office",
+      "text": "The task moved to \"In review\" and a notification arrived."
+    }
+  },
+  "s4": {
+    "title": "Discovering a grant",
+    "desc": "Find a grant for a client and start an application.",
+    "step1": {
+      "title": "Open MojPoticaj",
+      "text": "Browse current calls and filters."
+    },
+    "step2": {
+      "title": "Smart matching",
+      "text": "Pick client Una Trade and see ranked matches with reasons."
+    },
+    "step3": {
+      "title": "Start an application",
+      "text": "Click \"Start application\" – it appears in the pipeline."
+    },
+    "step4": {
+      "title": "Client view",
+      "text": "The client sees the application in their portal."
+    }
+  },
+  "s5": {
+    "title": "Connecting an external system",
+    "desc": "Connect an external system and run a sync (simulated).",
+    "step1": {
+      "title": "Connect an integration",
+      "text": "Pick Gmail or Pantheon, enter demo credentials, test and connect."
+    },
+    "step2": {
+      "title": "Connection details",
+      "text": "See settings, mappings and connection status."
+    },
+    "step3": {
+      "title": "Synchronise",
+      "text": "Click \"Sync\" and review the logs."
+    }
+  },
+  "s6": {
+    "title": "Financial reporting",
+    "desc": "Demo P&L, ratios and export.",
+    "step1": {
+      "title": "Client financial overview",
+      "text": "On a client profile open the financial overview and export CSV."
+    },
+    "step2": {
+      "title": "Office reports",
+      "text": "See office-wide analytics in Reports."
+    }
+  }
+}

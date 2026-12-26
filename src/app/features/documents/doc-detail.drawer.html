@@ -1,0 +1,91 @@
+<app-drawer [(open)]="open" [title]="doc()?.name ?? ''" [subtitle]="client()?.name ?? ''" [width]="640">
+  @if (doc(); as d) {
+    <div class="space-y-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <app-status domain="document" [value]="d.status" />
+        <span class="badge badge-neutral">{{ 'enums.docCategory.' + d.category | t }}</span>
+        <span class="badge badge-neutral">{{ 'enums.source.' + d.source | t }}</span>
+      </div>
+
+      <app-doc-preview [doc]="d" />
+
+      @if (canReview()) {
+        <button type="button" class="btn btn-primary w-full" (click)="review.emit(d.id)">
+          <app-icon name="file-search" /> {{ 'documents.review.open' | t }}
+        </button>
+      }
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="btn btn-secondary" (click)="download()"><app-icon name="download" /> {{ 'common.download' | t }}</button>
+        <label class="btn btn-secondary cursor-pointer">
+          <app-icon name="file-up" /> {{ 'documents.detail.newVersion' | t }}
+          <input type="file" class="sr-only" (change)="newVersion($event)" />
+        </label>
+        @if (d.journalEntryId) {
+          <a routerLink="/accounting/journal" [queryParams]="{ open: d.journalEntryId }" class="btn btn-secondary"><app-icon name="book-open" /> {{ 'documents.review.openEntry' | t }}</a>
+        }
+        @if (d.status !== 'archived') {
+          <button type="button" class="btn btn-ghost ml-auto" (click)="archive()"><app-icon name="archive" /> {{ 'common.archive' | t }}</button>
+        }
+      </div>
+
+      <section>
+        <h3 class="text-[13px] font-semibold mb-2">{{ 'documents.detail.metadata' | t }}</h3>
+        <dl class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-[13px]">
+          <div><dt class="text-xs text-muted">{{ 'common.client' | t }}</dt><dd><a [routerLink]="['/clients', d.clientId]" class="text-accent hover:underline">{{ client()?.name }}</a></dd></div>
+          <div><dt class="text-xs text-muted">{{ 'documents.detail.size' | t }}</dt><dd class="tabular">{{ size(d.sizeKb) }} · {{ d.mime }}</dd></div>
+          <div><dt class="text-xs text-muted">{{ 'documents.detail.uploaded' | t }}</dt><dd class="tabular">{{ d.uploadedAt | datetime }}</dd></div>
+          <div><dt class="text-xs text-muted">{{ 'documents.detail.uploadedBy' | t }}</dt><dd>{{ d.uploadedBy }}</dd></div>
+        </dl>
+      </section>
+
+      @if (d.ocr; as o) {
+        @if (d.status !== 'review') {
+          <section>
+            <h3 class="text-[13px] font-semibold mb-2">{{ 'documents.detail.extracted' | t }}</h3>
+            <dl class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-[13px]">
+              <div><dt class="text-xs text-muted">{{ 'documents.review.supplier' | t }}</dt><dd>{{ o.supplier }}</dd></div>
+              <div><dt class="text-xs text-muted">{{ 'documents.review.invoiceNumber' | t }}</dt><dd class="tabular">{{ o.invoiceNumber }}</dd></div>
+              <div><dt class="text-xs text-muted">{{ 'documents.review.issueDate' | t }}</dt><dd class="tabular">{{ o.issueDate | date }}</dd></div>
+              <div><dt class="text-xs text-muted">{{ 'documents.review.total' | t }}</dt><dd class="tabular font-semibold">{{ o.total | money: o.currency }}</dd></div>
+            </dl>
+          </section>
+        }
+      }
+
+      <section>
+        <h3 class="text-[13px] font-semibold mb-2">{{ 'documents.detail.access' | t }}</h3>
+        <select class="select" [attr.aria-label]="'documents.detail.access' | t" [value]="d.access" (change)="setAccess($any($event.target).value)">
+          @for (a of accesses; track a) { <option [value]="a">{{ 'documents.access.' + a | t }}</option> }
+        </select>
+      </section>
+
+      <section>
+        <h3 class="text-[13px] font-semibold mb-2">{{ 'documents.detail.tags' | t }}</h3>
+        <div class="flex flex-wrap gap-1.5 mb-2">
+          @for (tag of d.tags; track tag) {
+            <span class="badge badge-accent">{{ tag }}
+              <button type="button" class="ml-0.5 hover:opacity-70" [attr.aria-label]="('common.delete' | t) + ' ' + tag" (click)="removeTag(tag)"><app-icon name="x" [size]="11" /></button>
+            </span>
+          } @empty { <span class="text-xs text-subtle">{{ 'documents.detail.noTags' | t }}</span> }
+        </div>
+        <form class="flex gap-2" (submit)="$event.preventDefault(); addTag()">
+          <input class="input" [value]="tagDraft()" (input)="tagDraft.set($any($event.target).value)" [placeholder]="'documents.detail.addTag' | t" [attr.aria-label]="'documents.detail.addTag' | t" />
+          <button type="submit" class="btn btn-secondary"><app-icon name="plus" /> {{ 'common.add' | t }}</button>
+        </form>
+      </section>
+
+      <section>
+        <h3 class="text-[13px] font-semibold mb-2">{{ 'documents.detail.versions' | t }}</h3>
+        <ul class="divide-y divide-line rounded-lg border border-line">
+          @for (v of d.versions.slice().reverse(); track v.version) {
+            <li class="flex items-center justify-between gap-3 px-3.5 py-2.5 text-[13px]">
+              <div><span class="font-medium">v{{ v.version }}</span> · {{ v.note }}<div class="text-xs text-subtle">{{ v.by }} · {{ v.at | datetime }}</div></div>
+              <span class="text-xs text-muted tabular">{{ size(v.sizeKb) }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  }
+</app-drawer>

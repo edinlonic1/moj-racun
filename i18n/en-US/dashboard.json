@@ -1,0 +1,47 @@
+{
+  "greeting": "Good day, {name}",
+  "range": "Period",
+  "activity": "Activity",
+  "noActivity": "No activity in the selected period.",
+  "deadlines": "Upcoming deadlines",
+  "noDeadlines": "No open deadlines.",
+  "daysLeft": "in {n} d",
+  "daysLate": "{n} d overdue",
+  "col": {
+    "deadline": "Deadline",
+    "obligation": "Obligation / client",
+    "status": "Status"
+  },
+  "kpi": {
+    "clients": "Total clients",
+    "clientsHint": "{n} inactive / onboarding",
+    "activeClients": "Active clients",
+    "revenue": "Monthly office revenue",
+    "revenueHint": "sum of monthly fees",
+    "outstanding": "Outstanding invoices",
+    "outstandingHint": "{n} invoices, {o} overdue",
+    "documents": "Documents in processing",
+    "documentsHint": "{n} awaiting review",
+    "deadlines": "Tax deadlines (30 days)",
+    "deadlinesHint": "{n} past due",
+    "tasks": "Tasks in progress",
+    "tasksHint": "{n} urgent or late",
+    "grants": "Grants discovered",
+    "grantsHint": "eligible matches (MojPoticaj)"
+  },
+  "charts": {
+    "officeRevenueTitle": "Office revenue – 12 months",
+    "derivedHint": "from client fees and time tracking",
+    "officeRevenue": "Fee revenue",
+    "workCost": "Work cost (hours × rate)",
+    "pnlTitle": "Client revenue vs expenses",
+    "pnlHint": "posted entries, min. 3 months",
+    "revenue": "Revenue",
+    "expenses": "Expenses",
+    "industryTitle": "Clients by industry",
+    "docsTitle": "Document processing by month",
+    "tasksTitle": "Tasks by status",
+    "profitTitle": "Most profitable clients",
+    "profitHint": "fee minus cost of hours"
+  }
+}

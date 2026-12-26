@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
-import { ComingSoonComponent } from '../../shared/ui/coming-soon';
 
-export const routes: Routes = [{ path: '**', component: ComingSoonComponent, data: { titleKey: 'nav.tasks' } }];
+export const routes: Routes = [
+  { path: '', loadComponent: () => import('./tasks.page').then((m) => m.TasksPage) },
+  { path: 'automation', loadComponent: () => import('./automation.page').then((m) => m.AutomationPage) },
+];

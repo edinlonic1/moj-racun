@@ -1,0 +1,180 @@
+<div class="page">
+  <app-page-header [title]="'tasks.title' | t" [subtitle]="'tasks.subtitle' | t">
+    <a class="btn btn-secondary" routerLink="/tasks/automation"><app-icon name="workflow" /> {{ 'tasks.automation.link' | t }}</a>
+    <button type="button" class="btn btn-primary" (click)="createOpen.set(true)"><app-icon name="plus" /> {{ 'tasks.new' | t }}</button>
+  </app-page-header>
+
+  <div class="card">
+    <div class="flex flex-wrap items-center gap-2 p-3 border-b border-line">
+      <div class="tabs border-0">
+        @for (v of views; track v) {
+          <button type="button" class="tab" [class.active]="view() === v" (click)="view.set(v)">{{ 'tasks.view.' + v | t }}</button>
+        }
+      </div>
+      <div class="flex-1"></div>
+      <div class="flex rounded-lg border border-line p-0.5" role="group" [attr.aria-label]="'tasks.scope.label' | t">
+        <button type="button" class="h-7 px-3 rounded-md text-xs font-semibold cursor-pointer" [class]="ts.scope() === 'my' ? 'bg-accent-soft text-accent' : 'text-muted'" [disabled]="!session.employeeId()" (click)="ts.scope.set('my')">{{ 'tasks.scope.my' | t }}</button>
+        <button type="button" class="h-7 px-3 rounded-md text-xs font-semibold cursor-pointer" [class]="ts.scope() === 'team' ? 'bg-accent-soft text-accent' : 'text-muted'" (click)="ts.scope.set('team')">{{ 'tasks.scope.team' | t }}</button>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-6 gap-2 p-3 border-b border-line">
+      <div class="col-span-2 lg:col-span-2">
+        <app-search-input [value]="ts.query()" [placeholder]="'tasks.search' | t" (valueChange)="ts.query.set($event)" />
+      </div>
+      <select class="select" [value]="ts.clientId()" (change)="ts.clientId.set($any($event.target).value)" [attr.aria-label]="'common.client' | t">
+        <option value="">{{ 'common.allClients' | t }}</option>
+        @for (c of data.activeClients(); track c.id) { <option [value]="c.id">{{ c.name }}</option> }
+      </select>
+      <select class="select" [value]="ts.assigneeId()" (change)="ts.assigneeId.set($any($event.target).value)" [attr.aria-label]="'common.assignee' | t">
+        <option value="">{{ 'common.allEmployees' | t }}</option>
+        @for (e of data.employees(); track e.id) { <option [value]="e.id">{{ e.name }}</option> }
+      </select>
+      <select class="select" [value]="ts.priority()" (change)="ts.priority.set($any($event.target).value)" [attr.aria-label]="'common.priority' | t">
+        <option value="">{{ 'tasks.allPriorities' | t }}</option>
+        @for (p of priorities; track p) { <option [value]="p">{{ 'status.priority.' + p | t }}</option> }
+      </select>
+      <select class="select" [value]="ts.source()" (change)="ts.source.set($any($event.target).value)" [attr.aria-label]="'tasks.source.label' | t">
+        <option value="">{{ 'tasks.allSources' | t }}</option>
+        @for (s of sources; track s) { <option [value]="s">{{ 'tasks.source.' + s | t }}</option> }
+      </select>
+    </div>
+    @if (ts.hasFilters()) {
+      <div class="px-3 py-2 border-b border-line text-xs text-muted flex items-center gap-3">
+        {{ 'tasks.resultCount' | t: { n: ts.filtered().length } }}
+        <button type="button" class="text-accent font-medium cursor-pointer" (click)="ts.clearFilters()">{{ 'common.clearFilters' | t }}</button>
+      </div>
+    }
+
+    @switch (view()) {
+      @case ('kanban') {
+        <div class="overflow-x-auto">
+          <div class="grid grid-flow-col auto-cols-[minmax(250px,1fr)] gap-3 p-3 min-w-max lg:min-w-0 lg:grid-flow-row lg:grid-cols-5">
+            @for (col of columns(); track col.status) {
+              <section
+                class="rounded-xl bg-surface-2 border border-line flex flex-col max-h-[68vh]"
+                [class.ring-2]="dragOver() === col.status"
+                [class.ring-accent]="dragOver() === col.status"
+                (dragover)="allowDrop($event, col.status)"
+                (dragleave)="dragOver.set(null)"
+                (drop)="onDrop($event, col.status)"
+                [attr.aria-label]="'status.task.' + col.status | t"
+              >
+                <header class="flex items-center justify-between px-3 py-2.5">
+                  <app-status domain="task" [value]="col.status" />
+                  <span class="text-xs text-muted tabular">{{ col.tasks.length }}</span>
+                </header>
+                <div class="flex-1 overflow-y-auto px-2 pb-2 space-y-2">
+                  @for (t of col.tasks; track t.id) {
+                    <article
+                      class="rounded-lg border border-line bg-surface p-3 shadow-card cursor-grab active:cursor-grabbing"
+                      draggable="true"
+                      (dragstart)="onDragStart($event, t.id)"
+                    >
+                      <div class="flex items-start gap-2">
+                        <button type="button" class="flex-1 min-w-0 text-left text-[13px] font-medium leading-snug cursor-pointer hover:text-accent" (click)="open(t.id)">{{ t.title }}</button>
+                        <app-dropdown [width]="190">
+                          <button trigger type="button" class="btn-icon size-7" [attr.aria-label]="'tasks.moveTo' | t"><app-icon name="more-horizontal" [size]="15" /></button>
+                          <div class="px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wide text-subtle">{{ 'tasks.moveTo' | t }}</div>
+                          @for (s of statuses; track s) {
+                            <button type="button" data-close role="menuitem" class="w-full flex items-center gap-2 px-3 py-1.5 text-left text-[12.5px] hover:bg-surface-3 cursor-pointer disabled:opacity-40" [disabled]="s === t.status" (click)="ts.setStatus(t.id, s)">
+                              @if (s === t.status) { <app-icon name="check" [size]="13" /> } @else { <span class="w-[13px]"></span> }
+                              {{ 'status.task.' + s | t }}
+                            </button>
+                          }
+                        </app-dropdown>
+                      </div>
+                      @if (t.clientId) { <div class="mt-1 text-xs text-muted truncate">{{ ts.clientName(t.clientId) }}</div> }
+                      <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                        <app-status domain="priority" [value]="t.priority" />
+                        @if (ts.overdue(t)) { <app-status domain="task" value="overdue" /> }
+                        @if (t.source !== 'manual') { <span class="badge badge-neutral">{{ 'tasks.source.' + t.source | t }}</span> }
+                      </div>
+                      <div class="mt-2.5 flex items-center justify-between text-xs text-subtle">
+                        <span class="inline-flex items-center gap-1" [class.text-danger]="ts.overdue(t)"><app-icon name="calendar-days" [size]="12" />{{ t.dueDate | date }}</span>
+                        <span class="inline-flex items-center gap-2">
+                          @if (t.checklist.length) { <span class="inline-flex items-center gap-0.5"><app-icon name="list-checks" [size]="12" />{{ doneCount(t) }}/{{ t.checklist.length }}</span> }
+                          @if (t.comments.length) { <span class="inline-flex items-center gap-0.5"><app-icon name="message-square" [size]="12" />{{ t.comments.length }}</span> }
+                          <app-avatar [name]="data.employee(t.assigneeId)?.name ?? '?'" [color]="data.employee(t.assigneeId)?.color ?? ''" [size]="22" />
+                        </span>
+                      </div>
+                    </article>
+                  } @empty {
+                    <div class="text-center text-xs text-subtle py-6">{{ 'tasks.emptyColumn' | t }}</div>
+                  }
+                </div>
+              </section>
+            }
+          </div>
+        </div>
+      }
+      @case ('table') {
+        <div class="overflow-x-auto">
+          <table class="table">
+            <thead>
+              <tr>
+                <th><app-sort-header key="title" [table]="table">{{ 'tasks.col.title' | t }}</app-sort-header></th>
+                <th><app-sort-header key="client" [table]="table">{{ 'common.client' | t }}</app-sort-header></th>
+                <th><app-sort-header key="assignee" [table]="table">{{ 'common.assignee' | t }}</app-sort-header></th>
+                <th><app-sort-header key="priority" [table]="table">{{ 'common.priority' | t }}</app-sort-header></th>
+                <th><app-sort-header key="due" [table]="table">{{ 'common.dueDate' | t }}</app-sort-header></th>
+                <th><app-sort-header key="status" [table]="table">{{ 'common.status' | t }}</app-sort-header></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (t of table.rows(); track t.id) {
+                <tr class="cursor-pointer" (click)="open(t.id)">
+                  <td class="max-w-[320px]"><button type="button" class="text-left font-medium hover:text-accent cursor-pointer truncate max-w-full block" (click)="open(t.id); $event.stopPropagation()">{{ t.title }}</button></td>
+                  <td class="text-muted">{{ ts.clientName(t.clientId) || '—' }}</td>
+                  <td><span class="inline-flex items-center gap-2"><app-avatar [name]="data.employee(t.assigneeId)?.name ?? '?'" [color]="data.employee(t.assigneeId)?.color ?? ''" [size]="22" />{{ data.employee(t.assigneeId)?.name }}</span></td>
+                  <td><app-status domain="priority" [value]="t.priority" /></td>
+                  <td class="tabular" [class.text-danger]="ts.overdue(t)">{{ t.dueDate | date }}</td>
+                  <td>
+                    <span class="inline-flex flex-wrap gap-1 items-center">
+                      <app-status domain="task" [value]="t.status" />
+                      @if (ts.overdue(t)) { <app-status domain="task" value="overdue" /> }
+                    </span>
+                  </td>
+                </tr>
+              } @empty {
+                <tr><td colspan="6"><app-empty icon="list-checks" [title]="'tasks.empty' | t" [message]="'common.noResults' | t" /></td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <app-pagination [page]="table.page()" [pageCount]="table.pageCount()" [total]="table.total()" [pageSize]="table.pageSize()" (pageChange)="table.page.set($event)" />
+      }
+      @case ('calendar') {
+        <div class="flex items-center gap-2 p-3 border-b border-line">
+          <button type="button" class="btn btn-secondary btn-sm" (click)="calAnchor.set(ts.today)">{{ 'common.today' | t }}</button>
+          <button type="button" class="btn-icon" (click)="moveCal(-1)" [attr.aria-label]="'common.previous' | t"><app-icon name="chevron-left" /></button>
+          <button type="button" class="btn-icon" (click)="moveCal(1)" [attr.aria-label]="'common.next' | t"><app-icon name="chevron-right" /></button>
+          <h2 class="text-[15px] font-semibold capitalize">{{ calTitle() }}</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <div class="min-w-[640px]">
+            <div class="grid grid-cols-7 border-b border-line text-[11px] font-semibold uppercase tracking-wide text-subtle">
+              @for (d of calHeader(); track d) { <div class="px-2 py-2">{{ d }}</div> }
+            </div>
+            <div class="grid grid-cols-7">
+              @for (c of calGrid(); track c.date) {
+                <div class="min-h-[96px] border-b border-r border-line p-1.5 [&:nth-child(7n)]:border-r-0" [class.bg-surface-2]="!c.inMonth">
+                  <div class="text-xs font-medium mb-1" [class]="c.date === ts.today ? 'text-accent font-bold' : c.inMonth ? '' : 'text-subtle'">{{ +c.date.slice(8) }}</div>
+                  <div class="space-y-0.5">
+                    @for (t of byDue().get(c.date)?.slice(0, 3); track t.id) {
+                      <button type="button" class="w-full text-left truncate rounded px-1.5 py-0.5 text-[11px] font-medium cursor-pointer"
+                        [class]="t.status === 'done' ? 'bg-success-soft text-success' : ts.overdue(t) ? 'bg-danger-soft text-danger' : 'bg-accent-soft text-accent'" (click)="open(t.id)">{{ t.title }}</button>
+                    }
+                    @if ((byDue().get(c.date)?.length ?? 0) > 3) { <div class="text-[11px] text-muted px-1">{{ 'calendar.more' | t: { n: (byDue().get(c.date)?.length ?? 0) - 3 } }}</div> }
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>
+
+<app-task-create-drawer [(open)]="createOpen" (created)="open($event)" />
+<app-task-detail-drawer [taskId]="openId()" (closed)="closeDetail()" />

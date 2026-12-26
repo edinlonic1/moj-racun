@@ -1,0 +1,114 @@
+{
+  "title": "AI asistent",
+  "newChat": "Novi razgovor",
+  "untitled": "Novi razgovor",
+  "noChats": "Još nema razgovora.",
+  "conversations": "Razgovori",
+  "simulatedBadge": "Simulirani AI – nijedan model nije povezan",
+  "context": "Kontekst",
+  "contextOffice": "Cijeli ured",
+  "welcome": "Zdravo, {name}. Kako vam mogu pomoći?",
+  "welcomeText": "Postavite pitanje o klijentima, zadacima, rokovima ili poticajima – odgovaram iz podataka vašeg ureda. Odaberite kontekst iznad za pitanja o jednom klijentu.",
+  "placeholder": "Postavite pitanje… (Enter za slanje)",
+  "send": "Pošalji",
+  "typing": "Asistent piše",
+  "disclaimer": "Demo: odgovori se grade iz podataka u aplikaciji pomoću pravila, bez jezičkog modela. Provjerite važne informacije.",
+  "error": "Došlo je do greške pri pripremi odgovora. Pokušajte ponovo.",
+  "productionNote": "Kako bi ovo radilo u produkciji: pravi model (npr. Claude preko backend proxyja, s pozivanjem alata nad istim API-jem podataka) implementira isti AssistantProvider interfejs; korisnički interfejs se ne mijenja. Pristup podacima ostaje ograničen na ured i ovlaštenja korisnika.",
+  "confirm": {
+    "title": "Obrisati razgovor?",
+    "message": "Historija ovog razgovora bit će trajno obrisana."
+  },
+  "toast": {
+    "taskCreated": "Zadatak za podsjetnik je kreiran.",
+    "requestsSent": "Zahtjeva poslano klijentima: {n}"
+  },
+  "prompts": {
+    "missing_documents": "Koji klijenti nisu dostavili dokumente ovaj mjesec?",
+    "overdue_tasks": "Prikaži zadatke koji kasne",
+    "unprocessed": "Koji klijenti imaju najviše neobrađenih faktura/dokumenata?",
+    "financial_summary": "Sažmi finansijsko poslovanje klijenta",
+    "grants": "Pronađi relevantne poticaje za klijenta",
+    "tax_deadlines": "Koji su nadolazeći poreski rokovi?",
+    "least_profitable": "Koji su najmanje profitabilni klijenti?",
+    "recent_activity": "Sažmi nedavne računovodstvene aktivnosti"
+  },
+  "action": {
+    "requestDocs": "Zatraži dokumente ({n} klijenata)",
+    "reminderTask": "Kreiraj zadatak podsjetnik",
+    "openTasks": "Otvori zadatke",
+    "openDocuments": "Otvori dokumente",
+    "openReports": "Otvori izvještaje",
+    "openGrants": "Otvori poticaje",
+    "openTaxCalendar": "Otvori poreski kalendar",
+    "openDashboard": "Otvori kontrolnu tablu"
+  },
+  "a": {
+    "col": {
+      "lastUpload": "Zadnji dokument",
+      "openRequests": "Otvoreni zahtjevi",
+      "task": "Zadatak",
+      "daysLate": "Dana kašnjenja",
+      "docs": "Dokumenti",
+      "draftInvoices": "Nacrti faktura",
+      "revenue": "Prihodi",
+      "expenses": "Rashodi",
+      "profit": "Dobit",
+      "grant": "Poticaj",
+      "match": "Podudaranje",
+      "upTo": "Do iznosa",
+      "obligation": "Obaveza",
+      "daysLeft": "Dana do roka",
+      "fee3m": "Naknada (3 mj.)",
+      "hours": "Sati",
+      "cost": "Trošak rada",
+      "marginPct": "Marža"
+    },
+    "missingDocs": {
+      "none": "Svi aktivni klijenti su ovaj mjesec dostavili barem jedan dokument.",
+      "intro": "**{n} klijenata** nije dostavilo nijedan dokument za {month}. Prikazujem prvih nekoliko:",
+      "requestTitle": "Dokumentacija za tekući mjesec (izvodi i fakture)",
+      "taskTitle": "Podsjetiti klijente na dostavu dokumentacije",
+      "taskDesc": "Kreirano iz AI asistenta: {n} klijenata nije dostavilo dokumente ovaj mjesec."
+    },
+    "overdue": {
+      "none": "Nema zadataka koji kasne. Sve je u roku.",
+      "intro": "Imate **{n} zadataka** koji kasne. Najstariji su na vrhu:",
+      "taskTitle": "Pregled zadataka koji kasne",
+      "taskDesc": "Kreirano iz AI asistenta: {n} zadataka je prekoračilo rok."
+    },
+    "unprocessed": {
+      "none": "Nema neobrađenih dokumenata ni faktura u nacrtu.",
+      "intro": "Ukupno čeka obradu **{n} stavki**. Najviše ih ima klijent **{client}**."
+    },
+    "fin": {
+      "pickClient": "Za sažetak jednog klijenta odaberite klijenta u polju „Kontekst”. Ispod su klijenti s najvećim prihodima u zadnjih 6 mjeseci:",
+      "intro": "**{client}** – zadnjih 6 mjeseci: prihodi **{revenue}**, rashodi **{expenses}**, dobit **{profit}** (marža {margin}%).",
+      "trendUp": "Prihodi u zadnja 3 mjeseca su **{n}% viši** nego u prethodna 3.",
+      "trendDown": "Prihodi u zadnja 3 mjeseca su **{n}% niži** nego u prethodna 3."
+    },
+    "grants": {
+      "none": "Trenutno nema poziva za koje ispunjavaju sve uslove. Provjerite karticu „Pametno uparivanje”.",
+      "introClient": "Za **{client}** postoji **{n} podobnih poziva**. Svi pozivi su fiktivni demo podaci.",
+      "introOffice": "Najbolja podudaranja u uredu (**{n}**). Svi pozivi su fiktivni demo podaci."
+    },
+    "tax": {
+      "none": "Nema neizvršenih poreskih obaveza u narednih 30 dana.",
+      "intro": "**{n} poreskih obaveza** dospijeva u narednih 30 dana, od čega **{overdue}** kasni.",
+      "taskTitle": "Pregled nadolazećih poreskih rokova",
+      "taskDesc": "Kreirano iz AI asistenta: {n} obaveza dospijeva u narednih 30 dana."
+    },
+    "profit": {
+      "none": "Nema dovoljno podataka o utrošenom vremenu.",
+      "intro": "Najmanje profitabilan je **{client}** (marža {pct}% u zadnja 3 mjeseca).",
+      "note": "Marža = mjesečna naknada × 3 umanjena za sate × satnicu zaposlenih (zadnjih 90 dana). Demo izračun."
+    },
+    "activity": {
+      "none": "Nema nedavnih aktivnosti.",
+      "intro": "Nedavno: **{docs}** učitanih dokumenata, **{invoices}** faktura i **{tasks}** završenih zadataka. Zadnje aktivnosti:"
+    },
+    "unknown": {
+      "intro": "Još nisam siguran kako da odgovorim na to. Mogu pomoći oko sljedećeg:"
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "title": "AI assistant",
+  "newChat": "New conversation",
+  "untitled": "New conversation",
+  "noChats": "No conversations yet.",
+  "conversations": "Conversations",
+  "simulatedBadge": "Simulated AI – no model connected",
+  "context": "Context",
+  "contextOffice": "Whole office",
+  "welcome": "Hi {name}, how can I help?",
+  "welcomeText": "Ask about clients, tasks, deadlines or grants – I answer from your office's data. Choose a context above for single-client questions.",
+  "placeholder": "Ask a question… (Enter to send)",
+  "send": "Send",
+  "typing": "Assistant is typing",
+  "disclaimer": "Demo: answers are built from in-app data using rules, without a language model. Verify important information.",
+  "error": "Something went wrong while preparing the answer. Please try again.",
+  "productionNote": "How this works in production: a real model (e.g. Claude behind a backend proxy, with tool calling over the same data API) implements the same AssistantProvider interface; the UI does not change. Data access stays limited to the office and the user's permissions.",
+  "confirm": {
+    "title": "Delete conversation?",
+    "message": "This conversation history will be permanently deleted."
+  },
+  "toast": {
+    "taskCreated": "Reminder task created.",
+    "requestsSent": "Requests sent to clients: {n}"
+  },
+  "prompts": {
+    "missing_documents": "Which clients haven't submitted documents this month?",
+    "overdue_tasks": "Show overdue tasks",
+    "unprocessed": "Which clients have the most unprocessed invoices/documents?",
+    "financial_summary": "Summarize client financial performance",
+    "grants": "Find relevant grants for client",
+    "tax_deadlines": "What are the upcoming tax deadlines?",
+    "least_profitable": "Who are the least profitable clients?",
+    "recent_activity": "Summarize recent accounting activity"
+  },
+  "action": {
+    "requestDocs": "Request documents ({n} clients)",
+    "reminderTask": "Create reminder task",
+    "openTasks": "Open tasks",
+    "openDocuments": "Open documents",
+    "openReports": "Open reports",
+    "openGrants": "Open grants",
+    "openTaxCalendar": "Open tax calendar",
+    "openDashboard": "Open dashboard"
+  },
+  "a": {
+    "col": {
+      "lastUpload": "Last document",
+      "openRequests": "Open requests",
+      "task": "Task",
+      "daysLate": "Days late",
+      "docs": "Documents",
+      "draftInvoices": "Draft invoices",
+      "revenue": "Revenue",
+      "expenses": "Expenses",
+      "profit": "Profit",
+      "grant": "Grant",
+      "match": "Match",
+      "upTo": "Up to",
+      "obligation": "Obligation",
+      "daysLeft": "Days left",
+      "fee3m": "Fees (3 mo.)",
+      "hours": "Hours",
+      "cost": "Labour cost",
+      "marginPct": "Margin"
+    },
+    "missingDocs": {
+      "none": "All active clients have submitted at least one document this month.",
+      "intro": "**{n} clients** have not submitted any document for {month}. Showing the first few:",
+      "requestTitle": "Documentation for the current month (statements and invoices)",
+      "taskTitle": "Remind clients to submit documentation",
+      "taskDesc": "Created from the AI assistant: {n} clients have not submitted documents this month."
+    },
+    "overdue": {
+      "none": "There are no overdue tasks. Everything is on schedule.",
+      "intro": "You have **{n} overdue tasks**. The oldest are at the top:",
+      "taskTitle": "Review overdue tasks",
+      "taskDesc": "Created from the AI assistant: {n} tasks are past their due date."
+    },
+    "unprocessed": {
+      "none": "There are no unprocessed documents or draft invoices.",
+      "intro": "In total **{n} items** await processing. **{client}** has the most."
+    },
+    "fin": {
+      "pickClient": "Choose a client in the \"Context\" field for a single-client summary. Below are the clients with the highest revenue over the last 6 months:",
+      "intro": "**{client}** – last 6 months: revenue **{revenue}**, expenses **{expenses}**, profit **{profit}** ({margin}% margin).",
+      "trendUp": "Revenue in the last 3 months is **{n}% higher** than in the previous 3.",
+      "trendDown": "Revenue in the last 3 months is **{n}% lower** than in the previous 3."
+    },
+    "grants": {
+      "none": "There are currently no calls for which all requirements are met. Check the \"Smart matching\" tab.",
+      "introClient": "There are **{n} eligible calls** for **{client}**. All calls are fictional demo data.",
+      "introOffice": "Best matches across the office (**{n}**). All calls are fictional demo data."
+    },
+    "tax": {
+      "none": "There are no pending tax obligations in the next 30 days.",
+      "intro": "**{n} tax obligations** are due within 30 days, **{overdue}** of them overdue.",
+      "taskTitle": "Review upcoming tax deadlines",
+      "taskDesc": "Created from the AI assistant: {n} obligations are due within 30 days."
+    },
+    "profit": {
+      "none": "There is not enough time-tracking data.",
+      "intro": "The least profitable is **{client}** ({pct}% margin over the last 3 months).",
+      "note": "Margin = monthly fee × 3 minus hours × employee hourly rate (last 90 days). Demo calculation."
+    },
+    "activity": {
+      "none": "No recent activity.",
+      "intro": "Recently: **{docs}** documents uploaded, **{invoices}** invoices and **{tasks}** tasks completed. Latest activity:"
+    },
+    "unknown": {
+      "intro": "I'm not sure how to answer that yet. I can help with the following:"
+    }
+  }
+}

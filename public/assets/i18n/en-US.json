@@ -1,4 +1,177 @@
 {
+  "accounting": {
+    "account": "Account",
+    "code": "Account code",
+    "entryNo": "Entry no.",
+    "sourceDoc": "Source document",
+    "opening": "Opening balance",
+    "closing": "Closing balance",
+    "turnoverDebit": "Debit turnover",
+    "turnoverCredit": "Credit turnover",
+    "searchAccount": "Search account (code or name)…",
+    "noPostings": "No postings for the selected client and period.",
+    "period": {
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "last3": "Last 3 months",
+      "thisYear": "This year",
+      "lastYear": "Last year",
+      "custom": "Custom…"
+    },
+    "source": {
+      "manual": "Manual",
+      "invoice": "Invoice",
+      "bank": "Bank",
+      "payroll": "Payroll",
+      "document": "Document",
+      "depreciation": "Depreciation",
+      "opening": "Opening"
+    },
+    "err": {
+      "minLines": "An entry needs at least two lines.",
+      "noAccount": "Every line needs an account.",
+      "unknownAccount": "Account does not exist in the chart of accounts.",
+      "notPostable": "Postings are only allowed on active analytic accounts.",
+      "bothSides": "A line can be either debit or credit, not both.",
+      "noAmount": "Every line needs a valid amount greater than zero.",
+      "unbalanced": "Entry is not balanced: total debit must equal total credit."
+    },
+    "ledger": {
+      "title": "General ledger",
+      "subtitle": "Account cards and balances per account for the selected client.",
+      "overview": "All accounts overview",
+      "card": "Account card",
+      "pickAccount": "Pick an account to view its card."
+    },
+    "journal": {
+      "title": "Journal entries",
+      "subtitle": "Journal: draft, posted and reversed entries.",
+      "newEntry": "New entry",
+      "editEntry": "Edit draft entry",
+      "editorHint": "Total debit must equal total credit before posting.",
+      "source": "Source",
+      "searchPh": "Entry number or description…",
+      "addLine": "Add line",
+      "difference": "Difference",
+      "saveDraft": "Save draft",
+      "saveAndPost": "Save and post",
+      "post": "Post",
+      "confirmPost": "Entry {number} will be posted and can no longer be edited. Continue?",
+      "posted": "Entry {number} has been posted.",
+      "draftSaved": "Draft {number} saved.",
+      "deleteDraft": "Delete draft",
+      "confirmDelete": "Draft {number} will be permanently deleted.",
+      "reverse": "Reverse",
+      "confirmReverse": "A new posted entry with swapped sides will be created for {number}. Continue?",
+      "reversed": "Reversal entry {number} created.",
+      "correct": "Correct",
+      "confirmCorrect": "Entry {number} will be reversed and a new draft with the same lines will open for correction.",
+      "history": "History",
+      "createdBy": "Created by {name}",
+      "postedEvt": "Posted",
+      "reversedBy": "Reversed by",
+      "reversalOf": "Reversal of"
+    },
+    "accounts": {
+      "title": "Chart of accounts",
+      "subtitle": "Hierarchical chart (demo, simplified). Changes apply to all clients.",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "add": "Add analytic account",
+      "addHint": "The new account inherits type and balance nature from its parent.",
+      "nature": "Balance nature",
+      "debit": "Debit",
+      "credit": "Credit",
+      "postable": "Posting",
+      "analytic": "Analytic",
+      "synthetic": "Synthetic",
+      "active": "Active",
+      "toggle": "Expand / collapse",
+      "parent": "Parent account",
+      "nameBs": "Name (Bosnian)",
+      "nameEn": "Name (English)",
+      "edit": "Edit account",
+      "added": "Account {code} added.",
+      "activated": "Account {code} activated.",
+      "deactivated": "Account {code} deactivated.",
+      "err": {
+        "parentMissing": "Choose an existing parent account.",
+        "parentPostable": "The parent must be a synthetic (group) account.",
+        "codeFormat": "Code must be 3 to 12 digits.",
+        "codeExists": "An account with this code already exists.",
+        "codePrefix": "Code must start with the parent code and be longer than it."
+      }
+    },
+    "tb": {
+      "title": "Trial balance",
+      "subtitle": "Opening balance, turnover and closing balance per account for the selected period.",
+      "turnover": "Turnover",
+      "class": "Class",
+      "subtotal": "Class subtotal",
+      "grandTotal": "Grand total",
+      "balanced": "Debit = Credit",
+      "unbalanced": "Trial balance does not balance",
+      "classes": {
+        "0": "Non-current assets",
+        "1": "Inventories",
+        "2": "Receivables and cash",
+        "3": "Equity",
+        "4": "Liabilities",
+        "5": "Expenses",
+        "6": "Revenue"
+      }
+    },
+    "st": {
+      "title": "Financial statements",
+      "subtitle": "Balance sheet, income statement and cash flow derived from posted entries.",
+      "demoTitle": "Demo reports.",
+      "demoText": "Reports are informative and not legally validated; do not use for filing with authorities.",
+      "demoShort": "DEMO – not legally validated",
+      "printPdf": "Print / PDF",
+      "compare": "Compare with previous period",
+      "tab": {
+        "balance": "Balance sheet",
+        "income": "Income statement",
+        "cash": "Cash flow",
+        "summary": "Trial balance summary"
+      },
+      "asOf": "As of",
+      "current": "Current period",
+      "previous": "Previous period",
+      "change": "Change",
+      "assets": "ASSETS",
+      "equityLiabilities": "EQUITY AND LIABILITIES",
+      "totalAssets": "TOTAL ASSETS",
+      "totalEquityLiabilities": "TOTAL EQUITY AND LIABILITIES",
+      "priorResult": "Result of prior years",
+      "currentResult": "Current year result",
+      "bsBalanced": "Assets = Equity and liabilities",
+      "bsUnbalanced": "Balance sheet does not balance",
+      "revenue": "Revenue",
+      "expenses": "Expenses",
+      "totalRevenue": "Total revenue",
+      "totalExpenses": "Total expenses",
+      "profit": "Profit",
+      "loss": "Loss",
+      "inflow": "Inflows",
+      "outflow": "Outflows",
+      "net": "Net",
+      "netChange": "Net change in cash",
+      "cashOpening": "Cash at beginning of period",
+      "cashClosing": "Cash at end of period",
+      "cashNote": "Simplified direct method: movements on accounts 2410 and 2430 categorized by the counter account.",
+      "cat": {
+        "customers": "Receipts from customers",
+        "otherIncome": "Other income",
+        "suppliers": "Payments to suppliers",
+        "payroll": "Salary payments",
+        "taxes": "Taxes and contributions",
+        "otherOperating": "Other operating",
+        "investing": "Investing activities",
+        "financing": "Financing activities"
+      }
+    }
+  },
   "activity": {
     "invoice_received": "{client}: purchase invoice received from {partner}",
     "invoice_issued": "{client}: invoice {number} issued",
@@ -12,10 +185,524 @@
     "integration_synced": "{name}: {count} items synchronized",
     "request_fulfilled": "{client}: requested document “{title}” delivered"
   },
+  "admin": {
+    "subtitle": "Overview of all accounting offices on the platform (cross-tenant operator view).",
+    "tabs": {
+      "overview": "Overview",
+      "firms": "Firms",
+      "plans": "Plans",
+      "usage": "Usage"
+    },
+    "kpi": {
+      "firms": "Accounting firms",
+      "active": "Active subscriptions",
+      "trials": "Trials",
+      "pastDue": "Past due",
+      "mrr": "MRR",
+      "mrrHint": "Active and past-due subscriptions",
+      "clients": "Clients across firms",
+      "employees": "Employees across firms",
+      "storage": "Storage",
+      "ai": "AI/OCR consumption"
+    },
+    "chart": {
+      "mrrByPlan": "MRR by plan",
+      "clientsPerFirm": "Clients per firm"
+    },
+    "firms": {
+      "title": "Accounting firms",
+      "plan": "Plan",
+      "trialEnds": "Trial ends",
+      "created": "Created",
+      "details": "Firm details",
+      "mrr": "Monthly revenue",
+      "users": "Firm users",
+      "billing": "Billing",
+      "billingHistory": "Billing history",
+      "billingNotice": "Simulated billing history derived from the plan – not real invoicing.",
+      "paid": "Paid",
+      "unpaid": "Unpaid",
+      "changePlan": "Change plan",
+      "planChanged": "Plan changed to {plan}.",
+      "extendTrial": "Extend trial (+14 days)",
+      "trialExtended": "Trial extended by 14 days.",
+      "simulatePayment": "Simulate payment",
+      "paymentDone": "Payment simulated, subscription is active again.",
+      "suspend": "Suspend",
+      "reactivate": "Reactivate",
+      "suspendTitle": "Suspend firm?",
+      "suspendMessage": "The subscription of {name} will be cancelled and access suspended.",
+      "statusChanged": "Subscription status updated."
+    },
+    "plans": {
+      "notice": "Demo prices and limits. A price change applies only in this browser and also shows in the subscription settings.",
+      "plan": "Plan",
+      "price": "Price / mo",
+      "firms": "Firms",
+      "editPrice": "Edit price",
+      "priceSaved": "Plan price saved."
+    }
+  },
+  "assets": {
+    "title": "Fixed assets",
+    "subtitle": "Fixed asset register with straight-line depreciation and ledger posting.",
+    "add": "Add asset",
+    "noRight": "You are not authorised to post entries.",
+    "postDepreciation": "Post depreciation",
+    "search": "Name, inventory no., client…",
+    "totalCost": "Acquisition cost",
+    "totalAccumulated": "Accumulated depreciation",
+    "totalBook": "Book value",
+    "activeCount": "Assets in use",
+    "inventoryNo": "Inv. no.",
+    "acquisition": "Acquisition date",
+    "cost": "Acquisition cost",
+    "rate": "Rate %",
+    "accumulated": "Accum. depreciation",
+    "bookValue": "Book value",
+    "activeOnly": "in use only",
+    "empty": "No assets for the selected filters",
+    "perYear": "per year",
+    "scheduleChart": "Yearly depreciation charge",
+    "year": "Year",
+    "opening": "Opening",
+    "charge": "Depreciation",
+    "closing": "Accumulated",
+    "dispose": "Dispose asset",
+    "disposeConfirm": "Asset \"{name}\" will be marked as disposed and excluded from totals.",
+    "rateError": "Rate 0.1–100",
+    "postHint": "Posts: debit 5400, credit 0290 – for all active assets of the client.",
+    "month": "Month",
+    "postPreview": "Depreciation for the month",
+    "alreadyPosted": "Depreciation for this month has already been posted for the selected client.",
+    "post": "Post",
+    "toastAdded": "Asset {no} added.",
+    "toastDisposed": "Asset disposed.",
+    "toastPosted": "Depreciation posted: {amount}.",
+    "postFail": {
+      "future": "Depreciation cannot be posted for a future month.",
+      "duplicate": "Depreciation for this month has already been posted.",
+      "zero": "There is no depreciation to post in the selected month."
+    }
+  },
+  "assistant": {
+    "title": "AI assistant",
+    "newChat": "New conversation",
+    "untitled": "New conversation",
+    "noChats": "No conversations yet.",
+    "conversations": "Conversations",
+    "simulatedBadge": "Simulated AI – no model connected",
+    "context": "Context",
+    "contextOffice": "Whole office",
+    "welcome": "Hi {name}, how can I help?",
+    "welcomeText": "Ask about clients, tasks, deadlines or grants – I answer from your office's data. Choose a context above for single-client questions.",
+    "placeholder": "Ask a question… (Enter to send)",
+    "send": "Send",
+    "typing": "Assistant is typing",
+    "disclaimer": "Demo: answers are built from in-app data using rules, without a language model. Verify important information.",
+    "error": "Something went wrong while preparing the answer. Please try again.",
+    "productionNote": "How this works in production: a real model (e.g. Claude behind a backend proxy, with tool calling over the same data API) implements the same AssistantProvider interface; the UI does not change. Data access stays limited to the office and the user's permissions.",
+    "confirm": {
+      "title": "Delete conversation?",
+      "message": "This conversation history will be permanently deleted."
+    },
+    "toast": {
+      "taskCreated": "Reminder task created.",
+      "requestsSent": "Requests sent to clients: {n}"
+    },
+    "prompts": {
+      "missing_documents": "Which clients haven't submitted documents this month?",
+      "overdue_tasks": "Show overdue tasks",
+      "unprocessed": "Which clients have the most unprocessed invoices/documents?",
+      "financial_summary": "Summarize client financial performance",
+      "grants": "Find relevant grants for client",
+      "tax_deadlines": "What are the upcoming tax deadlines?",
+      "least_profitable": "Who are the least profitable clients?",
+      "recent_activity": "Summarize recent accounting activity"
+    },
+    "action": {
+      "requestDocs": "Request documents ({n} clients)",
+      "reminderTask": "Create reminder task",
+      "openTasks": "Open tasks",
+      "openDocuments": "Open documents",
+      "openReports": "Open reports",
+      "openGrants": "Open grants",
+      "openTaxCalendar": "Open tax calendar",
+      "openDashboard": "Open dashboard"
+    },
+    "a": {
+      "col": {
+        "lastUpload": "Last document",
+        "openRequests": "Open requests",
+        "task": "Task",
+        "daysLate": "Days late",
+        "docs": "Documents",
+        "draftInvoices": "Draft invoices",
+        "revenue": "Revenue",
+        "expenses": "Expenses",
+        "profit": "Profit",
+        "grant": "Grant",
+        "match": "Match",
+        "upTo": "Up to",
+        "obligation": "Obligation",
+        "daysLeft": "Days left",
+        "fee3m": "Fees (3 mo.)",
+        "hours": "Hours",
+        "cost": "Labour cost",
+        "marginPct": "Margin"
+      },
+      "missingDocs": {
+        "none": "All active clients have submitted at least one document this month.",
+        "intro": "**{n} clients** have not submitted any document for {month}. Showing the first few:",
+        "requestTitle": "Documentation for the current month (statements and invoices)",
+        "taskTitle": "Remind clients to submit documentation",
+        "taskDesc": "Created from the AI assistant: {n} clients have not submitted documents this month."
+      },
+      "overdue": {
+        "none": "There are no overdue tasks. Everything is on schedule.",
+        "intro": "You have **{n} overdue tasks**. The oldest are at the top:",
+        "taskTitle": "Review overdue tasks",
+        "taskDesc": "Created from the AI assistant: {n} tasks are past their due date."
+      },
+      "unprocessed": {
+        "none": "There are no unprocessed documents or draft invoices.",
+        "intro": "In total **{n} items** await processing. **{client}** has the most."
+      },
+      "fin": {
+        "pickClient": "Choose a client in the \"Context\" field for a single-client summary. Below are the clients with the highest revenue over the last 6 months:",
+        "intro": "**{client}** – last 6 months: revenue **{revenue}**, expenses **{expenses}**, profit **{profit}** ({margin}% margin).",
+        "trendUp": "Revenue in the last 3 months is **{n}% higher** than in the previous 3.",
+        "trendDown": "Revenue in the last 3 months is **{n}% lower** than in the previous 3."
+      },
+      "grants": {
+        "none": "There are currently no calls for which all requirements are met. Check the \"Smart matching\" tab.",
+        "introClient": "There are **{n} eligible calls** for **{client}**. All calls are fictional demo data.",
+        "introOffice": "Best matches across the office (**{n}**). All calls are fictional demo data."
+      },
+      "tax": {
+        "none": "There are no pending tax obligations in the next 30 days.",
+        "intro": "**{n} tax obligations** are due within 30 days, **{overdue}** of them overdue.",
+        "taskTitle": "Review upcoming tax deadlines",
+        "taskDesc": "Created from the AI assistant: {n} obligations are due within 30 days."
+      },
+      "profit": {
+        "none": "There is not enough time-tracking data.",
+        "intro": "The least profitable is **{client}** ({pct}% margin over the last 3 months).",
+        "note": "Margin = monthly fee × 3 minus hours × employee hourly rate (last 90 days). Demo calculation."
+      },
+      "activity": {
+        "none": "No recent activity.",
+        "intro": "Recently: **{docs}** documents uploaded, **{invoices}** invoices and **{tasks}** tasks completed. Latest activity:"
+      },
+      "unknown": {
+        "intro": "I'm not sure how to answer that yet. I can help with the following:"
+      }
+    }
+  },
+  "banking": {
+    "accounts": {
+      "title": "Bank accounts",
+      "subtitle": "Client accounts with balance, trend and connection status.",
+      "balance": "Current balance",
+      "trend": "Balance trend over the last 12 weeks",
+      "viaApi": "via {bank} API (simulated)",
+      "lastSync": "Last sync",
+      "manual": "Manual statement entry",
+      "transactions": "Transactions",
+      "reconcile": "Reconciliation"
+    },
+    "tx": {
+      "title": "Transactions",
+      "subtitle": "Bank account movements: manual entry and statement import.",
+      "import": "Import statement",
+      "add": "New transaction",
+      "account": "Account",
+      "direction": "Direction",
+      "in": "Inflow",
+      "out": "Outflow",
+      "counterparty": "Counterparty",
+      "reference": "Reference",
+      "searchPh": "Partner, description, reference…",
+      "reconcile": "Reconcile",
+      "added": "Transaction added.",
+      "importHint": "Choose an account and a statement file.",
+      "importSimulated": "Simulated: the file is not parsed. Five plausible lines are generated, including one that matches an open invoice.",
+      "statementFile": "Statement file",
+      "runImport": "Import (simulated)",
+      "imported": "Imported {n} lines (simulated).",
+      "err": {
+        "noFile": "Choose a statement file."
+      }
+    },
+    "rec": {
+      "title": "Bank reconciliation",
+      "subtitle": "Match statement lines to open invoices; journal entries are created automatically.",
+      "autoMatch": "Auto-match high confidence ({n})",
+      "autoDone": "Auto-matched: {n}.",
+      "statementBalance": "Statement balance",
+      "bookBalance": "Book balance (account 2410)",
+      "unbooked": "Unbooked (unmatched and ignored)",
+      "unexplained": "Unexplained difference",
+      "reconciled": "Reconciled",
+      "foreignNotice": "Foreign-currency account: the demo ledger only carries BAM, so the difference is indicative only.",
+      "transactions": "Statement lines",
+      "openInvoices": "Open invoices",
+      "forTx": "for line",
+      "match": "Match",
+      "matched": "Matched to invoice {number} and posted.",
+      "bookFee": "Book as bank fee",
+      "feeBooked": "Fee posted (5500 / 2410).",
+      "ignore": "Ignore",
+      "ignored": "Line ignored.",
+      "restore": "Restore",
+      "allMatched": "All lines are matched.",
+      "noInvoices": "No open invoices for this line.",
+      "noAccount": "The client has no bank accounts.",
+      "sales": "sales",
+      "purchase": "purchase",
+      "conf": {
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      },
+      "err": {
+        "cannotMatch": "Cannot match (amount exceeds the open amount or wrong direction)."
+      }
+    },
+    "cash": {
+      "title": "Cash register",
+      "subtitle": "Cash receipts and payouts with a running balance; every entry posts to account 2430.",
+      "add": "New entry",
+      "addHint": "A receipt posts D 2430 / C counter account, a payout D counter account / C 2430.",
+      "balance": "Cash balance",
+      "receipts": "Receipts",
+      "payouts": "Payouts",
+      "receipt": "Receipt",
+      "payout": "Payout",
+      "number": "No.",
+      "counterAccount": "Counter account",
+      "empty": "No cash entries in the selected period.",
+      "emptyHint": "Add the first receipt or payout.",
+      "added": "Cash entry {number} posted.",
+      "dailyReport": "Daily cash report",
+      "cashier": "Cashier",
+      "accountant": "Accountant",
+      "err": {
+        "invalid": "Enter a valid amount greater than zero.",
+        "insufficient": "A payout cannot exceed the cash balance."
+      }
+    }
+  },
   "brand": {
     "name": "MojRačun",
     "tagline": "Your Business. Under Control.",
     "demoData": "Fictional demo data"
+  },
+  "calendar": {
+    "title": "Calendar",
+    "subtitle": "Tax deadlines, tasks, grant deadlines and payroll dates in one place.",
+    "newEvent": "New event",
+    "newEventHint": "Creates a personal reminder as a task.",
+    "fieldTitle": "Reminder title",
+    "reminderDesc": "Personal reminder created from the calendar.",
+    "created": "Reminder created as a task.",
+    "more": "+{n} more",
+    "openItem": "Open",
+    "emptyAgenda": "No events this month for the selected filters.",
+    "payrollEvent": "Payroll {period}",
+    "view": {
+      "month": "Month",
+      "week": "Week",
+      "agenda": "Agenda"
+    },
+    "type": {
+      "tax": "Tax deadlines",
+      "task": "Tasks",
+      "grant": "Grants",
+      "payroll": "Payroll"
+    }
+  },
+  "clients": {
+    "subtitle": "Client directory and CRM",
+    "add": "New client",
+    "myClients": "My clients",
+    "searchPlaceholder": "Search name, JIB, city, contact…",
+    "allIndustries": "All industries",
+    "vatAny": "VAT: any",
+    "vatYes": "VAT registered",
+    "vatNo": "Not VAT registered",
+    "empty": "No clients match the criteria",
+    "notFound": "Client not found",
+    "contractTitle": "Bookkeeping services agreement",
+    "portalHint": "Client portal: sign in as {name} (role \"Client owner\" in the demo user switcher) to see the portal from the client's perspective.",
+    "archiveConfirm": {
+      "title": "Archive client?",
+      "message": "The client \"{name}\" will be archived and removed from the active list. Data is kept and the client can be restored."
+    },
+    "col": {
+      "company": "Company",
+      "vat": "VAT number",
+      "industry": "Industry",
+      "city": "City",
+      "contact": "Contact",
+      "fee": "Fee / month",
+      "accountant": "Accountant",
+      "tasks": "Open tasks"
+    },
+    "form": {
+      "addTitle": "New client",
+      "editTitle": "Edit client",
+      "subtitle": "Company details, contact and services",
+      "create": "Create client",
+      "name": "Company name",
+      "legalForm": "Legal form",
+      "jib": "JIB (13 digits)",
+      "vat": "VAT number (12 digits)",
+      "invalidVat": "VAT number must have 12 digits",
+      "industry": "Industry",
+      "size": "Size",
+      "city": "City",
+      "municipality": "Municipality",
+      "canton": "Canton",
+      "address": "Address",
+      "contactPerson": "Contact person",
+      "fee": "Monthly fee",
+      "accountant": "Responsible accountant",
+      "services": "Services",
+      "employeesCount": "Number of employees",
+      "foundedYear": "Year founded",
+      "ownerGender": "Owner gender",
+      "female": "Female",
+      "male": "Male",
+      "ownerAge": "Owner age"
+    },
+    "onboarding": {
+      "title": "Onboarding new client: {name}",
+      "description": "Checklist for onboarding the client into the office.",
+      "step": {
+        "contract": "Sign the bookkeeping agreement",
+        "poa": "Collect power of attorney for the tax authority",
+        "documents": "Collect registration documents",
+        "bank": "Connect bank account / statements",
+        "portal": "Create client portal access"
+      }
+    },
+    "toast": {
+      "created": "Client \"{name}\" created. A draft contract and an onboarding task were created.",
+      "updated": "Client \"{name}\" saved.",
+      "archived": "Client \"{name}\" archived.",
+      "restored": "Client \"{name}\" restored to active.",
+      "uploaded": "Document \"{name}\" uploaded.",
+      "taskCreated": "Task created.",
+      "taskStatus": "Task status changed.",
+      "requested": "Document request sent to the client ({name}) via the portal.",
+      "messageSent": "Message sent to {name}."
+    },
+    "tab": {
+      "overview": "Overview",
+      "accounting": "Accounting",
+      "documents": "Documents",
+      "invoices": "Invoices",
+      "transactions": "Transactions",
+      "tasks": "Tasks",
+      "employees": "Employees",
+      "grants": "Grants",
+      "communication": "Communication",
+      "contracts": "Contracts",
+      "history": "Activity history"
+    },
+    "detail": {
+      "newTask": "New task",
+      "requestDoc": "Request document",
+      "openPortal": "Open in portal",
+      "financialOverview": "Financial overview",
+      "keyFacts": "Key facts",
+      "annualRevenue": "Annual revenue",
+      "since": "Client since",
+      "contact": "Contact",
+      "miniPnl": "Result {year} (demo)",
+      "revenue": "Revenue",
+      "expenses": "Expenses",
+      "profit": "Profit / loss",
+      "openTasks": "Open tasks",
+      "noTasks": "No open tasks",
+      "monthlyChart": "Revenue and expenses by month",
+      "recentEntries": "Recent posted entries",
+      "entryNo": "Entry no.",
+      "noEntries": "No posted entries",
+      "uploadDoc": "Upload document",
+      "noDocs": "No documents for this client",
+      "receivables": "Open receivables",
+      "payables": "Open payables",
+      "number": "Number",
+      "partner": "Partner",
+      "issued": "Issued",
+      "noInvoices": "No invoices",
+      "counterparty": "Counterparty",
+      "noTransactions": "No bank transactions",
+      "position": "Position",
+      "gross": "Gross salary",
+      "startDate": "Start date",
+      "active": "Active",
+      "inactive": "Inactive",
+      "noEmployees": "No employees recorded",
+      "noMessages": "No messages yet. Send the first message to the client.",
+      "messagePlaceholder": "Write a message to the client…",
+      "send": "Send",
+      "indefinite": "indefinite",
+      "noContracts": "No contracts",
+      "requestHelp": "{name} receives the request in the portal together with a notification. A \"Waiting for client\" task is created.",
+      "requestTitle": "Requested document name",
+      "sendRequest": "Send request"
+    },
+    "grant": {
+      "amount": "Amount",
+      "deadline": "Deadline",
+      "eligible": "Meets requirements",
+      "notEligible": "Does not meet all requirements",
+      "none": "No grants available"
+    },
+    "grantMatch": {
+      "entity": "Entity: {entity}",
+      "entityMiss": "Entity not covered by the call",
+      "canton": "Canton: {canton}",
+      "cantonMiss": "Canton not covered",
+      "municipality": "Municipality: {city}",
+      "municipalityMiss": "Municipality not in: {list}",
+      "industry": "Industry matches",
+      "industryMiss": "Industry does not match",
+      "legalForm": "Legal form matches",
+      "legalFormMiss": "Legal form does not match",
+      "size": "Size matches",
+      "sizeMiss": "Size does not match",
+      "employees": "Employees: {n}",
+      "employeesMiss": "At least {n} employees required",
+      "employeesMax": "Employee count within the limit",
+      "employeesMaxMiss": "At most {n} employees allowed",
+      "age": "Operating {n} yrs",
+      "ageMiss": "At least {n} yrs of operation required",
+      "young": "Operating {n} yrs",
+      "youngMiss": "At most {n} yrs of operation allowed",
+      "women": "Woman-owned business",
+      "womenMiss": "Woman ownership required",
+      "youth": "Young owner (up to 35)",
+      "youthMiss": "Owner up to 35 required",
+      "vat": "VAT registered",
+      "vatMiss": "VAT registration required"
+    },
+    "fin": {
+      "title": "Financial overview",
+      "monthly": "Result by month",
+      "keyFigures": "Key figures",
+      "margin": "Net margin",
+      "costRatio": "Expenses as share of revenue",
+      "avgRevenue": "Average monthly revenue",
+      "receivables": "Open receivables",
+      "payables": "Open payables",
+      "pdf": "PDF / print",
+      "csvDone": "CSV export downloaded.",
+      "popupBlocked": "The browser blocked the new window. Allow pop-ups and try again."
+    }
   },
   "common": {
     "save": "Save",
@@ -104,7 +791,160 @@
     "dueDate": "Due date",
     "priority": "Priority",
     "email": "E-mail",
-    "phone": "Phone"
+    "phone": "Phone",
+    "other": "Other"
+  },
+  "dashboard": {
+    "greeting": "Good day, {name}",
+    "range": "Period",
+    "activity": "Activity",
+    "noActivity": "No activity in the selected period.",
+    "deadlines": "Upcoming deadlines",
+    "noDeadlines": "No open deadlines.",
+    "daysLeft": "in {n} d",
+    "daysLate": "{n} d overdue",
+    "col": {
+      "deadline": "Deadline",
+      "obligation": "Obligation / client",
+      "status": "Status"
+    },
+    "kpi": {
+      "clients": "Total clients",
+      "clientsHint": "{n} inactive / onboarding",
+      "activeClients": "Active clients",
+      "revenue": "Monthly office revenue",
+      "revenueHint": "sum of monthly fees",
+      "outstanding": "Outstanding invoices",
+      "outstandingHint": "{n} invoices, {o} overdue",
+      "documents": "Documents in processing",
+      "documentsHint": "{n} awaiting review",
+      "deadlines": "Tax deadlines (30 days)",
+      "deadlinesHint": "{n} past due",
+      "tasks": "Tasks in progress",
+      "tasksHint": "{n} urgent or late",
+      "grants": "Grants discovered",
+      "grantsHint": "eligible matches (MojPoticaj)"
+    },
+    "charts": {
+      "officeRevenueTitle": "Office revenue – 12 months",
+      "derivedHint": "from client fees and time tracking",
+      "officeRevenue": "Fee revenue",
+      "workCost": "Work cost (hours × rate)",
+      "pnlTitle": "Client revenue vs expenses",
+      "pnlHint": "posted entries, min. 3 months",
+      "revenue": "Revenue",
+      "expenses": "Expenses",
+      "industryTitle": "Clients by industry",
+      "docsTitle": "Document processing by month",
+      "tasksTitle": "Tasks by status",
+      "profitTitle": "Most profitable clients",
+      "profitHint": "fee minus cost of hours"
+    }
+  },
+  "documents": {
+    "subtitle": "Digital document archive, OCR processing and approval",
+    "searchPlaceholder": "Search name, supplier, client…",
+    "activeStatuses": "All active statuses",
+    "allSources": "All sources",
+    "allTags": "All tags",
+    "source": "Source",
+    "sortBy": "Sort by",
+    "sort": {
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "name": "Name A–Z",
+      "client": "Client A–Z",
+      "size": "Size"
+    },
+    "gridView": "Grid view",
+    "listView": "List view",
+    "empty": "No documents",
+    "emptyHint": "Upload your first document or change the filters.",
+    "ocrRunning": "OCR in progress…",
+    "ocrRunningShort": "OCR running",
+    "ocrSimulated": "OCR is simulated in this demo – data is generated from the file name. In production an external OCR service does this.",
+    "noInlinePreview": "Preview is not available for this file type – download the document.",
+    "processingNow": "{n} in OCR processing",
+    "queueEmpty": "The review queue is empty",
+    "queueEmptyHint": "All uploaded documents have been processed.",
+    "tab": {
+      "library": "Library",
+      "queue": "Review queue"
+    },
+    "access": {
+      "office": "Office only",
+      "shared_with_client": "Shared with client",
+      "restricted": "Restricted"
+    },
+    "preview": {
+      "invoice": "Invoice",
+      "line": "Item",
+      "simulated": "Generated preview from extracted data – demo."
+    },
+    "upload": {
+      "button": "Upload document",
+      "title": "Upload documents",
+      "subtitle": "Choose a client and add files",
+      "auto": "Automatic (detect)",
+      "drop": "Drag files here or click to choose",
+      "hint": "PDF, images, Excel – multiple files at once",
+      "note": "Files are kept in the browser only (demo). Purchase invoices automatically go through simulated OCR.",
+      "start": "Upload ({n})",
+      "done": "Documents uploaded: {n}"
+    },
+    "detail": {
+      "metadata": "Document details",
+      "size": "Size",
+      "uploaded": "Uploaded",
+      "uploadedBy": "Uploaded by",
+      "extracted": "Extracted data (OCR)",
+      "access": "Access",
+      "accessSaved": "Access permission updated.",
+      "tags": "Tags",
+      "noTags": "No tags",
+      "addTag": "New tag…",
+      "versions": "Version history",
+      "newVersion": "New version",
+      "versionAdded": "New version added.",
+      "versionOcr": "New version added – OCR is running again.",
+      "downloaded": "Downloaded: {name}",
+      "archiveTitle": "Archive document?",
+      "archiveMessage": "The document \"{name}\" will be moved to the archive.",
+      "archived": "Document archived."
+    },
+    "review": {
+      "title": "Review and approve",
+      "open": "Review and approve",
+      "details": "Document details",
+      "confidence": "Overall OCR confidence",
+      "supplier": "Supplier",
+      "supplierJib": "Supplier tax ID (JIB)",
+      "invoiceNumber": "Invoice number",
+      "issueDate": "Issue date",
+      "dueDate": "Due date",
+      "taxBase": "Tax base",
+      "vat": "VAT",
+      "total": "Total",
+      "account": "Suggested expense account",
+      "accountHint": "The entry is created as a draft – posting is a separate step.",
+      "sumMismatch": "Tax base + VAT must equal the total amount.",
+      "approve": "Approve and create entry",
+      "reject": "Reject",
+      "requestCopy": "Request new copy",
+      "noPermission": "You are not allowed to approve documents.",
+      "approvedToast": "Document approved – entry {number} created.",
+      "doneTitle": "Document approved",
+      "doneText": "Draft entry {number} and a purchase invoice were created. You can review and post the entry.",
+      "openEntry": "Open entry",
+      "rejectConfirmTitle": "Reject document?",
+      "rejectConfirm": "The document \"{name}\" will be rejected and archived.",
+      "requestCopyConfirmTitle": "Request a new copy?",
+      "requestCopyConfirm": "The client will receive a request for a new copy of \"{name}\" and the current one will be archived.",
+      "newCopyTitle": "New copy: {name}",
+      "rejectedTag": "rejected",
+      "rejected": "Document rejected.",
+      "copyRequested": "Request for a new copy was sent to the client."
+    }
   },
   "enums": {
     "industry": {
@@ -209,6 +1049,453 @@
       "integration": "Integration"
     }
   },
+  "grants": {
+    "title": "MojPoticaj – grants and public calls",
+    "subtitle": "Discover, match and track grant applications for all your clients in one place.",
+    "fictionalTitle": "Fictional demo calls.",
+    "fictionalNotice": "All calls, institutions, amounts and deadlines in this module are invented for demonstration purposes – they are not real public calls.",
+    "amount": "Amount (max)",
+    "deadline": "Application deadline",
+    "kpi": {
+      "total": "Total opportunities",
+      "new": "New opportunities",
+      "newHint": "published in the last 7 days",
+      "closing": "Closing soon",
+      "closingHint": "deadline within 14 days",
+      "matched": "Matched opportunities",
+      "matchedHint": "{n} calls • active clients",
+      "applications": "Applications in progress",
+      "funding": "Potential funding",
+      "fundingHint": "sum of max. amounts of matched calls"
+    },
+    "chart": {
+      "byCategory": "Opportunities by category",
+      "pipeline": "Application pipeline"
+    },
+    "tab": {
+      "directory": "Opportunities",
+      "matching": "Smart matching",
+      "applications": "Applications",
+      "notifications": "Client notifications"
+    },
+    "dir": {
+      "search": "Search calls, institutions…",
+      "institution": "Institution",
+      "area": "Area",
+      "amountRange": "Amount (KM)",
+      "sortBy": "Sort by",
+      "sort": {
+        "deadline": "Deadline",
+        "amount": "Amount",
+        "match": "Match"
+      },
+      "cards": "Card view",
+      "table": "Table view",
+      "new": "New",
+      "matchedClients": "{n} eligible clients",
+      "matches": "Eligible clients"
+    },
+    "countdown": {
+      "left": "{n} days left",
+      "closed": "closed {n} days ago",
+      "today": "closes today",
+      "upcoming": "opens in {n} days"
+    },
+    "match": {
+      "entity": "Business entity ({entity}) meets the requirement",
+      "entityMiss": "Business entity does not meet the call's requirement",
+      "canton": "Canton {canton} is among the supported areas",
+      "cantonMiss": "Registered seat is not in a supported canton",
+      "municipality": "Municipality {city} is covered by the call",
+      "municipalityMiss": "Municipality is not covered (supported: {list})",
+      "industry": "Industry matches the call",
+      "industryMiss": "Industry is not covered by the call",
+      "legalForm": "Legal form meets the requirement",
+      "legalFormMiss": "Legal form is not covered by the call",
+      "size": "Company size matches the call",
+      "sizeMiss": "Company size does not match the call",
+      "employees": "Has {n} employees – meets the minimum",
+      "employeesMiss": "At least {n} employees required",
+      "employeesMax": "Headcount is within the allowed maximum",
+      "employeesMaxMiss": "At most {n} employees allowed",
+      "age": "In business for {n} yrs – meets the minimum",
+      "ageMiss": "At least {n} years in business required",
+      "young": "Company is {n} yrs old – within the limit",
+      "youngMiss": "Company is older than the allowed {n} yrs",
+      "women": "Company is woman-owned",
+      "womenMiss": "Call is aimed at woman-owned companies",
+      "youth": "Owner is 35 or younger",
+      "youthMiss": "Call is aimed at owners aged 35 or younger",
+      "vat": "VAT-registered",
+      "vatMiss": "VAT registration required",
+      "viewClient": "By client",
+      "viewMatrix": "Office matrix",
+      "onlyEligible": "Eligible calls only",
+      "summaryLine": "{n} of {total} calls are eligible",
+      "eligible": "Eligible",
+      "notEligible": "Not eligible",
+      "why": "Why it matches",
+      "missing": "Missing requirements",
+      "nextAction": "Recommended next step",
+      "inProgress": "Application in progress:",
+      "start": "Start application",
+      "notify": "Notify client",
+      "notifyAgain": "Notify again",
+      "view": "Details",
+      "matrixTitle": "Clients × most relevant calls",
+      "legendLow": "lower",
+      "legendHigh": "higher match",
+      "matrixHint": "A shaded cell with a border = the client meets every requirement. Click a cell to see the client's matching details."
+    },
+    "next": {
+      "closed": "The call is closed – watch for the next round.",
+      "reviewMissing": "Review the missing requirements with the client before applying.",
+      "actNow": "Deadline is close – start the application now.",
+      "startApplication": "Start the application and gather the documents."
+    },
+    "apps": {
+      "search": "Grant or client…",
+      "hint": "Drag a card to another column or use the menu on the card. Every change is recorded in the history.",
+      "notifiesClient": "Client is notified of changes",
+      "moveTo": "Move to status",
+      "empty": "No applications yet",
+      "emptyHint": "Start an application from smart matching.",
+      "openGrant": "Open call",
+      "openClient": "Open client",
+      "amountRequested": "Amount requested",
+      "notifyOnMove": "Notify client when status changes",
+      "history": "History"
+    },
+    "notif": {
+      "pending": "Suggestions to send",
+      "pendingHint": "Eligible calls with a match of at least {score}% that the client has not seen yet.",
+      "notifyAll": "Send all ({n})",
+      "allSent": "All suggestions have been sent",
+      "sent": "Sent notifications",
+      "sentHint": "This is what the client sees in the portal.",
+      "noneSent": "No notifications sent yet",
+      "read": "Read",
+      "unread": "Unread",
+      "sentAll": "Notifications sent: {n}"
+    },
+    "toast": {
+      "clientNotified": "Client notified via the portal.",
+      "alreadyExists": "An application for this client and call already exists.",
+      "applicationStarted": "Application started for {client}.",
+      "moved": "Application moved to: {status}"
+    },
+    "detail": {
+      "back": "All grants",
+      "cofinancing": "Co-financing",
+      "totalBudget": "Total call budget",
+      "published": "Published",
+      "source": "Source (demo)",
+      "placeholder": "demo link",
+      "criteria": "Eligibility criteria",
+      "documents": "Required documents",
+      "checklistHint": "Preparation checklist (demo)",
+      "matchingClients": "Clients and match",
+      "noMatches": "No clients",
+      "notFound": "Call not found"
+    }
+  },
+  "integrations": {
+    "title": "Integration Hub",
+    "subtitle": "Connect banks, accounting software, tax portals, storage and AI services.",
+    "simulatedNotice": "Simulated: connectors in this demo do not talk to real systems. Secrets (passwords, API keys) are never stored.",
+    "search": "Search connectors…",
+    "allStatuses": "All statuses",
+    "lastSync": "Last sync",
+    "neverSynced": "Not synced yet",
+    "syncNow": "Sync now",
+    "connectBtn": "Connect",
+    "configure": "Configure",
+    "disconnect": "Disconnect",
+    "stats": {
+      "connected": "Connected",
+      "ofTotal": "of {n} connectors",
+      "errors": "Errors",
+      "needsConfig": "Need configuration",
+      "lastSync": "Last sync"
+    },
+    "category": {
+      "accounting": "Accounting software",
+      "banking": "Banking",
+      "tax": "Tax & government",
+      "storage": "Documents & storage",
+      "communication": "Communication",
+      "ai": "AI & OCR",
+      "esign": "E-signature",
+      "other": "Other"
+    },
+    "desc": {
+      "pantheon": "Import and export journal entries, partners and invoices from Pantheon.",
+      "synesis": "Two-way exchange of journal entries and master data with Synesis ERP.",
+      "e_racuni": "Receive purchase invoices and send sales invoices through the e-Računi network.",
+      "minimax": "Sync invoices, partners and postings with Minimax accounting.",
+      "other_local": "Generic file-based import/export for other local ERP systems.",
+      "unicredit": "Automatic statement and transaction import for UniCredit accounts.",
+      "raiffeisen": "Automatic statement and transaction import for Raiffeisen accounts.",
+      "nlb": "Statement and transaction import for NLB accounts.",
+      "procredit": "Statement and transaction import for ProCredit accounts.",
+      "sparkasse": "Statement and transaction import for Sparkasse accounts.",
+      "psd2_generic": "Generic PSD2 / Open Banking access for banks without a dedicated connector.",
+      "uino": "Prepare and submit VAT returns to the Indirect Taxation Authority of BiH.",
+      "pufbih": "Electronic filing with the Tax Administration of FBiH (e.g. MIP-1023).",
+      "purs": "Electronic filing with the Tax Administration of Republika Srpska.",
+      "efaktura": "E-invoice exchange and fiscalisation in line with regulations.",
+      "google_drive": "Automatic archive of client documents to Google Drive.",
+      "onedrive": "Automatic archive of client documents to OneDrive.",
+      "dropbox": "Automatic archive of client documents to Dropbox.",
+      "sharepoint": "Sync documents with SharePoint libraries.",
+      "gmail": "Automatically pull invoices and attachments from Gmail into the processing queue.",
+      "outlook": "Automatically pull invoices and attachments from Outlook / Microsoft 365.",
+      "smtp": "Send email (reminders, reports) through your own SMTP server.",
+      "sms": "Send SMS reminders to clients through an SMS gateway.",
+      "whatsapp": "Communicate with clients via WhatsApp Business messages.",
+      "viber": "Communicate with clients via Viber Business messages.",
+      "openai": "Document recognition and classification with OpenAI models.",
+      "claude": "Document recognition, classification and summarisation with Claude models.",
+      "gemini": "Document recognition and classification with Gemini models.",
+      "azure_di": "OCR and invoice data extraction (Azure Document Intelligence).",
+      "ocr_generic": "Connect any OCR service through a REST API.",
+      "docusign": "Electronic signing of contracts and documents through DocuSign.",
+      "adobe_sign": "Electronic signing of documents through Adobe Acrobat Sign.",
+      "qes_provider": "Qualified electronic signature with an accredited trust service provider.",
+      "stripe": "Subscription billing and online card payments.",
+      "paddle": "Subscription billing with tax handling as merchant of record.",
+      "export_formats": "Export data in CSV, XLSX and XML formats.",
+      "rest_api": "Build custom integrations on the platform REST API.",
+      "webhooks": "Real-time event notifications to external systems."
+    },
+    "field": {
+      "endpoint": "Service URL",
+      "company": "Company / database",
+      "username": "Username",
+      "apiKey": "API key",
+      "accounts": "Linked accounts",
+      "environment": "Environment",
+      "clientId": "Client ID",
+      "clientSecret": "Client secret",
+      "jib": "Taxpayer ID (JIB)",
+      "password": "Password",
+      "account": "Account / email",
+      "accessToken": "Access token",
+      "folder": "Folder",
+      "site": "SharePoint site URL",
+      "label": "Mailbox label / folder",
+      "host": "Host",
+      "port": "Port",
+      "encryption": "Encryption",
+      "senderId": "Sender ID",
+      "phoneNumber": "Phone number",
+      "botName": "Business account name",
+      "model": "Model",
+      "redactPii": "Redact personal data before sending",
+      "region": "Region",
+      "accountId": "Account ID",
+      "providerUrl": "Provider URL",
+      "certificateId": "Certificate ID",
+      "pin": "PIN",
+      "webhookSecret": "Webhook secret",
+      "format": "Format",
+      "includeAttachments": "Include attachments",
+      "baseUrl": "API base URL",
+      "webhookUrl": "Webhook URL",
+      "signingSecret": "Signing secret"
+    },
+    "data": {
+      "invoices": "Invoices",
+      "journal": "Journal entries",
+      "partners": "Partners",
+      "transactions": "Transactions",
+      "statements": "Statements",
+      "vat": "VAT returns",
+      "filings": "Tax filings",
+      "documents": "Documents",
+      "emails": "Email",
+      "backup": "Backup",
+      "messages": "Messages",
+      "ocr": "OCR data",
+      "signatures": "Signatures",
+      "payments": "Payments",
+      "export": "Data export",
+      "events": "Events"
+    },
+    "level": {
+      "info": "Info",
+      "warning": "Warning",
+      "error": "Error"
+    },
+    "log": {
+      "syncOk": "Sync successful: {count} items",
+      "skipped": "Skipped {count} items (duplicates or invalid data)",
+      "authExpired": "Authorization expired – reconnect the connector",
+      "authFailed": "Authentication failed – check the credentials",
+      "backupOk": "Backup completed: {count} files",
+      "ocrOk": "OCR processing completed: {count} documents",
+      "connected": "Connector connected",
+      "disconnected": "Connector disconnected",
+      "testOk": "Connection test passed",
+      "testFailed": "Connection test failed – check the required fields and status",
+      "settingsSaved": "Settings saved",
+      "enabled": "Synchronisation enabled",
+      "disabled": "Synchronisation disabled"
+    },
+    "toast": {
+      "connected": "{name} connected.",
+      "synced": "{name}: {count} items synchronised.",
+      "syncFailed": "{name}: synchronisation failed.",
+      "disconnected": "{name} disconnected."
+    },
+    "connect": {
+      "title": "Connect {name}",
+      "secret": "secret",
+      "demoHint": "Demo: any value is accepted; a secret starting with \"wrong\" or \"invalid\" simulates an authentication error. Secrets are not stored.",
+      "test": "Test connection",
+      "connect": "Connect"
+    },
+    "confirm": {
+      "disconnectTitle": "Disconnect connector?",
+      "disconnectMessage": "Synchronisation for {name} will stop. History is kept."
+    },
+    "detail": {
+      "back": "All integrations",
+      "enabled": "Sync enabled",
+      "readOnly": "Only the office owner can change integrations. View-only access.",
+      "settings": "Connection settings",
+      "secretsNote": "Secrets are not stored. They are entered only when connecting.",
+      "noSettings": "This connector has no editable settings.",
+      "health": "Connection health",
+      "lastSuccess": "Last successful sync",
+      "errorHistory": "Error history",
+      "noErrors": "No errors.",
+      "mapping": "Data mapping",
+      "mappingHint": "Source field → destination in MojRačun.",
+      "source": "Source",
+      "target": "Target",
+      "noMappings": "No mappings yet. Add the first one.",
+      "saveMappings": "Save mapping",
+      "logs": "Sync log",
+      "level": "Level",
+      "allLevels": "All levels",
+      "message": "Message",
+      "noLogs": "No log entries.",
+      "production": "How this would work in production",
+      "productionText": "In production the connector runs on the server: credentials are kept in a secrets vault, synchronisation runs on a schedule through message queues, and every failure is logged and reported to the responsible person. Here everything is simulated locally in the browser.",
+      "docs": "Documentation",
+      "notFound": "Connector not found"
+    }
+  },
+  "invoicing": {
+    "number": "Invoice number",
+    "numberAuto": "Number is assigned automatically",
+    "issueDate": "Issue date",
+    "dueDate": "Due date",
+    "customer": "Customer",
+    "supplierLabel": "Supplier",
+    "supplier": "Supplier",
+    "buyer": "Buyer",
+    "issuer": "Issuer (client)",
+    "receiver": "Recipient (client)",
+    "totalNet": "Net total",
+    "totalVat": "VAT",
+    "totalGross": "Total due",
+    "vatAmount": "VAT amount",
+    "vatBreakdown": "VAT by rate",
+    "bamEquivalent": "BAM equivalent",
+    "paid": "Paid",
+    "openAmount": "Open amount",
+    "pdvNo": "VAT no.",
+    "paymentDetails": "Payment details",
+    "reference": "Payment reference",
+    "demoFooter": "DEMO document – not a valid invoice and without legal effect.",
+    "doc": {
+      "sales": "Invoice",
+      "purchase": "Purchase invoice"
+    },
+    "line": {
+      "description": "Description",
+      "qty": "Qty",
+      "price": "Unit price",
+      "discount": "Disc. %",
+      "vat": "VAT",
+      "net": "Net"
+    },
+    "sales": {
+      "title": "Sales invoices",
+      "subtitle": "Invoices issued to clients' customers: issue, payment and reversal."
+    },
+    "purchases": {
+      "title": "Purchase invoices",
+      "subtitle": "Supplier invoices: booking, payment and reversal."
+    },
+    "searchPh": "Invoice number, partner or client…",
+    "editor": {
+      "newSales": "New sales invoice",
+      "editSales": "Edit sales invoice",
+      "newPurchase": "New purchase invoice",
+      "editPurchase": "Edit purchase invoice"
+    },
+    "addPartner": "New partner",
+    "addLine": "Add line",
+    "expenseAccount": "Expense account",
+    "notVatPayer": "The client is not VAT-registered: only the 0% rate is available.",
+    "saveDraft": "Save draft",
+    "issue": "Issue invoice",
+    "book": "Book invoice",
+    "reviewAndBook": "Review and book",
+    "issued": "Invoice {number} issued and posted.",
+    "booked": "Invoice {number} booked.",
+    "draftSaved": "Invoice draft {number} saved.",
+    "printPdf": "Print / PDF",
+    "recordPayment": "Record payment",
+    "storno": "Cancel invoice (storno)",
+    "confirmStorno": "Invoice {number} will be cancelled and a reversing journal entry created. Continue?",
+    "cancelDraft": "Discard draft",
+    "confirmCancelDraft": "Draft invoice {number} will be cancelled.",
+    "cancelled": "Invoice {number} cancelled.",
+    "viewEntry": "Journal entry",
+    "viewDocument": "Source document",
+    "err": {
+      "dueBeforeIssue": "Due date cannot be before the issue date.",
+      "zeroTotal": "Invoice total must be greater than zero.",
+      "cannotCancel": "The invoice cannot be cancelled (it has payments or you lack permission)."
+    },
+    "payment": {
+      "title": "Record payment",
+      "method": "Payment method",
+      "bank": "Bank account (2410)",
+      "cash": "Cash register (2430)",
+      "recorded": "Payment for invoice {number} recorded and posted.",
+      "err": {
+        "invalid": "Enter a valid amount greater than zero.",
+        "tooHigh": "Amount cannot exceed the open amount."
+      }
+    },
+    "templates": {
+      "button": "Numbering templates",
+      "title": "Invoice number template",
+      "hint": "Numbering is kept per client and year.",
+      "pattern": "Pattern",
+      "tokens": "Tokens: {seq} sequence (required), {client} client code, {year} year.",
+      "example": "Example",
+      "err": "The pattern must contain {seq}."
+    },
+    "partners": {
+      "customers": "Customers",
+      "suppliers": "Suppliers",
+      "subtitle": "Business partner directory per client with turnover and open balance.",
+      "addCustomer": "New customer",
+      "addSupplier": "New supplier",
+      "edit": "Edit partner",
+      "searchPh": "Name, JIB, city…",
+      "city": "City",
+      "invoices": "Invoices",
+      "turnover": "Turnover",
+      "open": "Open"
+    }
+  },
   "nav": {
     "dashboard": "Dashboard",
     "clients": "Clients",
@@ -264,6 +1551,217 @@
       "invoiceIssued": "New invoice for accounting services"
     }
   },
+  "payroll": {
+    "gross": "Gross salary",
+    "net": "Net salary",
+    "taxesContrib": "Taxes and contributions",
+    "totalCost": "Total employer cost",
+    "pension": "Pension contribution (employee)",
+    "health": "Health insurance (employee)",
+    "unemployment": "Unemployment insurance (employee)",
+    "allowance": "Personal allowance",
+    "taxBase": "Tax base",
+    "incomeTax": "Income tax",
+    "employerContrib": "Employer contributions",
+    "empContrib": "Employee contributions",
+    "payslip": "Payslip",
+    "employees": {
+      "title": "Client employees",
+      "subtitle": "Employee records used for payroll – per client.",
+      "add": "Add employee",
+      "edit": "Edit employee",
+      "search": "Name or position…",
+      "showInactive": "Show inactive",
+      "activeCount": "Active employees",
+      "grossTotal": "Monthly gross payroll",
+      "avgGross": "Average gross salary",
+      "position": "Position",
+      "startDate": "Start date",
+      "grossMonthly": "Gross salary (monthly)",
+      "active": "Active",
+      "inactive": "Inactive",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "deactivateConfirm": "{name} will not be included in future payroll runs.",
+      "toastDeactivated": "Employee deactivated.",
+      "toastReactivated": "Employee is active again.",
+      "empty": "No employees",
+      "emptyHint": "Add the first employee to be able to run payroll.",
+      "count": "Employees"
+    },
+    "params": {
+      "title": "Calculation parameters",
+      "notice": "Illustrative FBiH rates – not legally validated. Rates and allowances are set by law; this is a demo calculation only.",
+      "pension": "Pension (employee)",
+      "health": "Health (employee)",
+      "unemployment": "Unemployment (employee)",
+      "incomeTax": "Income tax",
+      "allowance": "Personal allowance",
+      "employer": "Employer contributions"
+    },
+    "runs": {
+      "title": "Payroll runs",
+      "subtitle": "Monthly payroll per client: calculate, approve and pay with automatic ledger posting.",
+      "new": "New payroll run",
+      "newHint": "The run will use {n} active employees.",
+      "empty": "No payroll runs",
+      "emptyHint": "Create a run for the first period.",
+      "exists": "A payroll run for that period already exists.",
+      "detail": "Payroll run",
+      "calculate": "Calculate",
+      "approve": "Approve run",
+      "markPaid": "Mark as paid",
+      "noRight": "You are not authorised to approve payroll.",
+      "draftHint": "The run is a draft. Click \"Calculate\" to compute salaries for all active employees.",
+      "postedHint": "Payment was posted to the general ledger (5200/5210 against 4500/4510/4520).",
+      "toastCreated": "Payroll run created.",
+      "toastCalculated": "Payroll calculated for {n} employees.",
+      "noEmployees": "The client has no active employees.",
+      "approveConfirm": "Approve the payroll run for {period}? It can no longer be recalculated afterwards.",
+      "payConfirm": "Mark the run for {period} as paid and post it to the general ledger?",
+      "toastApproved": "Payroll run approved.",
+      "toastPaid": "Payroll paid and posted."
+    },
+    "absences": {
+      "title": "Absences",
+      "subtitle": "Vacations, sick leave and other absences of client employees.",
+      "request": "Request absence",
+      "search": "Employee or client…",
+      "strip": "Next 4 weeks",
+      "stripHint": "Number of people absent per day (excluding rejected)",
+      "days": "Working days",
+      "approve": "Approve",
+      "reject": "Reject",
+      "empty": "No absences for the selected filters.",
+      "rangeError": "\"To\" date cannot be before \"From\" date.",
+      "workingDays": "Working days: {n}",
+      "submit": "Submit request",
+      "toastRequested": "Absence request recorded.",
+      "toastApproved": "Absence approved.",
+      "toastRejected": "Absence rejected."
+    }
+  },
+  "portal": {
+    "poweredBy": "Your accounting office: {office}",
+    "home": {
+      "greeting": "Hello, {name}",
+      "subtitle": "Your business at a glance: {company}.",
+      "needsYou": "Needs your attention",
+      "revenue": "Revenue {year}",
+      "expenses": "Expenses {year}",
+      "openInvoices": "Open invoices",
+      "bank": "Bank balance",
+      "financeLocked": "The financial overview is available to the company owner.",
+      "deadlines": "Upcoming deadlines",
+      "noDeadlines": "No upcoming deadlines.",
+      "updates": "Latest updates",
+      "opportunities": "MojPoticaj - opportunities for you",
+      "yourApplications": "Your applications",
+      "accountant": "Your accountant",
+      "writeMessage": "Send a message"
+    },
+    "requests": {
+      "title": "Document requests",
+      "subtitle": "Documents your accountant is asking you for.",
+      "due": "Due: {date}",
+      "upload": "Upload",
+      "empty": "No requests",
+      "emptyHint": "When your accountant requests a document, it will appear here."
+    },
+    "upload": {
+      "title": "Upload a document",
+      "hint": "Take a photo or choose a file. It goes straight to your accountant.",
+      "choose": "Choose a file",
+      "drop": "or drag it here",
+      "camera": "Take a photo",
+      "send": "Send to accountant",
+      "sent": "The document was sent to your accountant",
+      "sentHint": "We will let you know as soon as it has been reviewed."
+    },
+    "documents": {
+      "title": "Documents",
+      "subtitle": "Documents shared with you by your accountant and those you sent.",
+      "upload": "Upload document",
+      "search": "Search documents…",
+      "empty": "No documents",
+      "downloaded": "Downloaded: {name}"
+    },
+    "invoices": {
+      "title": "Invoices",
+      "subtitle": "Your sales and purchase invoices.",
+      "kind": {
+        "sales": "Sales",
+        "purchase": "Purchases"
+      },
+      "search": "Invoice number or partner…",
+      "empty": "No invoices",
+      "qty": "Quantity",
+      "net": "Net amount",
+      "paid": "Paid"
+    },
+    "reports": {
+      "title": "Reports",
+      "subtitle": "Financial overview of your company for {year}.",
+      "locked": "Available to the company owner",
+      "lockedHint": "Financial reports are visible to the company owner only. Ask the owner for access.",
+      "demoNotice": "Demo report derived from posted journal entries - not an official financial statement.",
+      "revenue": "Revenue",
+      "expenses": "Expenses",
+      "profit": "Profit",
+      "margin": "Margin",
+      "monthly": "Revenue and expenses by month",
+      "balance": "Balance overview",
+      "bank": "Funds in bank accounts",
+      "receivables": "Receivables from customers",
+      "payables": "Payables to suppliers",
+      "net": "Net liquid position"
+    },
+    "grants": {
+      "title": "Grants and incentives",
+      "subtitle": "Public calls that fit your company, found by MojPoticaj.",
+      "myApplications": "Your applications",
+      "requested": "Amount requested",
+      "matched": "Recommended for you",
+      "match": "Match",
+      "deadline": "Deadline: {date} ({n} days left)",
+      "whyMatch": "Why does it fit?",
+      "hideReasons": "Hide reasons",
+      "interested": "I'm interested",
+      "interestSent": "Your accountant has been informed",
+      "none": "There are currently no calls matching your company."
+    },
+    "messages": {
+      "title": "Messages",
+      "subtitle": "Conversation with your accountant, {name}.",
+      "empty": "No messages yet. Write the first one.",
+      "placeholder": "Write a message…",
+      "send": "Send",
+      "sent": "Message sent."
+    },
+    "profile": {
+      "title": "My company",
+      "subtitle": "Company details, users and notifications.",
+      "company": "Company details",
+      "name": "Name",
+      "jib": "Tax ID (JIB)",
+      "vat": "VAT number",
+      "address": "Address",
+      "contact": "Contact person",
+      "email": "Email",
+      "phone": "Phone",
+      "requestChange": "Request a change",
+      "changeRequested": "Your change request was sent to your accountant (simulated).",
+      "users": "Company users",
+      "notifications": "Notification preferences",
+      "pref": {
+        "requests": "New document requests",
+        "deadlines": "Deadline reminders",
+        "grants": "New grants",
+        "messages": "New messages"
+      },
+      "prefNote": "Preferences are stored locally in the demo; actual email sending is not implemented."
+    }
+  },
   "portalNav": {
     "home": "Home",
     "requests": "Requests",
@@ -274,6 +1772,208 @@
     "messages": "Messages",
     "profile": "Company"
   },
+  "presentation": {
+    "title": "Guided demo",
+    "subtitle": "Guided tour for clients and partners",
+    "minimize": "Hide panel",
+    "language": "Language",
+    "reset": "Reset data",
+    "actingAs": "Acting as",
+    "role": {
+      "owner": "Office owner",
+      "accountant": "Accountant",
+      "client": "Client"
+    },
+    "scenarios": "Scenarios",
+    "takeMeThere": "Take me there",
+    "next": "Next",
+    "progress": "{done} of {total} steps done",
+    "restart": "Restart",
+    "footer": "All data is fictional. Progress is detected from the data.",
+    "s1": {
+      "title": "Managing a new client",
+      "desc": "Add a client and follow the contract, onboarding task and activity.",
+      "step1": {
+        "title": "Open the client list",
+        "text": "Click \"New client\" at the top right."
+      },
+      "step2": {
+        "title": "Enter details and save",
+        "text": "Fill in the form (JIB has 13 digits), assign an accountant and save."
+      },
+      "step3": {
+        "title": "Client profile",
+        "text": "See the draft contract, onboarding task and activity entry."
+      },
+      "step4": {
+        "title": "Dashboard",
+        "text": "The client count on the dashboard has updated."
+      }
+    },
+    "s2": {
+      "title": "Purchase invoice & OCR",
+      "desc": "Upload an invoice, review the OCR and post the entry.",
+      "step1": {
+        "title": "Upload a document",
+        "text": "Drag a file (e.g. racun-hifa.jpg) and pick the client."
+      },
+      "step2": {
+        "title": "Wait for OCR",
+        "text": "Simulated processing takes about 2 seconds. Then click \"Review\"."
+      },
+      "step3": {
+        "title": "Check and approve",
+        "text": "Adjust fields, check confidence and click \"Approve\"."
+      },
+      "step4": {
+        "title": "Post the entry",
+        "text": "Find the draft in journal entries and post it."
+      }
+    },
+    "s3": {
+      "title": "Missing documentation",
+      "desc": "Request a document from the client and follow it through the portal.",
+      "step1": {
+        "title": "Request a document",
+        "text": "On the Una Trade profile click \"Request document\" and choose \"Bank statement\"."
+      },
+      "step2": {
+        "title": "Sign in as the client",
+        "text": "Emir Delić sees the notification and the open request in the portal."
+      },
+      "step3": {
+        "title": "Upload the document",
+        "text": "The client uploads the requested document and the request becomes fulfilled."
+      },
+      "step4": {
+        "title": "Back in the office",
+        "text": "The task moved to \"In review\" and a notification arrived."
+      }
+    },
+    "s4": {
+      "title": "Discovering a grant",
+      "desc": "Find a grant for a client and start an application.",
+      "step1": {
+        "title": "Open MojPoticaj",
+        "text": "Browse current calls and filters."
+      },
+      "step2": {
+        "title": "Smart matching",
+        "text": "Pick client Una Trade and see ranked matches with reasons."
+      },
+      "step3": {
+        "title": "Start an application",
+        "text": "Click \"Start application\" – it appears in the pipeline."
+      },
+      "step4": {
+        "title": "Client view",
+        "text": "The client sees the application in their portal."
+      }
+    },
+    "s5": {
+      "title": "Connecting an external system",
+      "desc": "Connect an external system and run a sync (simulated).",
+      "step1": {
+        "title": "Connect an integration",
+        "text": "Pick Gmail or Pantheon, enter demo credentials, test and connect."
+      },
+      "step2": {
+        "title": "Connection details",
+        "text": "See settings, mappings and connection status."
+      },
+      "step3": {
+        "title": "Synchronise",
+        "text": "Click \"Sync\" and review the logs."
+      }
+    },
+    "s6": {
+      "title": "Financial reporting",
+      "desc": "Demo P&L, ratios and export.",
+      "step1": {
+        "title": "Client financial overview",
+        "text": "On a client profile open the financial overview and export CSV."
+      },
+      "step2": {
+        "title": "Office reports",
+        "text": "See office-wide analytics in Reports."
+      }
+    }
+  },
+  "reports": {
+    "title": "Reports and analytics",
+    "subtitle": "Business reports for the accounting office – every figure is derived from the data in the system.",
+    "fromMonth": "From month",
+    "toMonth": "To month",
+    "preset6": "6 months",
+    "preset12": "12 months",
+    "notDated": "not affected by the selected period",
+    "printPdf": "Print / PDF",
+    "col": {
+      "revenue": "Revenue",
+      "expenses": "Expenses",
+      "profit": "Result",
+      "fee": "Fee",
+      "hours": "Hours",
+      "cost": "Labour cost",
+      "margin": "Margin",
+      "service": "Service",
+      "share": "Share %",
+      "tasksDone": "Tasks done",
+      "clients": "Clients",
+      "open": "Outstanding",
+      "invoice": "Invoice",
+      "partner": "Customer",
+      "daysPast": "Days past due",
+      "bucket": "Age bucket",
+      "grants": "Grants",
+      "eligible": "Eligible clients",
+      "budget": "Total budget",
+      "clientsTotal": "Total clients",
+      "newClients": "New clients"
+    },
+    "r": {
+      "revenue": {
+        "name": "Revenue by month",
+        "desc": "Client revenue from the general ledger (class 6) by month."
+      },
+      "expenses": {
+        "name": "Expenses by month",
+        "desc": "Client expenses from the general ledger (class 5) by month."
+      },
+      "profitability": {
+        "name": "Client profitability",
+        "desc": "Monthly fee minus the cost of hours spent (hours × employee hourly rate)."
+      },
+      "services": {
+        "name": "Revenue by service",
+        "desc": "Fees split equally across the services each client uses."
+      },
+      "productivity": {
+        "name": "Employee productivity",
+        "desc": "Hours, number of clients and completed tasks per employee."
+      },
+      "hours": {
+        "name": "Hours spent per client",
+        "desc": "Logged working hours per client in the period."
+      },
+      "documents": {
+        "name": "Documents processed",
+        "desc": "Documents by month, status and upload source."
+      },
+      "outstanding": {
+        "name": "Outstanding invoices",
+        "desc": "Open sales invoices by age past due (0–30, 31–60, 61–90, 90+ days)."
+      },
+      "grants": {
+        "name": "Grants by category",
+        "desc": "Open calls per category and number of eligible clients (MojPoticaj)."
+      },
+      "growth": {
+        "name": "Client growth",
+        "desc": "Cumulative number of clients by date added."
+      }
+    }
+  },
   "roles": {
     "platform_admin": "Platform Administrator",
     "office_owner": "Accounting Firm Owner",
@@ -282,6 +1982,250 @@
     "assistant": "Office Assistant",
     "client_owner": "Business Client Owner",
     "client_employee": "Business Client Employee"
+  },
+  "settings": {
+    "subtitle": "Profile, office, users, tax rules, subscription and production readiness.",
+    "tabs": {
+      "profile": "Profile",
+      "office": "Office",
+      "users": "Users & roles",
+      "tax-rules": "Tax rules",
+      "subscription": "Subscription",
+      "audit": "Audit log",
+      "security": "Security & production",
+      "demo-data": "Demo data"
+    },
+    "profile": {
+      "account": "My account",
+      "office": "Office",
+      "sessionHint": "Sign-in is simulated: switch the user with the demo role switcher in the header.",
+      "appearance": "Appearance & language",
+      "language": "Application language",
+      "theme": "Theme",
+      "theme_light": "Light",
+      "theme_dark": "Dark",
+      "theme_system": "System",
+      "notifications": "Notifications",
+      "notifSaved": "Notification preferences saved.",
+      "notif": {
+        "deadlines": "Tax deadlines",
+        "deadlinesHint": "Reminders for VAT returns, MIP-1023 and annual statements.",
+        "documents": "New documents",
+        "documentsHint": "Notify when a client uploads a document or OCR finishes.",
+        "tasks": "Tasks",
+        "tasksHint": "Task assignments and status changes.",
+        "grants": "New grants",
+        "grantsHint": "Alert when a call matching your clients appears.",
+        "digest": "Weekly e-mail digest",
+        "digestHint": "Activity summary every Monday (simulated)."
+      }
+    },
+    "office": {
+      "readOnly": "Only the office owner and the administrator can change office details. This view is read-only.",
+      "details": "Office details",
+      "name": "Office name",
+      "address": "Address",
+      "city": "City",
+      "branding": "Branding",
+      "uploadLogo": "Upload logo",
+      "logoSimulated": "Logo upload is simulated in the demo.",
+      "brandColor": "Brand color",
+      "brandHint": "The color is used in your office's client portal."
+    },
+    "users": {
+      "title": "Office staff",
+      "role": "Role",
+      "invite": "Invite user",
+      "inviteHint": "The new team member gets access to the office with the selected role.",
+      "inviteSimulated": "Simulated: no invitation e-mail is sent, the user is only added to the staff list.",
+      "sendInvite": "Send invitation",
+      "invited": "Invitation for {email} simulated (no e-mail sent).",
+      "limitReached": "Your plan's employee limit has been reached. Upgrade the subscription.",
+      "roleChanged": "{name}: new role – {role}.",
+      "deactivate": "Deactivate",
+      "deactivateTitle": "Deactivate user?",
+      "deactivateMessage": "{name} will be removed from the office staff list.",
+      "deactivated": "{name} was deactivated.",
+      "cannotSelf": "You cannot deactivate your own account.",
+      "inUse": "{name} still has open tasks or clients. Reassign them to another accountant first.",
+      "matrixTitle": "Permission matrix",
+      "matrixSubtitle": "Overview of the simulated RBAC model by role (read-only).",
+      "rbacNotice": "In the demo RBAC is simulated in the browser. In production the same rules must be enforced on the server for every request.",
+      "matrixSection": "Module / access",
+      "matrixActions": "Actions",
+      "portalSection": "Client portal",
+      "action": {
+        "client": {
+          "edit": "Edit clients",
+          "archive": "Archive clients"
+        },
+        "journal": {
+          "post": "Post journal entries",
+          "reverse": "Reverse journal entries"
+        },
+        "invoice": {
+          "issue": "Issue invoices"
+        },
+        "payroll": {
+          "approve": "Approve payroll"
+        },
+        "document": {
+          "approve": "Approve documents"
+        },
+        "integration": {
+          "manage": "Manage integrations"
+        },
+        "subscription": {
+          "manage": "Manage subscription"
+        },
+        "automation": {
+          "manage": "Manage automations"
+        },
+        "settings": {
+          "manage": "Manage settings"
+        }
+      }
+    },
+    "tax": {
+      "notice": "Demo configuration: rates only illustrate working with dated rules and are not legally validated.",
+      "title": "Tax rates and rules",
+      "add": "Add rule",
+      "edit": "Edit rule",
+      "code": "Code",
+      "rate": "Rate",
+      "validFrom": "Valid from",
+      "validTo": "Valid to",
+      "openEnded": "Open-ended",
+      "nameBs": "Name (Bosnian)",
+      "nameEn": "Name (English)",
+      "rateInvalid": "Rate must be between 0 and 100.",
+      "error_range": "'Valid to' cannot be earlier than 'valid from'.",
+      "error_overlap": "The validity period overlaps another rule with the same code."
+    },
+    "sub": {
+      "demoNotice": "Demo pricing assumptions – no payment is processed and no card details are requested.",
+      "current": "Current plan",
+      "trialEnds": "Trial ends",
+      "meter": {
+        "clients": "Clients",
+        "employees": "Employees",
+        "storage": "Storage",
+        "ai": "AI/OCR credits"
+      },
+      "plans": "Plans & pricing",
+      "currentBadge": "Current",
+      "perMonth": "/ mo",
+      "perYear": "/ yr",
+      "custom": "Custom",
+      "select": "Choose plan",
+      "contactSales": "Contact sales",
+      "salesToast": "Enterprise is quoted individually. Sales contact is simulated.",
+      "ownerOnly": "Only the office owner can manage the subscription.",
+      "upgradeTitle": "Change plan",
+      "upgradeSub": "Simulated upgrade flow",
+      "choosePlan": "Choose a plan",
+      "period": "Billing period",
+      "monthly": "Monthly",
+      "yearly": "Yearly (−{pct}%)",
+      "total": "Total to be billed",
+      "blocked": "The selected plan does not fit current usage ({what}). Reduce usage or choose a larger plan.",
+      "noPayment": "Demo: no payment is processed. Confirming only changes the plan in the demo data.",
+      "confirm": "Confirm change",
+      "changed": "Plan changed to {plan}. Subscription is active (simulated)."
+    },
+    "plan": {
+      "feature": {
+        "bookkeeping": "Bookkeeping and general ledger",
+        "documents": "Document management",
+        "portalBasic": "Basic client portal",
+        "portal": "Client portal with your branding",
+        "ocr": "OCR and AI document processing",
+        "tasks": "Tasks and workflows",
+        "grants": "MojPoticaj grant discovery",
+        "reports": "Reports and analytics",
+        "supportEmail": "E-mail support",
+        "everythingPro": "Everything in Professional",
+        "integrations": "External system integrations",
+        "automation": "Advanced automation",
+        "multiOffice": "Multiple offices / branches",
+        "supportPriority": "Priority support",
+        "everythingBusiness": "Everything in Business",
+        "sso": "Single sign-on (SSO)",
+        "sla": "Contractual SLA",
+        "customIntegrations": "Custom integrations",
+        "dedicatedManager": "Dedicated account manager"
+      }
+    },
+    "audit": {
+      "notice": "Audit trail concept: in production every change is recorded on the server, immutable and with the user's IP address. Here you see actions performed in this demo session.",
+      "title": "Audit log",
+      "time": "Time",
+      "user": "User",
+      "action": "Action",
+      "target": "Target",
+      "empty": "No recorded actions yet",
+      "emptyHint": "Approve a document, change a role or settings and the action will appear here."
+    },
+    "security": {
+      "intro": "This is a demo. The list below shows clearly what is simulated and what is required before going to production.",
+      "status_demo": "Demo: simulated",
+      "status_required": "Required for production",
+      "item": {
+        "auth": {
+          "title": "Authentication (OIDC)",
+          "text": "Sign-in is a role switcher in the browser. Production needs real sign-in (OIDC/OAuth2), MFA and session management."
+        },
+        "authz": {
+          "title": "Server-side authorization",
+          "text": "RBAC is currently enforced only in the UI. Every API request must check role and ownership on the server."
+        },
+        "tenant": {
+          "title": "Database-level tenant isolation",
+          "text": "Office separation is simulated by in-app filtering. Isolation at database level is required (tenant key, row-level security)."
+        },
+        "encryption": {
+          "title": "Data encryption",
+          "text": "TLS in transit and encryption at rest with key management. Demo data is stored unencrypted in the browser."
+        },
+        "backup": {
+          "title": "Backup and disaster recovery",
+          "text": "Regular backups, tested restore (RPO/RTO) and a disaster recovery plan."
+        },
+        "pentest": {
+          "title": "Security testing",
+          "text": "Penetration tests, dependency scanning and code review before go-live."
+        },
+        "gdpr": {
+          "title": "GDPR and personal data protection",
+          "text": "Compliance with GDPR and the BiH Law on Personal Data Protection: legal basis, processing agreements, retention, deletion and data export."
+        },
+        "tax": {
+          "title": "Accounting and tax validation",
+          "text": "Chart of accounts, VAT and payroll are demo calculations. Certified experts must validate them against current FBiH/RS/BD regulations."
+        },
+        "integrations": {
+          "title": "Real integrations",
+          "text": "Connections to banks, Pantheon, Gmail and public registries are simulated. Real APIs, OAuth and secure secret storage are required."
+        },
+        "monitoring": {
+          "title": "Monitoring and alerting",
+          "text": "Central logs, metrics, uptime monitoring and incident alerts, plus a defined response process."
+        }
+      }
+    },
+    "demo": {
+      "notice": "All data is fictional and stored only in your browser (localStorage).",
+      "state": "Demo data state",
+      "seededAt": "Data generated",
+      "clients": "Clients",
+      "invoices": "Invoices",
+      "documents": "Documents",
+      "entries": "Journal entries",
+      "actions": "Actions",
+      "export": "Export state as JSON",
+      "exported": "Demo state exported.",
+      "reset": "Reset demo data"
+    }
   },
   "shell": {
     "mainNav": "Main navigation",
@@ -424,5 +2368,235 @@
     "documentApproved": "Document approved, draft entry created",
     "commented": "Comment added",
     "assigned": "Assigned to: {name}"
+  },
+  "tasks": {
+    "title": "Tasks and workflows",
+    "subtitle": "Kanban, table and calendar views of tasks, with automation of repetitive work.",
+    "new": "New task",
+    "newHint": "Create a task for yourself or a colleague.",
+    "search": "Search tasks or clients…",
+    "allPriorities": "All priorities",
+    "allSources": "All sources",
+    "noClient": "No client (internal task)",
+    "resultCount": "{n} tasks match the filters",
+    "empty": "No tasks",
+    "emptyColumn": "No tasks",
+    "moveTo": "Move to",
+    "checklist": "Checklist",
+    "checklistItem": "Checklist item",
+    "addItem": "Add item",
+    "attachments": "Attachments",
+    "noAttachments": "No attachments.",
+    "attachExisting": "Attach existing document…",
+    "uploadNew": "Upload new",
+    "comments": "Comments",
+    "commentPlaceholder": "Write a comment…",
+    "history": "Activity history",
+    "view": {
+      "kanban": "Kanban",
+      "table": "Table",
+      "calendar": "Calendar"
+    },
+    "scope": {
+      "label": "Task scope",
+      "my": "My tasks",
+      "team": "Team tasks"
+    },
+    "col": {
+      "title": "Task"
+    },
+    "source": {
+      "label": "Source",
+      "manual": "Manual",
+      "automation": "Automation",
+      "request": "Client request",
+      "deadline": "Deadline"
+    },
+    "detail": {
+      "request": "Document request"
+    },
+    "toast": {
+      "statusSet": "Task status: {status}",
+      "created": "Task created.",
+      "commented": "Comment added.",
+      "uploaded": "Document {name} uploaded and attached."
+    },
+    "automation": {
+      "link": "Automation",
+      "title": "Task automation",
+      "subtitle": "\"When X happens, do Y\" rules that save manual work.",
+      "rules": "Automation rules",
+      "none": "No rules defined",
+      "enable": "Enable rule",
+      "runs": "runs",
+      "noPermission": "Only the office owner and senior accountants can change rules.",
+      "builder": "Visual rule builder",
+      "ruleName": "Rule name",
+      "triggerBlock": "Trigger",
+      "conditionBlock": "Condition",
+      "actionBlock": "Action",
+      "fieldLabel": "Field",
+      "opLabel": "Operator",
+      "valueLabel": "Value",
+      "addCondition": "Add condition",
+      "addAction": "Add action",
+      "saveRule": "Save rule",
+      "needAction": "A rule needs at least one action.",
+      "trigger": {
+        "document_uploaded": "Document uploaded",
+        "invoice_overdue": "Invoice overdue",
+        "deadline_approaching": "Deadline approaching",
+        "grant_matched": "Matching grant found"
+      },
+      "field": {
+        "category": "Document category",
+        "source": "Document source",
+        "daysOverdue": "Days overdue",
+        "amount": "Amount",
+        "daysLeft": "Days left",
+        "score": "Match (%)",
+        "match": "Match (%)"
+      },
+      "action": {
+        "create_task": "Create task",
+        "notify": "Notify responsible person",
+        "categorize": "Categorize document",
+        "email_client": "Email the client"
+      },
+      "demoTitle": "Demo: a document flowing through automation",
+      "demoNotice": "Steps 1-4 really run on the demo data (a document racun-demo-N.pdf is uploaded and a task is created). Steps 5-6 (review and completion) are simulated for the demonstration.",
+      "runDemo": "Run demo",
+      "step": {
+        "upload": "Client uploads a document",
+        "categorize": "Auto-categorized",
+        "task": "Task created",
+        "notify": "Accountant notified",
+        "review": "Document reviewed",
+        "complete": "Task completed"
+      },
+      "resultTask": "Document {doc} was processed and a task was created.",
+      "resultNoTask": "Document {doc} was uploaded, but no task was created because the \"New purchase invoice\" rule is disabled.",
+      "openTask": "Open task",
+      "toast": {
+        "enabled": "Rule enabled.",
+        "disabled": "Rule disabled.",
+        "saved": "Rule saved."
+      }
+    }
+  },
+  "tax": {
+    "vat": {
+      "title": "VAT return",
+      "subtitle": "VAT liability per client and month with a reconciliation check against the general ledger.",
+      "legalNotice": "Demo calculation – this is not a legally validated tax return. Field numbers are illustrative and electronic submission to the tax authority (UIO) is not connected.",
+      "period": "VAT period (month)",
+      "dueDate": "Filing deadline",
+      "invoices": "invoices",
+      "outputVat": "Output VAT",
+      "inputVat": "Input VAT",
+      "payable": "VAT payable",
+      "refundable": "VAT refundable",
+      "ledgerCheck": "Ledger check",
+      "matches": "Reconciled",
+      "differs": "Difference",
+      "validation": "Pre-submission checks",
+      "noWarnings": "No warnings – the return is ready to be prepared.",
+      "blocking": "Blocking",
+      "advisory": "Warning",
+      "blockedHint": "Resolve blocking warnings before submitting.",
+      "warn": {
+        "notInVat": "The client is not in the VAT system (no VAT number) – no return is filed.",
+        "missingJib": "{n} purchase invoices have a supplier without a valid tax ID (JIB).",
+        "lateBooked": "{n} invoices are dated in this period but were booked later.",
+        "unbooked": "{n} invoices in the period have no journal entry.",
+        "draftEntries": "{n} journal entries in the period are still drafts (not posted).",
+        "ledgerMismatch": "VAT amounts from invoices do not match turnover on accounts 4700/2700."
+      },
+      "tab": {
+        "output": "Sales invoices",
+        "input": "Purchase invoices",
+        "form": "Draft return"
+      },
+      "invoiceNo": "Invoice no.",
+      "partner": "Partner",
+      "base": "Tax base",
+      "rates": "VAT by rate",
+      "vat": "VAT",
+      "booking": "Booking",
+      "noJib": "No tax ID",
+      "noInvoices": "No invoices in the selected period.",
+      "bk": {
+        "ok": "Posted",
+        "late": "Booked later",
+        "draft": "Draft entry",
+        "missing": "Not booked"
+      },
+      "markPrepared": "Mark as prepared",
+      "markSubmitted": "Mark as submitted",
+      "reopen": "Back to preparation",
+      "confirmSubmitTitle": "Submit VAT return?",
+      "confirmSubmit": "The VAT return for {period} will be marked as submitted. Electronic submission to the tax authority is not connected in the demo.",
+      "exportXml": "Export XML (demo)",
+      "formTitle": "Tax administration – draft form",
+      "formName": "VAT return (demo)",
+      "taxpayer": "Taxpayer",
+      "vatNo": "VAT number",
+      "field": "Field",
+      "formFoot": "Illustrative form. For real filing use the official form and the UIO system.",
+      "form": {
+        "f11": "Total value of supplies (tax base)",
+        "f12": "Supplies taxed at 17%",
+        "f13": "Other supplies (exempt / 0%)",
+        "f21": "Output VAT (total)",
+        "f31": "Total value of purchases (tax base)",
+        "f41": "Input VAT (total)",
+        "f51": "VAT payable (21 − 41)",
+        "f52": "VAT refundable (41 − 21)"
+      },
+      "toast": {
+        "prepared": "VAT return marked as prepared.",
+        "submitted": "VAT return marked as submitted.",
+        "notConnected": "Simulated: e-submission to UIO is not connected.",
+        "reopened": "VAT return returned to preparation.",
+        "exported": "Export downloaded.",
+        "xmlDemo": "The demo XML is not a valid UIO format and cannot be filed."
+      }
+    },
+    "calendar": {
+      "title": "Tax calendar",
+      "subtitle": "All client tax deadlines in one place – with overdue warnings.",
+      "list": "List",
+      "month": "Month",
+      "search": "Client, period, obligation…",
+      "selected": "Selected: {n}",
+      "bulkSubmit": "Mark as submitted",
+      "bulkTitle": "Mark as submitted?",
+      "bulkConfirm": "{n} deadlines will be marked as submitted.",
+      "dayList": "Deadlines on the selected day",
+      "toast": {
+        "status": "Deadline status changed.",
+        "assigned": "Responsible person changed.",
+        "bulk": "Marked as submitted: {n}."
+      }
+    },
+    "reports": {
+      "title": "Tax reports",
+      "subtitle": "VAT, payroll taxes and contributions, and a corporate income tax estimate per client.",
+      "year": "Year",
+      "vatYear": "VAT balance for the year",
+      "vatYearHint": "positive = payable",
+      "payrollTaxes": "Payroll taxes and contributions",
+      "profit": "Profit before tax",
+      "revenue": "Revenue",
+      "expenses": "Expenses",
+      "cit": "Corporate income tax estimate",
+      "citHint": "rate {rate}% (demo)",
+      "vatMonthly": "VAT by month",
+      "mip": "MIP-1023 – taxes and contributions from payroll",
+      "toPay": "Total to pay",
+      "noPayroll": "No payroll runs for the selected client in this year.",
+      "citTitle": "Corporate income tax – estimate",
+      "citNote": "Estimate = ledger profit × 10%. Does not account for non-deductible expenses or loss carry-forwards."
+    }
   }
 }

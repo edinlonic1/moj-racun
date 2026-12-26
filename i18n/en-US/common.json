@@ -85,5 +85,6 @@
   "dueDate": "Due date",
   "priority": "Priority",
   "email": "E-mail",
-  "phone": "Phone"
+  "phone": "Phone",
+  "other": "Other"
 }

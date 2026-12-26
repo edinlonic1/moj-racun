@@ -65,3 +65,33 @@ export function formatDateTime(iso: string | null | undefined): string {
   const p = (t: string) => parts.find((x) => x.type === t)?.value ?? '';
   return `${p('day')}.${p('month')}.${p('year')} ${p('hour')}:${p('minute')}`;
 }
+
+const MONTHS = {
+  'bs-BA': ['januar', 'februar', 'mart', 'april', 'maj', 'juni', 'juli', 'august', 'septembar', 'oktobar', 'novembar', 'decembar'],
+  'en-US': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+};
+const WEEKDAYS = {
+  'bs-BA': ['nedjelja', 'ponedjeljak', 'utorak', 'srijeda', 'četvrtak', 'petak', 'subota'],
+  'en-US': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+};
+type L = keyof typeof MONTHS;
+const lang = (l: string): L => (l === 'en-US' ? 'en-US' : 'bs-BA');
+
+/** Month name for 'YYYY-MM' (or a date). Built-in tables: not every browser ships Bosnian locale data. */
+export function monthName(ym: string, l: string, short = false): string {
+  const name = MONTHS[lang(l)][Number(ym.slice(5, 7)) - 1] ?? '';
+  return short ? name.slice(0, 3) : name;
+}
+
+export function weekdayName(date: IsoDate, l: string, short = false): string {
+  const name = WEEKDAYS[lang(l)][new Date(date + 'T12:00:00Z').getUTCDay()];
+  return short ? name.slice(0, 3) : name;
+}
+
+/** "subota, 26. decembar 2026" / "Saturday, December 26, 2026" */
+export function longDate(date: IsoDate, l: string): string {
+  const [y, , d] = date.split('-');
+  const wd = weekdayName(date, l);
+  const m = monthName(date, l);
+  return lang(l) === 'bs-BA' ? `${wd}, ${Number(d)}. ${m} ${y}.` : `${wd}, ${m} ${Number(d)}, ${y}`;
+}

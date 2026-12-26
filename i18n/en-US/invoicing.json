@@ -1,0 +1,109 @@
+{
+  "number": "Invoice number",
+  "numberAuto": "Number is assigned automatically",
+  "issueDate": "Issue date",
+  "dueDate": "Due date",
+  "customer": "Customer",
+  "supplierLabel": "Supplier",
+  "supplier": "Supplier",
+  "buyer": "Buyer",
+  "issuer": "Issuer (client)",
+  "receiver": "Recipient (client)",
+  "totalNet": "Net total",
+  "totalVat": "VAT",
+  "totalGross": "Total due",
+  "vatAmount": "VAT amount",
+  "vatBreakdown": "VAT by rate",
+  "bamEquivalent": "BAM equivalent",
+  "paid": "Paid",
+  "openAmount": "Open amount",
+  "pdvNo": "VAT no.",
+  "paymentDetails": "Payment details",
+  "reference": "Payment reference",
+  "demoFooter": "DEMO document – not a valid invoice and without legal effect.",
+  "doc": {
+    "sales": "Invoice",
+    "purchase": "Purchase invoice"
+  },
+  "line": {
+    "description": "Description",
+    "qty": "Qty",
+    "price": "Unit price",
+    "discount": "Disc. %",
+    "vat": "VAT",
+    "net": "Net"
+  },
+  "sales": {
+    "title": "Sales invoices",
+    "subtitle": "Invoices issued to clients' customers: issue, payment and reversal."
+  },
+  "purchases": {
+    "title": "Purchase invoices",
+    "subtitle": "Supplier invoices: booking, payment and reversal."
+  },
+  "searchPh": "Invoice number, partner or client…",
+  "editor": {
+    "newSales": "New sales invoice",
+    "editSales": "Edit sales invoice",
+    "newPurchase": "New purchase invoice",
+    "editPurchase": "Edit purchase invoice"
+  },
+  "addPartner": "New partner",
+  "addLine": "Add line",
+  "expenseAccount": "Expense account",
+  "notVatPayer": "The client is not VAT-registered: only the 0% rate is available.",
+  "saveDraft": "Save draft",
+  "issue": "Issue invoice",
+  "book": "Book invoice",
+  "reviewAndBook": "Review and book",
+  "issued": "Invoice {number} issued and posted.",
+  "booked": "Invoice {number} booked.",
+  "draftSaved": "Invoice draft {number} saved.",
+  "printPdf": "Print / PDF",
+  "recordPayment": "Record payment",
+  "storno": "Cancel invoice (storno)",
+  "confirmStorno": "Invoice {number} will be cancelled and a reversing journal entry created. Continue?",
+  "cancelDraft": "Discard draft",
+  "confirmCancelDraft": "Draft invoice {number} will be cancelled.",
+  "cancelled": "Invoice {number} cancelled.",
+  "viewEntry": "Journal entry",
+  "viewDocument": "Source document",
+  "err": {
+    "dueBeforeIssue": "Due date cannot be before the issue date.",
+    "zeroTotal": "Invoice total must be greater than zero.",
+    "cannotCancel": "The invoice cannot be cancelled (it has payments or you lack permission)."
+  },
+  "payment": {
+    "title": "Record payment",
+    "method": "Payment method",
+    "bank": "Bank account (2410)",
+    "cash": "Cash register (2430)",
+    "recorded": "Payment for invoice {number} recorded and posted.",
+    "err": {
+      "invalid": "Enter a valid amount greater than zero.",
+      "tooHigh": "Amount cannot exceed the open amount."
+    }
+  },
+  "templates": {
+    "button": "Numbering templates",
+    "title": "Invoice number template",
+    "hint": "Numbering is kept per client and year.",
+    "pattern": "Pattern",
+    "tokens": "Tokens: {seq} sequence (required), {client} client code, {year} year.",
+    "example": "Example",
+    "err": "The pattern must contain {seq}."
+  },
+  "partners": {
+    "customers": "Customers",
+    "suppliers": "Suppliers",
+    "subtitle": "Business partner directory per client with turnover and open balance.",
+    "addCustomer": "New customer",
+    "addSupplier": "New supplier",
+    "edit": "Edit partner",
+    "searchPh": "Name, JIB, city…",
+    "city": "City",
+    "invoices": "Invoices",
+    "turnover": "Turnover",
+    "open": "Open"
+  }
+}

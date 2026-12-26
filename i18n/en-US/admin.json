@@ -1,0 +1,50 @@
+{
+  "subtitle": "Overview of all accounting offices on the platform (cross-tenant operator view).",
+  "tabs": { "overview": "Overview", "firms": "Firms", "plans": "Plans", "usage": "Usage" },
+  "kpi": {
+    "firms": "Accounting firms",
+    "active": "Active subscriptions",
+    "trials": "Trials",
+    "pastDue": "Past due",
+    "mrr": "MRR",
+    "mrrHint": "Active and past-due subscriptions",
+    "clients": "Clients across firms",
+    "employees": "Employees across firms",
+    "storage": "Storage",
+    "ai": "AI/OCR consumption"
+  },
+  "chart": { "mrrByPlan": "MRR by plan", "clientsPerFirm": "Clients per firm" },
+  "firms": {
+    "title": "Accounting firms",
+    "plan": "Plan",
+    "trialEnds": "Trial ends",
+    "created": "Created",
+    "details": "Firm details",
+    "mrr": "Monthly revenue",
+    "users": "Firm users",
+    "billing": "Billing",
+    "billingHistory": "Billing history",
+    "billingNotice": "Simulated billing history derived from the plan – not real invoicing.",
+    "paid": "Paid",
+    "unpaid": "Unpaid",
+    "changePlan": "Change plan",
+    "planChanged": "Plan changed to {plan}.",
+    "extendTrial": "Extend trial (+14 days)",
+    "trialExtended": "Trial extended by 14 days.",
+    "simulatePayment": "Simulate payment",
+    "paymentDone": "Payment simulated, subscription is active again.",
+    "suspend": "Suspend",
+    "reactivate": "Reactivate",
+    "suspendTitle": "Suspend firm?",
+    "suspendMessage": "The subscription of {name} will be cancelled and access suspended.",
+    "statusChanged": "Subscription status updated."
+  },
+  "plans": {
+    "notice": "Demo prices and limits. A price change applies only in this browser and also shows in the subscription settings.",
+    "plan": "Plan",
+    "price": "Price / mo",
+    "firms": "Firms",
+    "editPrice": "Edit price",
+    "priceSaved": "Plan price saved."
+  }
+}

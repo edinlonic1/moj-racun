@@ -1,0 +1,94 @@
+{
+  "accounts": {
+    "title": "Bankovni računi",
+    "subtitle": "Računi klijenata sa stanjem, kretanjem salda i statusom povezivanja.",
+    "balance": "Trenutno stanje",
+    "trend": "Kretanje salda u zadnjih 12 sedmica",
+    "viaApi": "putem {bank} API-ja (simulirano)",
+    "lastSync": "Zadnja sinhronizacija",
+    "manual": "Ručni unos izvoda",
+    "transactions": "Transakcije",
+    "reconcile": "Usaglašavanje"
+  },
+  "tx": {
+    "title": "Transakcije",
+    "subtitle": "Promet po bankovnim računima: ručni unos i uvoz izvoda.",
+    "import": "Uvezi izvod",
+    "add": "Nova transakcija",
+    "account": "Račun",
+    "direction": "Smjer",
+    "in": "Priliv",
+    "out": "Odliv",
+    "counterparty": "Druga strana",
+    "reference": "Poziv na broj",
+    "searchPh": "Partner, opis, poziv na broj…",
+    "reconcile": "Usaglasi",
+    "added": "Transakcija je dodana.",
+    "importHint": "Odaberite račun i datoteku izvoda.",
+    "importSimulated": "Simulirano: datoteka se ne čita. Sistem generiše pet vjerodostojnih stavki, uključujući jednu koja odgovara otvorenoj fakturi.",
+    "statementFile": "Datoteka izvoda",
+    "runImport": "Uvezi (simulirano)",
+    "imported": "Uvezeno stavki: {n} (simulirano).",
+    "err": {
+      "noFile": "Odaberite datoteku izvoda."
+    }
+  },
+  "rec": {
+    "title": "Usaglašavanje banke",
+    "subtitle": "Upariti stavke izvoda s otvorenim fakturama; knjiženja se kreiraju automatski.",
+    "autoMatch": "Automatski upari visoku pouzdanost ({n})",
+    "autoDone": "Automatski upareno: {n}.",
+    "statementBalance": "Saldo po izvodu",
+    "bookBalance": "Saldo u knjigama (konto 2410)",
+    "unbooked": "Neproknjiženo (neupareno i zanemareno)",
+    "unexplained": "Neobjašnjena razlika",
+    "reconciled": "Usaglašeno",
+    "foreignNotice": "Devizni račun: u demo glavnoj knjizi se vodi samo KM, pa razlika nije pouzdana.",
+    "transactions": "Stavke izvoda",
+    "openInvoices": "Otvorene fakture",
+    "forTx": "za stavku",
+    "match": "Upari",
+    "matched": "Upareno s fakturom {number} i proknjiženo.",
+    "bookFee": "Knjiži kao bankarsku naknadu",
+    "feeBooked": "Naknada je proknjižena (5500 / 2410).",
+    "ignore": "Zanemari",
+    "ignored": "Stavka je zanemarena.",
+    "restore": "Vrati",
+    "allMatched": "Sve stavke su uparene.",
+    "noInvoices": "Nema otvorenih faktura za ovu stavku.",
+    "noAccount": "Klijent nema bankovnih računa.",
+    "sales": "izlazna",
+    "purchase": "ulazna",
+    "conf": {
+      "high": "Visoka",
+      "medium": "Srednja",
+      "low": "Niska"
+    },
+    "err": {
+      "cannotMatch": "Uparivanje nije moguće (iznos veći od otvorenog ili pogrešan smjer)."
+    }
+  },
+  "cash": {
+    "title": "Blagajna",
+    "subtitle": "Blagajnički primici i izdaci s tekućim saldom; svaka stavka se knjiži na konto 2430.",
+    "add": "Nova stavka",
+    "addHint": "Primitak knjiži D 2430 / P protukonto, izdatak D protukonto / P 2430.",
+    "balance": "Stanje blagajne",
+    "receipts": "Primici",
+    "payouts": "Izdaci",
+    "receipt": "Primitak",
+    "payout": "Izdatak",
+    "number": "Broj",
+    "counterAccount": "Protukonto",
+    "empty": "Nema blagajničkih stavki u odabranom periodu.",
+    "emptyHint": "Dodajte prvi primitak ili izdatak.",
+    "added": "Blagajnička stavka {number} je proknjižena.",
+    "dailyReport": "Blagajnički dnevni izvještaj",
+    "cashier": "Blagajnik",
+    "accountant": "Računovođa",
+    "err": {
+      "invalid": "Unesite ispravan iznos veći od nule.",
+      "insufficient": "Izdatak ne može biti veći od stanja blagajne."
+    }
+  }
+}

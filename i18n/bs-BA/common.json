@@ -85,5 +85,6 @@
   "dueDate": "Rok",
   "priority": "Prioritet",
   "email": "E-mail",
-  "phone": "Telefon"
+  "phone": "Telefon",
+  "other": "Ostalo"
 }

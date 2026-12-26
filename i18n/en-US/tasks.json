@@ -1,0 +1,115 @@
+{
+  "title": "Tasks and workflows",
+  "subtitle": "Kanban, table and calendar views of tasks, with automation of repetitive work.",
+  "new": "New task",
+  "newHint": "Create a task for yourself or a colleague.",
+  "search": "Search tasks or clients…",
+  "allPriorities": "All priorities",
+  "allSources": "All sources",
+  "noClient": "No client (internal task)",
+  "resultCount": "{n} tasks match the filters",
+  "empty": "No tasks",
+  "emptyColumn": "No tasks",
+  "moveTo": "Move to",
+  "checklist": "Checklist",
+  "checklistItem": "Checklist item",
+  "addItem": "Add item",
+  "attachments": "Attachments",
+  "noAttachments": "No attachments.",
+  "attachExisting": "Attach existing document…",
+  "uploadNew": "Upload new",
+  "comments": "Comments",
+  "commentPlaceholder": "Write a comment…",
+  "history": "Activity history",
+  "view": {
+    "kanban": "Kanban",
+    "table": "Table",
+    "calendar": "Calendar"
+  },
+  "scope": {
+    "label": "Task scope",
+    "my": "My tasks",
+    "team": "Team tasks"
+  },
+  "col": {
+    "title": "Task"
+  },
+  "source": {
+    "label": "Source",
+    "manual": "Manual",
+    "automation": "Automation",
+    "request": "Client request",
+    "deadline": "Deadline"
+  },
+  "detail": {
+    "request": "Document request"
+  },
+  "toast": {
+    "statusSet": "Task status: {status}",
+    "created": "Task created.",
+    "commented": "Comment added.",
+    "uploaded": "Document {name} uploaded and attached."
+  },
+  "automation": {
+    "link": "Automation",
+    "title": "Task automation",
+    "subtitle": "\"When X happens, do Y\" rules that save manual work.",
+    "rules": "Automation rules",
+    "none": "No rules defined",
+    "enable": "Enable rule",
+    "runs": "runs",
+    "noPermission": "Only the office owner and senior accountants can change rules.",
+    "builder": "Visual rule builder",
+    "ruleName": "Rule name",
+    "triggerBlock": "Trigger",
+    "conditionBlock": "Condition",
+    "actionBlock": "Action",
+    "fieldLabel": "Field",
+    "opLabel": "Operator",
+    "valueLabel": "Value",
+    "addCondition": "Add condition",
+    "addAction": "Add action",
+    "saveRule": "Save rule",
+    "needAction": "A rule needs at least one action.",
+    "trigger": {
+      "document_uploaded": "Document uploaded",
+      "invoice_overdue": "Invoice overdue",
+      "deadline_approaching": "Deadline approaching",
+      "grant_matched": "Matching grant found"
+    },
+    "field": {
+      "category": "Document category",
+      "source": "Document source",
+      "daysOverdue": "Days overdue",
+      "amount": "Amount",
+      "daysLeft": "Days left",
+      "score": "Match (%)",
+      "match": "Match (%)"
+    },
+    "action": {
+      "create_task": "Create task",
+      "notify": "Notify responsible person",
+      "categorize": "Categorize document",
+      "email_client": "Email the client"
+    },
+    "demoTitle": "Demo: a document flowing through automation",
+    "demoNotice": "Steps 1-4 really run on the demo data (a document racun-demo-N.pdf is uploaded and a task is created). Steps 5-6 (review and completion) are simulated for the demonstration.",
+    "runDemo": "Run demo",
+    "step": {
+      "upload": "Client uploads a document",
+      "categorize": "Auto-categorized",
+      "task": "Task created",
+      "notify": "Accountant notified",
+      "review": "Document reviewed",
+      "complete": "Task completed"
+    },
+    "resultTask": "Document {doc} was processed and a task was created.",
+    "resultNoTask": "Document {doc} was uploaded, but no task was created because the \"New purchase invoice\" rule is disabled.",
+    "openTask": "Open task",
+    "toast": {
+      "enabled": "Rule enabled.",
+      "disabled": "Rule disabled.",
+      "saved": "Rule saved."
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "subtitle": "Pregled svih računovodstvenih ureda na platformi (međuklijentski pogled operatera).",
+  "tabs": { "overview": "Pregled", "firms": "Firme", "plans": "Paketi", "usage": "Potrošnja" },
+  "kpi": {
+    "firms": "Računovodstvene firme",
+    "active": "Aktivne pretplate",
+    "trials": "Probni periodi",
+    "pastDue": "Kasne uplate",
+    "mrr": "MRR",
+    "mrrHint": "Aktivne i kasne pretplate",
+    "clients": "Klijenti u firmama",
+    "employees": "Zaposleni u firmama",
+    "storage": "Pohrana",
+    "ai": "AI/OCR potrošnja"
+  },
+  "chart": { "mrrByPlan": "MRR po paketima", "clientsPerFirm": "Broj klijenata po firmi" },
+  "firms": {
+    "title": "Računovodstvene firme",
+    "plan": "Paket",
+    "trialEnds": "Kraj probnog perioda",
+    "created": "Kreirano",
+    "details": "Detalji firme",
+    "mrr": "Mjesečni prihod",
+    "users": "Korisnici firme",
+    "billing": "Naplata",
+    "billingHistory": "Historija naplate",
+    "billingNotice": "Simulirana historija naplate izvedena iz paketa – nije stvarno fakturisanje.",
+    "paid": "Plaćeno",
+    "unpaid": "Neplaćeno",
+    "changePlan": "Promijeni paket",
+    "planChanged": "Paket je promijenjen na {plan}.",
+    "extendTrial": "Produži probni period (+14 dana)",
+    "trialExtended": "Probni period je produžen za 14 dana.",
+    "simulatePayment": "Simuliraj uplatu",
+    "paymentDone": "Uplata je simulirana, pretplata je ponovo aktivna.",
+    "suspend": "Suspenduj",
+    "reactivate": "Reaktiviraj",
+    "suspendTitle": "Suspendovati firmu?",
+    "suspendMessage": "Pretplata firme {name} bit će otkazana i pristup suspendovan.",
+    "statusChanged": "Status pretplate je ažuriran."
+  },
+  "plans": {
+    "notice": "Demo cijene i limiti. Izmjena cijene vrijedi samo u ovom pregledniku i prikazuje se i u postavkama pretplate.",
+    "plan": "Paket",
+    "price": "Cijena / mj.",
+    "firms": "Firme",
+    "editPrice": "Uredi cijenu",
+    "priceSaved": "Cijena paketa je sačuvana."
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "poweredBy": "Vaš računovodstveni ured: {office}",
+  "home": {
+    "greeting": "Zdravo, {name}",
+    "subtitle": "Pregled poslovanja firme {company} na jednom mjestu.",
+    "needsYou": "Potrebna je vaša radnja",
+    "revenue": "Prihodi {year}",
+    "expenses": "Rashodi {year}",
+    "openInvoices": "Otvorene fakture",
+    "bank": "Stanje na računima",
+    "financeLocked": "Finansijski pregled je dostupan vlasniku firme.",
+    "deadlines": "Nadolazeći rokovi",
+    "noDeadlines": "Nema nadolazećih rokova.",
+    "updates": "Najnovije obavijesti",
+    "opportunities": "MojPoticaj – prilike za vas",
+    "yourApplications": "Vaše prijave",
+    "accountant": "Vaš računovođa",
+    "writeMessage": "Pošalji poruku"
+  },
+  "requests": {
+    "title": "Zahtjevi za dokumente",
+    "subtitle": "Dokumenti koje vaš računovođa traži od vas.",
+    "due": "Rok: {date}",
+    "upload": "Učitaj",
+    "empty": "Nema zahtjeva",
+    "emptyHint": "Kada vaš računovođa zatraži dokument, pojavit će se ovdje."
+  },
+  "upload": {
+    "title": "Učitaj dokument",
+    "hint": "Fotografišite ili odaberite dokument. Šaljemo ga direktno vašem računovođi.",
+    "choose": "Odaberi datoteku",
+    "drop": "ili je povucite ovdje",
+    "camera": "Fotografiši dokument",
+    "send": "Pošalji računovođi",
+    "sent": "Dokument je poslan vašem računovođi",
+    "sentHint": "Obavijestit ćemo vas čim ga pregleda."
+  },
+  "documents": {
+    "title": "Dokumenti",
+    "subtitle": "Dokumenti koje je vaš računovođa podijelio sa vama i koje ste vi poslali.",
+    "upload": "Učitaj dokument",
+    "search": "Pretraga dokumenata…",
+    "empty": "Nema dokumenata",
+    "downloaded": "Preuzimanje: {name}"
+  },
+  "invoices": {
+    "title": "Fakture",
+    "subtitle": "Vaše izlazne i ulazne fakture.",
+    "kind": { "sales": "Izlazne", "purchase": "Ulazne" },
+    "search": "Broj fakture ili partner…",
+    "empty": "Nema faktura",
+    "qty": "Količina",
+    "net": "Osnovica",
+    "paid": "Plaćeno"
+  },
+  "reports": {
+    "title": "Izvještaji",
+    "subtitle": "Finansijski pregled firme za {year}. godinu.",
+    "locked": "Dostupno vlasniku firme",
+    "lockedHint": "Finansijski izvještaji su vidljivi samo vlasniku firme. Obratite se vlasniku za pristup.",
+    "demoNotice": "Demo izvještaj izveden iz proknjiženih naloga – nije zvanični finansijski izvještaj.",
+    "revenue": "Prihodi",
+    "expenses": "Rashodi",
+    "profit": "Dobit",
+    "margin": "Marža",
+    "monthly": "Prihodi i rashodi po mjesecima",
+    "balance": "Pregled stanja",
+    "bank": "Sredstva na računima",
+    "receivables": "Potraživanja od kupaca",
+    "payables": "Obaveze prema dobavljačima",
+    "net": "Neto likvidna pozicija"
+  },
+  "grants": {
+    "title": "Poticaji i podrške",
+    "subtitle": "Javni pozivi koji odgovaraju vašoj firmi, pronađeni pomoću MojPoticaj.",
+    "myApplications": "Vaše prijave",
+    "requested": "Traženi iznos",
+    "matched": "Preporučeno za vas",
+    "match": "Podudaranje",
+    "deadline": "Rok: {date} (još {n} dana)",
+    "whyMatch": "Zašto odgovara?",
+    "hideReasons": "Sakrij razloge",
+    "interested": "Zainteresovan sam",
+    "interestSent": "Javili smo vašem računovođi",
+    "none": "Trenutno nema poziva koji odgovaraju vašoj firmi."
+  },
+  "messages": {
+    "title": "Poruke",
+    "subtitle": "Razgovor sa vašim računovođom, {name}.",
+    "empty": "Još nema poruka. Napišite prvu.",
+    "placeholder": "Napišite poruku…",
+    "send": "Pošalji",
+    "sent": "Poruka je poslana."
+  },
+  "profile": {
+    "title": "Moja firma",
+    "subtitle": "Podaci o firmi, korisnicima i obavijestima.",
+    "company": "Podaci o firmi",
+    "name": "Naziv",
+    "jib": "JIB",
+    "vat": "PDV broj",
+    "address": "Adresa",
+    "contact": "Kontakt osoba",
+    "email": "E-mail",
+    "phone": "Telefon",
+    "requestChange": "Zatraži izmjenu podataka",
+    "changeRequested": "Zahtjev za izmjenu je poslan vašem računovođi (simulirano).",
+    "users": "Korisnici firme",
+    "notifications": "Postavke obavijesti",
+    "pref": {
+      "requests": "Novi zahtjevi za dokumente",
+      "deadlines": "Podsjetnici na rokove",
+      "grants": "Novi poticaji",
+      "messages": "Nove poruke"
+    },
+    "prefNote": "Postavke se čuvaju lokalno u demo verziji; stvarno slanje e-mailova nije implementirano."
+  }
+}

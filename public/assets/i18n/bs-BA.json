@@ -1,4 +1,177 @@
 {
+  "accounting": {
+    "account": "Konto",
+    "code": "Šifra konta",
+    "entryNo": "Broj naloga",
+    "sourceDoc": "Izvorni dokument",
+    "opening": "Početno stanje",
+    "closing": "Završno stanje",
+    "turnoverDebit": "Promet duguje",
+    "turnoverCredit": "Promet potražuje",
+    "searchAccount": "Pretraži konto (šifra ili naziv)…",
+    "noPostings": "Nema knjiženja za odabranog klijenta i period.",
+    "period": {
+      "thisMonth": "Ovaj mjesec",
+      "lastMonth": "Prošli mjesec",
+      "last3": "Zadnja 3 mjeseca",
+      "thisYear": "Ova godina",
+      "lastYear": "Prošla godina",
+      "custom": "Proizvoljno…"
+    },
+    "source": {
+      "manual": "Ručno",
+      "invoice": "Faktura",
+      "bank": "Banka",
+      "payroll": "Plate",
+      "document": "Dokument",
+      "depreciation": "Amortizacija",
+      "opening": "Početno stanje"
+    },
+    "err": {
+      "minLines": "Nalog mora imati najmanje dvije stavke.",
+      "noAccount": "Svaka stavka mora imati konto.",
+      "unknownAccount": "Konto ne postoji u kontnom planu.",
+      "notPostable": "Knjiženje je moguće samo na aktivnim analitičkim kontima.",
+      "bothSides": "Stavka može biti samo na duguje ili samo na potražuje.",
+      "noAmount": "Svaka stavka mora imati ispravan iznos veći od nule.",
+      "unbalanced": "Nalog nije uravnotežen: ukupno duguje mora biti jednako ukupno potražuje."
+    },
+    "ledger": {
+      "title": "Glavna knjiga",
+      "subtitle": "Kartice konta i pregled stanja po kontima za odabranog klijenta.",
+      "overview": "Pregled svih konta",
+      "card": "Kartica konta",
+      "pickAccount": "Odaberite konto za prikaz kartice."
+    },
+    "journal": {
+      "title": "Nalozi za knjiženje",
+      "subtitle": "Dnevnik knjiženja: nacrti, proknjiženi i stornirani nalozi.",
+      "newEntry": "Novi nalog",
+      "editEntry": "Uredi nacrt naloga",
+      "editorHint": "Zbir duguje mora biti jednak zbiru potražuje prije knjiženja.",
+      "source": "Izvor",
+      "searchPh": "Broj ili opis naloga…",
+      "addLine": "Dodaj stavku",
+      "difference": "Razlika",
+      "saveDraft": "Sačuvaj nacrt",
+      "saveAndPost": "Sačuvaj i proknjiži",
+      "post": "Proknjiži",
+      "confirmPost": "Nalog {number} će biti proknjižen i više se neće moći mijenjati. Nastaviti?",
+      "posted": "Nalog {number} je proknjižen.",
+      "draftSaved": "Nacrt {number} je sačuvan.",
+      "deleteDraft": "Obriši nacrt",
+      "confirmDelete": "Nacrt {number} bit će trajno obrisan.",
+      "reverse": "Storniraj",
+      "confirmReverse": "Za nalog {number} bit će kreiran novi proknjiženi nalog sa zamijenjenim stranama. Nastaviti?",
+      "reversed": "Storno nalog {number} je kreiran.",
+      "correct": "Ispravi",
+      "confirmCorrect": "Nalog {number} će biti storniran, a zatim će se otvoriti novi nacrt s istim stavkama za ispravku.",
+      "history": "Historija",
+      "createdBy": "Kreirao: {name}",
+      "postedEvt": "Proknjiženo",
+      "reversedBy": "Storniran nalogom",
+      "reversalOf": "Storno naloga"
+    },
+    "accounts": {
+      "title": "Kontni plan",
+      "subtitle": "Hijerarhijski kontni okvir (demo, pojednostavljen). Izmjene važe za sve klijente.",
+      "expandAll": "Proširi sve",
+      "collapseAll": "Skupi sve",
+      "add": "Dodaj analitički konto",
+      "addHint": "Novi konto nasljeđuje vrstu i prirodu salda nadređenog konta.",
+      "nature": "Priroda salda",
+      "debit": "Dugovna",
+      "credit": "Potražna",
+      "postable": "Knjiženje",
+      "analytic": "Analitički",
+      "synthetic": "Sintetički",
+      "active": "Aktivan",
+      "toggle": "Proširi / skupi",
+      "parent": "Nadređeni konto",
+      "nameBs": "Naziv (bosanski)",
+      "nameEn": "Naziv (engleski)",
+      "edit": "Uredi konto",
+      "added": "Konto {code} je dodan.",
+      "activated": "Konto {code} je aktiviran.",
+      "deactivated": "Konto {code} je deaktiviran.",
+      "err": {
+        "parentMissing": "Odaberite postojeći nadređeni konto.",
+        "parentPostable": "Nadređeni konto mora biti sintetički (grupni) konto.",
+        "codeFormat": "Šifra mora imati 3 do 12 cifara.",
+        "codeExists": "Konto s ovom šifrom već postoji.",
+        "codePrefix": "Šifra mora počinjati šifrom nadređenog konta i biti duža od nje."
+      }
+    },
+    "tb": {
+      "title": "Bruto bilans",
+      "subtitle": "Početno stanje, promet i završno stanje po kontima za odabrani period.",
+      "turnover": "Promet",
+      "class": "Klasa",
+      "subtotal": "Ukupno klasa",
+      "grandTotal": "Sveukupno",
+      "balanced": "Duguje = Potražuje",
+      "unbalanced": "Bilans nije uravnotežen",
+      "classes": {
+        "0": "Stalna sredstva",
+        "1": "Zalihe",
+        "2": "Kratkoročna potraživanja i gotovina",
+        "3": "Kapital",
+        "4": "Obaveze",
+        "5": "Rashodi",
+        "6": "Prihodi"
+      }
+    },
+    "st": {
+      "title": "Finansijski izvještaji",
+      "subtitle": "Bilans stanja, bilans uspjeha i novčani tokovi izvedeni iz proknjiženih naloga.",
+      "demoTitle": "Demo izvještaji.",
+      "demoText": "Izvještaji su informativni i nisu zakonski validirani; ne koristiti za predaju nadležnim institucijama.",
+      "demoShort": "DEMO – nije zakonski validirano",
+      "printPdf": "Štampaj / PDF",
+      "compare": "Uporedi s prethodnim periodom",
+      "tab": {
+        "balance": "Bilans stanja",
+        "income": "Bilans uspjeha",
+        "cash": "Novčani tokovi",
+        "summary": "Sažetak bruto bilansa"
+      },
+      "asOf": "Stanje na dan",
+      "current": "Tekući period",
+      "previous": "Prethodni period",
+      "change": "Promjena",
+      "assets": "AKTIVA",
+      "equityLiabilities": "KAPITAL I OBAVEZE",
+      "totalAssets": "UKUPNA AKTIVA",
+      "totalEquityLiabilities": "UKUPNO KAPITAL I OBAVEZE",
+      "priorResult": "Rezultat ranijih godina",
+      "currentResult": "Rezultat tekuće godine",
+      "bsBalanced": "Aktiva = Kapital i obaveze",
+      "bsUnbalanced": "Bilans nije uravnotežen",
+      "revenue": "Prihodi",
+      "expenses": "Rashodi",
+      "totalRevenue": "Ukupni prihodi",
+      "totalExpenses": "Ukupni rashodi",
+      "profit": "Dobit",
+      "loss": "Gubitak",
+      "inflow": "Prilivi",
+      "outflow": "Odlivi",
+      "net": "Neto",
+      "netChange": "Neto promjena novca",
+      "cashOpening": "Novac na početku perioda",
+      "cashClosing": "Novac na kraju perioda",
+      "cashNote": "Pojednostavljena direktna metoda: kretanja na kontima 2410 i 2430 razvrstana prema protukontu.",
+      "cat": {
+        "customers": "Naplata od kupaca",
+        "otherIncome": "Ostali prihodi",
+        "suppliers": "Plaćanja dobavljačima",
+        "payroll": "Isplate plata",
+        "taxes": "Porezi i doprinosi",
+        "otherOperating": "Ostalo poslovno",
+        "investing": "Investicione aktivnosti",
+        "financing": "Finansijske aktivnosti"
+      }
+    }
+  },
   "activity": {
     "invoice_received": "{client}: primljena ulazna faktura od {partner}",
     "invoice_issued": "{client}: izdata faktura {number}",
@@ -12,10 +185,524 @@
     "integration_synced": "{name}: sinhronizovano {count} stavki",
     "request_fulfilled": "{client}: dostavljen traženi dokument „{title}”"
   },
+  "admin": {
+    "subtitle": "Pregled svih računovodstvenih ureda na platformi (međuklijentski pogled operatera).",
+    "tabs": {
+      "overview": "Pregled",
+      "firms": "Firme",
+      "plans": "Paketi",
+      "usage": "Potrošnja"
+    },
+    "kpi": {
+      "firms": "Računovodstvene firme",
+      "active": "Aktivne pretplate",
+      "trials": "Probni periodi",
+      "pastDue": "Kasne uplate",
+      "mrr": "MRR",
+      "mrrHint": "Aktivne i kasne pretplate",
+      "clients": "Klijenti u firmama",
+      "employees": "Zaposleni u firmama",
+      "storage": "Pohrana",
+      "ai": "AI/OCR potrošnja"
+    },
+    "chart": {
+      "mrrByPlan": "MRR po paketima",
+      "clientsPerFirm": "Broj klijenata po firmi"
+    },
+    "firms": {
+      "title": "Računovodstvene firme",
+      "plan": "Paket",
+      "trialEnds": "Kraj probnog perioda",
+      "created": "Kreirano",
+      "details": "Detalji firme",
+      "mrr": "Mjesečni prihod",
+      "users": "Korisnici firme",
+      "billing": "Naplata",
+      "billingHistory": "Historija naplate",
+      "billingNotice": "Simulirana historija naplate izvedena iz paketa – nije stvarno fakturisanje.",
+      "paid": "Plaćeno",
+      "unpaid": "Neplaćeno",
+      "changePlan": "Promijeni paket",
+      "planChanged": "Paket je promijenjen na {plan}.",
+      "extendTrial": "Produži probni period (+14 dana)",
+      "trialExtended": "Probni period je produžen za 14 dana.",
+      "simulatePayment": "Simuliraj uplatu",
+      "paymentDone": "Uplata je simulirana, pretplata je ponovo aktivna.",
+      "suspend": "Suspenduj",
+      "reactivate": "Reaktiviraj",
+      "suspendTitle": "Suspendovati firmu?",
+      "suspendMessage": "Pretplata firme {name} bit će otkazana i pristup suspendovan.",
+      "statusChanged": "Status pretplate je ažuriran."
+    },
+    "plans": {
+      "notice": "Demo cijene i limiti. Izmjena cijene vrijedi samo u ovom pregledniku i prikazuje se i u postavkama pretplate.",
+      "plan": "Paket",
+      "price": "Cijena / mj.",
+      "firms": "Firme",
+      "editPrice": "Uredi cijenu",
+      "priceSaved": "Cijena paketa je sačuvana."
+    }
+  },
+  "assets": {
+    "title": "Stalna sredstva",
+    "subtitle": "Registar osnovnih sredstava s linearnom amortizacijom i knjiženjem u glavnu knjigu.",
+    "add": "Dodaj sredstvo",
+    "noRight": "Nemate ovlaštenje za knjiženje.",
+    "postDepreciation": "Proknjiži amortizaciju",
+    "search": "Naziv, inventarski broj, klijent…",
+    "totalCost": "Nabavna vrijednost",
+    "totalAccumulated": "Ispravka vrijednosti",
+    "totalBook": "Sadašnja vrijednost",
+    "activeCount": "Sredstava u upotrebi",
+    "inventoryNo": "Inv. broj",
+    "acquisition": "Datum nabavke",
+    "cost": "Nabavna vrijednost",
+    "rate": "Stopa %",
+    "accumulated": "Akumulirana amort.",
+    "bookValue": "Sadašnja vrijednost",
+    "activeOnly": "samo u upotrebi",
+    "empty": "Nema sredstava za zadane filtere",
+    "perYear": "godišnje",
+    "scheduleChart": "Godišnji trošak amortizacije",
+    "year": "Godina",
+    "opening": "Početno",
+    "charge": "Amortizacija",
+    "closing": "Akumulirano",
+    "dispose": "Otpiši sredstvo",
+    "disposeConfirm": "Sredstvo „{name}“ bit će označeno kao otpisano i isključeno iz ukupnih iznosa.",
+    "rateError": "Stopa 0,1–100",
+    "postHint": "Knjiži: duguje 5400, potražuje 0290 – za sva aktivna sredstva klijenta.",
+    "month": "Mjesec",
+    "postPreview": "Iznos amortizacije za mjesec",
+    "alreadyPosted": "Amortizacija za ovaj mjesec je već proknjižena za odabranog klijenta.",
+    "post": "Proknjiži",
+    "toastAdded": "Sredstvo {no} je dodano.",
+    "toastDisposed": "Sredstvo je otpisano.",
+    "toastPosted": "Amortizacija je proknjižena: {amount}.",
+    "postFail": {
+      "future": "Amortizacija se ne može knjižiti za budući mjesec.",
+      "duplicate": "Amortizacija za ovaj mjesec je već proknjižena.",
+      "zero": "Nema iznosa amortizacije za knjiženje u odabranom mjesecu."
+    }
+  },
+  "assistant": {
+    "title": "AI asistent",
+    "newChat": "Novi razgovor",
+    "untitled": "Novi razgovor",
+    "noChats": "Još nema razgovora.",
+    "conversations": "Razgovori",
+    "simulatedBadge": "Simulirani AI – nijedan model nije povezan",
+    "context": "Kontekst",
+    "contextOffice": "Cijeli ured",
+    "welcome": "Zdravo, {name}. Kako vam mogu pomoći?",
+    "welcomeText": "Postavite pitanje o klijentima, zadacima, rokovima ili poticajima – odgovaram iz podataka vašeg ureda. Odaberite kontekst iznad za pitanja o jednom klijentu.",
+    "placeholder": "Postavite pitanje… (Enter za slanje)",
+    "send": "Pošalji",
+    "typing": "Asistent piše",
+    "disclaimer": "Demo: odgovori se grade iz podataka u aplikaciji pomoću pravila, bez jezičkog modela. Provjerite važne informacije.",
+    "error": "Došlo je do greške pri pripremi odgovora. Pokušajte ponovo.",
+    "productionNote": "Kako bi ovo radilo u produkciji: pravi model (npr. Claude preko backend proxyja, s pozivanjem alata nad istim API-jem podataka) implementira isti AssistantProvider interfejs; korisnički interfejs se ne mijenja. Pristup podacima ostaje ograničen na ured i ovlaštenja korisnika.",
+    "confirm": {
+      "title": "Obrisati razgovor?",
+      "message": "Historija ovog razgovora bit će trajno obrisana."
+    },
+    "toast": {
+      "taskCreated": "Zadatak za podsjetnik je kreiran.",
+      "requestsSent": "Zahtjeva poslano klijentima: {n}"
+    },
+    "prompts": {
+      "missing_documents": "Koji klijenti nisu dostavili dokumente ovaj mjesec?",
+      "overdue_tasks": "Prikaži zadatke koji kasne",
+      "unprocessed": "Koji klijenti imaju najviše neobrađenih faktura/dokumenata?",
+      "financial_summary": "Sažmi finansijsko poslovanje klijenta",
+      "grants": "Pronađi relevantne poticaje za klijenta",
+      "tax_deadlines": "Koji su nadolazeći poreski rokovi?",
+      "least_profitable": "Koji su najmanje profitabilni klijenti?",
+      "recent_activity": "Sažmi nedavne računovodstvene aktivnosti"
+    },
+    "action": {
+      "requestDocs": "Zatraži dokumente ({n} klijenata)",
+      "reminderTask": "Kreiraj zadatak podsjetnik",
+      "openTasks": "Otvori zadatke",
+      "openDocuments": "Otvori dokumente",
+      "openReports": "Otvori izvještaje",
+      "openGrants": "Otvori poticaje",
+      "openTaxCalendar": "Otvori poreski kalendar",
+      "openDashboard": "Otvori kontrolnu tablu"
+    },
+    "a": {
+      "col": {
+        "lastUpload": "Zadnji dokument",
+        "openRequests": "Otvoreni zahtjevi",
+        "task": "Zadatak",
+        "daysLate": "Dana kašnjenja",
+        "docs": "Dokumenti",
+        "draftInvoices": "Nacrti faktura",
+        "revenue": "Prihodi",
+        "expenses": "Rashodi",
+        "profit": "Dobit",
+        "grant": "Poticaj",
+        "match": "Podudaranje",
+        "upTo": "Do iznosa",
+        "obligation": "Obaveza",
+        "daysLeft": "Dana do roka",
+        "fee3m": "Naknada (3 mj.)",
+        "hours": "Sati",
+        "cost": "Trošak rada",
+        "marginPct": "Marža"
+      },
+      "missingDocs": {
+        "none": "Svi aktivni klijenti su ovaj mjesec dostavili barem jedan dokument.",
+        "intro": "**{n} klijenata** nije dostavilo nijedan dokument za {month}. Prikazujem prvih nekoliko:",
+        "requestTitle": "Dokumentacija za tekući mjesec (izvodi i fakture)",
+        "taskTitle": "Podsjetiti klijente na dostavu dokumentacije",
+        "taskDesc": "Kreirano iz AI asistenta: {n} klijenata nije dostavilo dokumente ovaj mjesec."
+      },
+      "overdue": {
+        "none": "Nema zadataka koji kasne. Sve je u roku.",
+        "intro": "Imate **{n} zadataka** koji kasne. Najstariji su na vrhu:",
+        "taskTitle": "Pregled zadataka koji kasne",
+        "taskDesc": "Kreirano iz AI asistenta: {n} zadataka je prekoračilo rok."
+      },
+      "unprocessed": {
+        "none": "Nema neobrađenih dokumenata ni faktura u nacrtu.",
+        "intro": "Ukupno čeka obradu **{n} stavki**. Najviše ih ima klijent **{client}**."
+      },
+      "fin": {
+        "pickClient": "Za sažetak jednog klijenta odaberite klijenta u polju „Kontekst”. Ispod su klijenti s najvećim prihodima u zadnjih 6 mjeseci:",
+        "intro": "**{client}** – zadnjih 6 mjeseci: prihodi **{revenue}**, rashodi **{expenses}**, dobit **{profit}** (marža {margin}%).",
+        "trendUp": "Prihodi u zadnja 3 mjeseca su **{n}% viši** nego u prethodna 3.",
+        "trendDown": "Prihodi u zadnja 3 mjeseca su **{n}% niži** nego u prethodna 3."
+      },
+      "grants": {
+        "none": "Trenutno nema poziva za koje ispunjavaju sve uslove. Provjerite karticu „Pametno uparivanje”.",
+        "introClient": "Za **{client}** postoji **{n} podobnih poziva**. Svi pozivi su fiktivni demo podaci.",
+        "introOffice": "Najbolja podudaranja u uredu (**{n}**). Svi pozivi su fiktivni demo podaci."
+      },
+      "tax": {
+        "none": "Nema neizvršenih poreskih obaveza u narednih 30 dana.",
+        "intro": "**{n} poreskih obaveza** dospijeva u narednih 30 dana, od čega **{overdue}** kasni.",
+        "taskTitle": "Pregled nadolazećih poreskih rokova",
+        "taskDesc": "Kreirano iz AI asistenta: {n} obaveza dospijeva u narednih 30 dana."
+      },
+      "profit": {
+        "none": "Nema dovoljno podataka o utrošenom vremenu.",
+        "intro": "Najmanje profitabilan je **{client}** (marža {pct}% u zadnja 3 mjeseca).",
+        "note": "Marža = mjesečna naknada × 3 umanjena za sate × satnicu zaposlenih (zadnjih 90 dana). Demo izračun."
+      },
+      "activity": {
+        "none": "Nema nedavnih aktivnosti.",
+        "intro": "Nedavno: **{docs}** učitanih dokumenata, **{invoices}** faktura i **{tasks}** završenih zadataka. Zadnje aktivnosti:"
+      },
+      "unknown": {
+        "intro": "Još nisam siguran kako da odgovorim na to. Mogu pomoći oko sljedećeg:"
+      }
+    }
+  },
+  "banking": {
+    "accounts": {
+      "title": "Bankovni računi",
+      "subtitle": "Računi klijenata sa stanjem, kretanjem salda i statusom povezivanja.",
+      "balance": "Trenutno stanje",
+      "trend": "Kretanje salda u zadnjih 12 sedmica",
+      "viaApi": "putem {bank} API-ja (simulirano)",
+      "lastSync": "Zadnja sinhronizacija",
+      "manual": "Ručni unos izvoda",
+      "transactions": "Transakcije",
+      "reconcile": "Usaglašavanje"
+    },
+    "tx": {
+      "title": "Transakcije",
+      "subtitle": "Promet po bankovnim računima: ručni unos i uvoz izvoda.",
+      "import": "Uvezi izvod",
+      "add": "Nova transakcija",
+      "account": "Račun",
+      "direction": "Smjer",
+      "in": "Priliv",
+      "out": "Odliv",
+      "counterparty": "Druga strana",
+      "reference": "Poziv na broj",
+      "searchPh": "Partner, opis, poziv na broj…",
+      "reconcile": "Usaglasi",
+      "added": "Transakcija je dodana.",
+      "importHint": "Odaberite račun i datoteku izvoda.",
+      "importSimulated": "Simulirano: datoteka se ne čita. Sistem generiše pet vjerodostojnih stavki, uključujući jednu koja odgovara otvorenoj fakturi.",
+      "statementFile": "Datoteka izvoda",
+      "runImport": "Uvezi (simulirano)",
+      "imported": "Uvezeno stavki: {n} (simulirano).",
+      "err": {
+        "noFile": "Odaberite datoteku izvoda."
+      }
+    },
+    "rec": {
+      "title": "Usaglašavanje banke",
+      "subtitle": "Upariti stavke izvoda s otvorenim fakturama; knjiženja se kreiraju automatski.",
+      "autoMatch": "Automatski upari visoku pouzdanost ({n})",
+      "autoDone": "Automatski upareno: {n}.",
+      "statementBalance": "Saldo po izvodu",
+      "bookBalance": "Saldo u knjigama (konto 2410)",
+      "unbooked": "Neproknjiženo (neupareno i zanemareno)",
+      "unexplained": "Neobjašnjena razlika",
+      "reconciled": "Usaglašeno",
+      "foreignNotice": "Devizni račun: u demo glavnoj knjizi se vodi samo KM, pa razlika nije pouzdana.",
+      "transactions": "Stavke izvoda",
+      "openInvoices": "Otvorene fakture",
+      "forTx": "za stavku",
+      "match": "Upari",
+      "matched": "Upareno s fakturom {number} i proknjiženo.",
+      "bookFee": "Knjiži kao bankarsku naknadu",
+      "feeBooked": "Naknada je proknjižena (5500 / 2410).",
+      "ignore": "Zanemari",
+      "ignored": "Stavka je zanemarena.",
+      "restore": "Vrati",
+      "allMatched": "Sve stavke su uparene.",
+      "noInvoices": "Nema otvorenih faktura za ovu stavku.",
+      "noAccount": "Klijent nema bankovnih računa.",
+      "sales": "izlazna",
+      "purchase": "ulazna",
+      "conf": {
+        "high": "Visoka",
+        "medium": "Srednja",
+        "low": "Niska"
+      },
+      "err": {
+        "cannotMatch": "Uparivanje nije moguće (iznos veći od otvorenog ili pogrešan smjer)."
+      }
+    },
+    "cash": {
+      "title": "Blagajna",
+      "subtitle": "Blagajnički primici i izdaci s tekućim saldom; svaka stavka se knjiži na konto 2430.",
+      "add": "Nova stavka",
+      "addHint": "Primitak knjiži D 2430 / P protukonto, izdatak D protukonto / P 2430.",
+      "balance": "Stanje blagajne",
+      "receipts": "Primici",
+      "payouts": "Izdaci",
+      "receipt": "Primitak",
+      "payout": "Izdatak",
+      "number": "Broj",
+      "counterAccount": "Protukonto",
+      "empty": "Nema blagajničkih stavki u odabranom periodu.",
+      "emptyHint": "Dodajte prvi primitak ili izdatak.",
+      "added": "Blagajnička stavka {number} je proknjižena.",
+      "dailyReport": "Blagajnički dnevni izvještaj",
+      "cashier": "Blagajnik",
+      "accountant": "Računovođa",
+      "err": {
+        "invalid": "Unesite ispravan iznos veći od nule.",
+        "insufficient": "Izdatak ne može biti veći od stanja blagajne."
+      }
+    }
+  },
   "brand": {
     "name": "MojRačun",
     "tagline": "Vaše poslovanje. Pod kontrolom.",
     "demoData": "Fiktivni demo podaci"
+  },
+  "calendar": {
+    "title": "Kalendar",
+    "subtitle": "Porezni rokovi, zadaci, rokovi za poticaje i obračuni plata na jednom mjestu.",
+    "newEvent": "Novi događaj",
+    "newEventHint": "Kreira lični podsjetnik kao zadatak.",
+    "fieldTitle": "Naziv podsjetnika",
+    "reminderDesc": "Lični podsjetnik kreiran iz kalendara.",
+    "created": "Podsjetnik je kreiran kao zadatak.",
+    "more": "+{n} još",
+    "openItem": "Otvori",
+    "emptyAgenda": "Nema događaja u ovom mjesecu za odabrane filtere.",
+    "payrollEvent": "Obračun plata {period}",
+    "view": {
+      "month": "Mjesec",
+      "week": "Sedmica",
+      "agenda": "Agenda"
+    },
+    "type": {
+      "tax": "Porezni rokovi",
+      "task": "Zadaci",
+      "grant": "Poticaji",
+      "payroll": "Plate"
+    }
+  },
+  "clients": {
+    "subtitle": "Imenik klijenata i CRM",
+    "add": "Novi klijent",
+    "myClients": "Moji klijenti",
+    "searchPlaceholder": "Pretraži naziv, JIB, grad, kontakt…",
+    "allIndustries": "Sve djelatnosti",
+    "vatAny": "PDV: svi",
+    "vatYes": "U sistemu PDV-a",
+    "vatNo": "Izvan sistema PDV-a",
+    "empty": "Nema klijenata za zadane kriterije",
+    "notFound": "Klijent nije pronađen",
+    "contractTitle": "Ugovor o vođenju poslovnih knjiga",
+    "portalHint": "Klijentski portal: prijavite se kao {name} (uloga „Vlasnik klijenta” u izborniku demo korisnika) da vidite portal iz perspektive klijenta.",
+    "archiveConfirm": {
+      "title": "Arhivirati klijenta?",
+      "message": "Klijent „{name}” bit će arhiviran i uklonjen s aktivnog popisa. Podaci se čuvaju i klijent se može vratiti."
+    },
+    "col": {
+      "company": "Firma",
+      "vat": "PDV broj",
+      "industry": "Djelatnost",
+      "city": "Grad",
+      "contact": "Kontakt",
+      "fee": "Naknada / mj.",
+      "accountant": "Računovođa",
+      "tasks": "Otvoreni zadaci"
+    },
+    "form": {
+      "addTitle": "Novi klijent",
+      "editTitle": "Uredi klijenta",
+      "subtitle": "Osnovni podaci o firmi, kontakt i usluge",
+      "create": "Kreiraj klijenta",
+      "name": "Naziv firme",
+      "legalForm": "Pravni oblik",
+      "jib": "JIB (13 cifara)",
+      "vat": "PDV broj (12 cifara)",
+      "invalidVat": "PDV broj mora imati 12 cifara",
+      "industry": "Djelatnost",
+      "size": "Veličina",
+      "city": "Grad",
+      "municipality": "Općina",
+      "canton": "Kanton",
+      "address": "Adresa",
+      "contactPerson": "Kontakt osoba",
+      "fee": "Mjesečna naknada",
+      "accountant": "Odgovorni računovođa",
+      "services": "Usluge",
+      "employeesCount": "Broj zaposlenih",
+      "foundedYear": "Godina osnivanja",
+      "ownerGender": "Spol vlasnika",
+      "female": "Žensko",
+      "male": "Muško",
+      "ownerAge": "Starost vlasnika"
+    },
+    "onboarding": {
+      "title": "Uvođenje novog klijenta: {name}",
+      "description": "Kontrolna lista za uvođenje klijenta u poslovanje ureda.",
+      "step": {
+        "contract": "Potpisati ugovor o vođenju knjiga",
+        "poa": "Prikupiti punomoć za poresku upravu",
+        "documents": "Preuzeti registracijsku dokumentaciju",
+        "bank": "Povezati bankovni račun / izvode",
+        "portal": "Kreirati pristup klijentskom portalu"
+      }
+    },
+    "toast": {
+      "created": "Klijent „{name}” je kreiran. Kreirani su nacrt ugovora i zadatak uvođenja.",
+      "updated": "Podaci klijenta „{name}” su sačuvani.",
+      "archived": "Klijent „{name}” je arhiviran.",
+      "restored": "Klijent „{name}” je vraćen među aktivne.",
+      "uploaded": "Dokument „{name}” je učitan.",
+      "taskCreated": "Zadatak je kreiran.",
+      "taskStatus": "Status zadatka je promijenjen.",
+      "requested": "Zahtjev za dokument poslan je klijentu ({name}) putem portala.",
+      "messageSent": "Poruka je poslana kontaktu {name}."
+    },
+    "tab": {
+      "overview": "Pregled",
+      "accounting": "Računovodstvo",
+      "documents": "Dokumenti",
+      "invoices": "Fakture",
+      "transactions": "Transakcije",
+      "tasks": "Zadaci",
+      "employees": "Zaposleni",
+      "grants": "Poticaji",
+      "communication": "Komunikacija",
+      "contracts": "Ugovori",
+      "history": "Historija aktivnosti"
+    },
+    "detail": {
+      "newTask": "Novi zadatak",
+      "requestDoc": "Zatraži dokument",
+      "openPortal": "Otvori u portalu",
+      "financialOverview": "Finansijski pregled",
+      "keyFacts": "Ključni podaci",
+      "annualRevenue": "Godišnji promet",
+      "since": "Klijent od",
+      "contact": "Kontakt",
+      "miniPnl": "Rezultat {year}. (demo)",
+      "revenue": "Prihodi",
+      "expenses": "Rashodi",
+      "profit": "Dobit / gubitak",
+      "openTasks": "Otvoreni zadaci",
+      "noTasks": "Nema otvorenih zadataka",
+      "monthlyChart": "Prihodi i rashodi po mjesecima",
+      "recentEntries": "Zadnji proknjiženi nalozi",
+      "entryNo": "Broj naloga",
+      "noEntries": "Nema proknjiženih naloga",
+      "uploadDoc": "Učitaj dokument",
+      "noDocs": "Nema dokumenata za ovog klijenta",
+      "receivables": "Otvorena potraživanja",
+      "payables": "Otvorene obaveze",
+      "number": "Broj",
+      "partner": "Partner",
+      "issued": "Izdata",
+      "noInvoices": "Nema faktura",
+      "counterparty": "Druga strana",
+      "noTransactions": "Nema bankovnih transakcija",
+      "position": "Pozicija",
+      "gross": "Bruto plata",
+      "startDate": "Početak rada",
+      "active": "Aktivan",
+      "inactive": "Neaktivan",
+      "noEmployees": "Nema evidentiranih zaposlenih",
+      "noMessages": "Još nema poruka. Pošaljite prvu poruku klijentu.",
+      "messagePlaceholder": "Napišite poruku klijentu…",
+      "send": "Pošalji",
+      "indefinite": "neodređeno",
+      "noContracts": "Nema ugovora",
+      "requestHelp": "Klijent {name} dobija zahtjev u portalu i obavijest. Za zahtjev se kreira zadatak „Čeka klijenta”.",
+      "requestTitle": "Naziv traženog dokumenta",
+      "sendRequest": "Pošalji zahtjev"
+    },
+    "grant": {
+      "amount": "Iznos",
+      "deadline": "Rok",
+      "eligible": "Ispunjava uslove",
+      "notEligible": "Ne ispunjava sve uslove",
+      "none": "Nema dostupnih poticaja"
+    },
+    "grantMatch": {
+      "entity": "Entitet: {entity}",
+      "entityMiss": "Entitet nije obuhvaćen pozivom",
+      "canton": "Kanton: {canton}",
+      "cantonMiss": "Kanton nije obuhvaćen",
+      "municipality": "Općina: {city}",
+      "municipalityMiss": "Općina nije u: {list}",
+      "industry": "Djelatnost odgovara",
+      "industryMiss": "Djelatnost ne odgovara",
+      "legalForm": "Pravni oblik odgovara",
+      "legalFormMiss": "Pravni oblik ne odgovara",
+      "size": "Veličina odgovara",
+      "sizeMiss": "Veličina ne odgovara",
+      "employees": "Zaposleni: {n}",
+      "employeesMiss": "Potrebno najmanje {n} zaposlenih",
+      "employeesMax": "Broj zaposlenih u okviru ograničenja",
+      "employeesMaxMiss": "Dozvoljeno najviše {n} zaposlenih",
+      "age": "Poslovanje {n} god.",
+      "ageMiss": "Potrebno najmanje {n} god. poslovanja",
+      "young": "Poslovanje {n} god.",
+      "youngMiss": "Dozvoljeno najviše {n} god. poslovanja",
+      "women": "Firma u vlasništvu žene",
+      "womenMiss": "Traži se žensko vlasništvo",
+      "youth": "Mladi vlasnik (do 35 god.)",
+      "youthMiss": "Traži se vlasnik do 35 god.",
+      "vat": "U sistemu PDV-a",
+      "vatMiss": "Traži se registracija u sistemu PDV-a"
+    },
+    "fin": {
+      "title": "Finansijski pregled",
+      "monthly": "Rezultat po mjesecima",
+      "keyFigures": "Ključni pokazatelji",
+      "margin": "Neto marža",
+      "costRatio": "Udio rashoda u prihodima",
+      "avgRevenue": "Prosječni mjesečni prihod",
+      "receivables": "Otvorena potraživanja",
+      "payables": "Otvorene obaveze",
+      "pdf": "PDF / štampa",
+      "csvDone": "CSV izvoz je preuzet.",
+      "popupBlocked": "Preglednik je blokirao novi prozor. Dozvolite skočne prozore i pokušajte ponovo."
+    }
   },
   "common": {
     "save": "Sačuvaj",
@@ -104,7 +791,160 @@
     "dueDate": "Rok",
     "priority": "Prioritet",
     "email": "E-mail",
-    "phone": "Telefon"
+    "phone": "Telefon",
+    "other": "Ostalo"
+  },
+  "dashboard": {
+    "greeting": "Dobar dan, {name}",
+    "range": "Period",
+    "activity": "Aktivnosti",
+    "noActivity": "Nema aktivnosti u odabranom periodu.",
+    "deadlines": "Nadolazeći rokovi",
+    "noDeadlines": "Nema otvorenih rokova.",
+    "daysLeft": "za {n} d",
+    "daysLate": "kasni {n} d",
+    "col": {
+      "deadline": "Rok",
+      "obligation": "Obaveza / klijent",
+      "status": "Status"
+    },
+    "kpi": {
+      "clients": "Ukupno klijenata",
+      "clientsHint": "{n} neaktivnih / u uvođenju",
+      "activeClients": "Aktivni klijenti",
+      "revenue": "Mjesečni prihod ureda",
+      "revenueHint": "zbir mjesečnih naknada",
+      "outstanding": "Neplaćene fakture",
+      "outstandingHint": "{n} faktura, {o} dospjelih",
+      "documents": "Dokumenti na obradi",
+      "documentsHint": "{n} čeka pregled",
+      "deadlines": "Poreski rokovi (30 dana)",
+      "deadlinesHint": "{n} s prekoračenim rokom",
+      "tasks": "Zadaci u toku",
+      "tasksHint": "{n} hitnih ili kasni",
+      "grants": "Pronađeni poticaji",
+      "grantsHint": "podobna podudaranja (MojPoticaj)"
+    },
+    "charts": {
+      "officeRevenueTitle": "Prihod ureda – 12 mjeseci",
+      "derivedHint": "iz naknada klijenata i evidencije sati",
+      "officeRevenue": "Prihod od naknada",
+      "workCost": "Trošak rada (sati × satnica)",
+      "pnlTitle": "Prihodi i rashodi klijenata",
+      "pnlHint": "knjiženi nalozi, min. 3 mjeseca",
+      "revenue": "Prihodi",
+      "expenses": "Rashodi",
+      "industryTitle": "Klijenti po djelatnosti",
+      "docsTitle": "Obrada dokumenata po mjesecima",
+      "tasksTitle": "Zadaci po statusu",
+      "profitTitle": "Najprofitabilniji klijenti",
+      "profitHint": "naknada minus trošak sati"
+    }
+  },
+  "documents": {
+    "subtitle": "Digitalna arhiva dokumenata, OCR obrada i odobravanje",
+    "searchPlaceholder": "Pretraži naziv, dobavljača, klijenta…",
+    "activeStatuses": "Svi aktivni statusi",
+    "allSources": "Svi izvori",
+    "allTags": "Sve oznake",
+    "source": "Izvor",
+    "sortBy": "Sortiranje",
+    "sort": {
+      "newest": "Najnoviji",
+      "oldest": "Najstariji",
+      "name": "Naziv A–Z",
+      "client": "Klijent A–Z",
+      "size": "Veličina"
+    },
+    "gridView": "Prikaz mreže",
+    "listView": "Prikaz liste",
+    "empty": "Nema dokumenata",
+    "emptyHint": "Učitajte prvi dokument ili promijenite filtere.",
+    "ocrRunning": "OCR u toku…",
+    "ocrRunningShort": "OCR u toku",
+    "ocrSimulated": "OCR je simuliran u demo verziji – podaci se generišu iz naziva datoteke. U produkciji OCR vrši vanjska usluga.",
+    "noInlinePreview": "Pregled ovog tipa datoteke nije dostupan – preuzmite dokument.",
+    "processingNow": "{n} u OCR obradi",
+    "queueEmpty": "Red za pregled je prazan",
+    "queueEmptyHint": "Svi učitani dokumenti su obrađeni.",
+    "tab": {
+      "library": "Biblioteka",
+      "queue": "Red za pregled"
+    },
+    "access": {
+      "office": "Samo ured",
+      "shared_with_client": "Podijeljeno s klijentom",
+      "restricted": "Ograničeno"
+    },
+    "preview": {
+      "invoice": "Faktura",
+      "line": "Stavka",
+      "simulated": "Generisani pregled na osnovu podataka – demo."
+    },
+    "upload": {
+      "button": "Učitaj dokument",
+      "title": "Učitavanje dokumenata",
+      "subtitle": "Odaberite klijenta i dodajte datoteke",
+      "auto": "Automatski (prepoznavanje)",
+      "drop": "Prevucite datoteke ovdje ili kliknite za odabir",
+      "hint": "PDF, slike, Excel – više datoteka odjednom",
+      "note": "Datoteke se čuvaju samo u pregledniku (demo). Ulazne fakture automatski prolaze simuliranu OCR obradu.",
+      "start": "Učitaj ({n})",
+      "done": "Učitano dokumenata: {n}"
+    },
+    "detail": {
+      "metadata": "Podaci o dokumentu",
+      "size": "Veličina",
+      "uploaded": "Učitano",
+      "uploadedBy": "Učitao/la",
+      "extracted": "Izdvojeni podaci (OCR)",
+      "access": "Pristup",
+      "accessSaved": "Pravo pristupa je promijenjeno.",
+      "tags": "Oznake",
+      "noTags": "Nema oznaka",
+      "addTag": "Nova oznaka…",
+      "versions": "Historija verzija",
+      "newVersion": "Nova verzija",
+      "versionAdded": "Nova verzija je dodana.",
+      "versionOcr": "Nova verzija dodana – OCR se ponovo pokreće.",
+      "downloaded": "Preuzeto: {name}",
+      "archiveTitle": "Arhivirati dokument?",
+      "archiveMessage": "Dokument „{name}” bit će premješten u arhivu.",
+      "archived": "Dokument je arhiviran."
+    },
+    "review": {
+      "title": "Pregled i odobravanje",
+      "open": "Pregledaj i odobri",
+      "details": "Detalji dokumenta",
+      "confidence": "Ukupna pouzdanost OCR-a",
+      "supplier": "Dobavljač",
+      "supplierJib": "JIB dobavljača",
+      "invoiceNumber": "Broj fakture",
+      "issueDate": "Datum izdavanja",
+      "dueDate": "Datum dospijeća",
+      "taxBase": "Osnovica",
+      "vat": "PDV",
+      "total": "Ukupno",
+      "account": "Predloženi konto troška",
+      "accountHint": "Nalog se kreira kao nacrt – knjiženje je zaseban korak.",
+      "sumMismatch": "Osnovica + PDV mora biti jednako ukupnom iznosu.",
+      "approve": "Odobri i kreiraj nalog",
+      "reject": "Odbij",
+      "requestCopy": "Zatraži novi primjerak",
+      "noPermission": "Nemate pravo odobravanja dokumenata.",
+      "approvedToast": "Dokument odobren – kreiran nalog {number}.",
+      "doneTitle": "Dokument je odobren",
+      "doneText": "Kreiran je nacrt naloga {number} i ulazna faktura. Nalog možete pregledati i proknjižiti.",
+      "openEntry": "Otvori nalog",
+      "rejectConfirmTitle": "Odbiti dokument?",
+      "rejectConfirm": "Dokument „{name}” bit će odbijen i arhiviran.",
+      "requestCopyConfirmTitle": "Zatražiti novi primjerak?",
+      "requestCopyConfirm": "Klijent će dobiti zahtjev za novi primjerak dokumenta „{name}”, a postojeći će biti arhiviran.",
+      "newCopyTitle": "Novi primjerak: {name}",
+      "rejectedTag": "odbijeno",
+      "rejected": "Dokument je odbijen.",
+      "copyRequested": "Zahtjev za novi primjerak je poslan klijentu."
+    }
   },
   "enums": {
     "industry": {
@@ -209,6 +1049,453 @@
       "integration": "Integracija"
     }
   },
+  "grants": {
+    "title": "MojPoticaj – poticaji i javni pozivi",
+    "subtitle": "Otkrijte, uparite i pratite prijave za poticaje svojih klijenata na jednom mjestu.",
+    "fictionalTitle": "Fiktivni demo pozivi.",
+    "fictionalNotice": "Svi pozivi, institucije, iznosi i rokovi u ovom modulu su izmišljeni i služe samo za demonstraciju – nisu stvarni javni pozivi.",
+    "amount": "Iznos (max)",
+    "deadline": "Rok za prijavu",
+    "kpi": {
+      "total": "Ukupno prilika",
+      "new": "Nove prilike",
+      "newHint": "objavljene u zadnjih 7 dana",
+      "closing": "Uskoro ističu",
+      "closingHint": "rok do 14 dana",
+      "matched": "Uparene prilike",
+      "matchedHint": "{n} poziva • aktivni klijenti",
+      "applications": "Prijave u toku",
+      "funding": "Potencijalna sredstva",
+      "fundingHint": "zbir max. iznosa upar. poziva"
+    },
+    "chart": {
+      "byCategory": "Prilike po kategoriji",
+      "pipeline": "Tok prijava"
+    },
+    "tab": {
+      "directory": "Pregled prilika",
+      "matching": "Pametno uparivanje",
+      "applications": "Prijave",
+      "notifications": "Obavijesti klijentima"
+    },
+    "dir": {
+      "search": "Pretraži pozive, institucije…",
+      "institution": "Institucija",
+      "area": "Područje",
+      "amountRange": "Iznos (KM)",
+      "sortBy": "Sortiraj po",
+      "sort": {
+        "deadline": "Rok",
+        "amount": "Iznos",
+        "match": "Podudaranje"
+      },
+      "cards": "Prikaz kartica",
+      "table": "Prikaz tabele",
+      "new": "Novo",
+      "matchedClients": "{n} podobnih klijenata",
+      "matches": "Podobni klijenti"
+    },
+    "countdown": {
+      "left": "još {n} dana",
+      "closed": "zatvoreno prije {n} dana",
+      "today": "ističe danas",
+      "upcoming": "otvara se za {n} dana"
+    },
+    "match": {
+      "entity": "Entitet poslovanja ({entity}) ispunjava uslov",
+      "entityMiss": "Entitet poslovanja ne ispunjava uslov poziva",
+      "canton": "Kanton {canton} je među podržanim područjima",
+      "cantonMiss": "Sjedište nije u podržanom kantonu",
+      "municipality": "Općina {city} je obuhvaćena pozivom",
+      "municipalityMiss": "Općina nije obuhvaćena (podržano: {list})",
+      "industry": "Djelatnost odgovara pozivu",
+      "industryMiss": "Djelatnost nije obuhvaćena pozivom",
+      "legalForm": "Pravni oblik ispunjava uslov",
+      "legalFormMiss": "Pravni oblik nije obuhvaćen pozivom",
+      "size": "Veličina preduzeća odgovara pozivu",
+      "sizeMiss": "Veličina preduzeća ne odgovara pozivu",
+      "employees": "Ima {n} zaposlenih – ispunjava minimum",
+      "employeesMiss": "Potrebno najmanje {n} zaposlenih",
+      "employeesMax": "Broj zaposlenih je unutar dozvoljenog maksimuma",
+      "employeesMaxMiss": "Dozvoljeno najviše {n} zaposlenih",
+      "age": "Posluje {n} god. – ispunjava minimum",
+      "ageMiss": "Potrebno najmanje {n} god. poslovanja",
+      "young": "Firma stara {n} god. – unutar limita",
+      "youngMiss": "Firma je starija od dozvoljenih {n} god.",
+      "women": "Preduzeće je u vlasništvu žene",
+      "womenMiss": "Poziv je namijenjen preduzećima u vlasništvu žena",
+      "youth": "Vlasnik ima do 35 godina",
+      "youthMiss": "Poziv je namijenjen vlasnicima do 35 godina",
+      "vat": "Obveznik PDV-a",
+      "vatMiss": "Potrebna registracija u sistemu PDV-a",
+      "viewClient": "Po klijentu",
+      "viewMatrix": "Matrica ureda",
+      "onlyEligible": "Samo podobni pozivi",
+      "summaryLine": "{n} od {total} poziva je podobno",
+      "eligible": "Podoban",
+      "notEligible": "Nije podoban",
+      "why": "Zašto odgovara",
+      "missing": "Nedostajući uslovi",
+      "nextAction": "Preporučeni korak",
+      "inProgress": "Prijava u toku:",
+      "start": "Pokreni prijavu",
+      "notify": "Obavijesti klijenta",
+      "notifyAgain": "Ponovo obavijesti",
+      "view": "Detalji",
+      "matrixTitle": "Klijenti × najtraženiji pozivi",
+      "legendLow": "niže",
+      "legendHigh": "više podudaranje",
+      "matrixHint": "Obojena ćelija s okvirom = klijent ispunjava sve uslove. Kliknite ćeliju za detalje uparivanja klijenta."
+    },
+    "next": {
+      "closed": "Poziv je zatvoren – pratite sljedeći krug.",
+      "reviewMissing": "Provjerite nedostajuće uslove s klijentom prije prijave.",
+      "actNow": "Rok ističe uskoro – pokrenite prijavu odmah.",
+      "startApplication": "Pokrenite prijavu i prikupite dokumentaciju."
+    },
+    "apps": {
+      "search": "Poticaj ili klijent…",
+      "hint": "Prevucite karticu u drugu kolonu ili koristite izbornik na kartici. Svaka promjena se bilježi u historiji.",
+      "notifiesClient": "Klijent se obavještava o promjenama",
+      "moveTo": "Premjesti u status",
+      "empty": "Još nema prijava",
+      "emptyHint": "Pokrenite prijavu iz pametnog uparivanja.",
+      "openGrant": "Otvori poziv",
+      "openClient": "Otvori klijenta",
+      "amountRequested": "Traženi iznos",
+      "notifyOnMove": "Obavijesti klijenta pri promjeni statusa",
+      "history": "Historija"
+    },
+    "notif": {
+      "pending": "Prijedlozi za slanje",
+      "pendingHint": "Podobni pozivi s podudaranjem od najmanje {score}% koje klijent još nije vidio.",
+      "notifyAll": "Pošalji sve ({n})",
+      "allSent": "Svi prijedlozi su poslani",
+      "sent": "Poslane obavijesti",
+      "sentHint": "Ovo klijent vidi u portalu.",
+      "noneSent": "Još nema poslanih obavijesti",
+      "read": "Pročitano",
+      "unread": "Nepročitano",
+      "sentAll": "Poslano obavijesti: {n}"
+    },
+    "toast": {
+      "clientNotified": "Klijent je obaviješten putem portala.",
+      "alreadyExists": "Prijava za ovog klijenta i poziv već postoji.",
+      "applicationStarted": "Prijava pokrenuta za klijenta {client}.",
+      "moved": "Prijava premještena u status: {status}"
+    },
+    "detail": {
+      "back": "Svi poticaji",
+      "cofinancing": "Vlastito učešće",
+      "totalBudget": "Ukupan budžet poziva",
+      "published": "Objavljeno",
+      "source": "Izvor (demo)",
+      "placeholder": "demo link",
+      "criteria": "Kriteriji podobnosti",
+      "documents": "Potrebna dokumentacija",
+      "checklistHint": "Lista za pripremu (demo)",
+      "matchingClients": "Klijenti i podudaranje",
+      "noMatches": "Nema klijenata",
+      "notFound": "Poziv nije pronađen"
+    }
+  },
+  "integrations": {
+    "title": "Hub za integracije",
+    "subtitle": "Povežite banke, računovodstvene programe, poreske portale, pohranu i AI servise.",
+    "simulatedNotice": "Simulirano: konektori u ovoj demo verziji ne komuniciraju sa stvarnim sistemima. Tajni podaci (lozinke, API ključevi) se nikada ne čuvaju.",
+    "search": "Pretraži konektore…",
+    "allStatuses": "Svi statusi",
+    "lastSync": "Zadnja sinhronizacija",
+    "neverSynced": "Još nije sinhronizovano",
+    "syncNow": "Sinhronizuj",
+    "connectBtn": "Poveži",
+    "configure": "Podesi",
+    "disconnect": "Odvoji",
+    "stats": {
+      "connected": "Povezano",
+      "ofTotal": "od {n} konektora",
+      "errors": "Greške",
+      "needsConfig": "Traže podešavanje",
+      "lastSync": "Zadnja sinhronizacija"
+    },
+    "category": {
+      "accounting": "Računovodstveni softver",
+      "banking": "Banke",
+      "tax": "Porezi i uprava",
+      "storage": "Dokumenti i pohrana",
+      "communication": "Komunikacija",
+      "ai": "AI i OCR",
+      "esign": "E-potpis",
+      "other": "Ostalo"
+    },
+    "desc": {
+      "pantheon": "Uvoz i izvoz knjiženja, partnera i faktura iz sistema Pantheon.",
+      "synesis": "Dvosmjerna razmjena naloga za knjiženje i šifarnika sa Synesis ERP-om.",
+      "e_racuni": "Preuzimanje ulaznih faktura i slanje izlaznih putem e-Računi mreže.",
+      "minimax": "Sinhronizacija faktura, partnera i knjiženja s Minimax računovodstvom.",
+      "other_local": "Generički uvoz/izvoz za druge lokalne ERP sisteme putem datoteka.",
+      "unicredit": "Automatsko preuzimanje izvoda i transakcija za račune u UniCredit banci.",
+      "raiffeisen": "Automatsko preuzimanje izvoda i transakcija za račune u Raiffeisen banci.",
+      "nlb": "Preuzimanje izvoda i transakcija za račune u NLB banci.",
+      "procredit": "Preuzimanje izvoda i transakcija za račune u ProCredit banci.",
+      "sparkasse": "Preuzimanje izvoda i transakcija za račune u Sparkasse banci.",
+      "psd2_generic": "Opći PSD2 / Open Banking pristup za banke bez namjenskog konektora.",
+      "uino": "Priprema i predaja PDV prijava prema Upravi za indirektno oporezivanje BiH.",
+      "pufbih": "Elektronska predaja prijava Poreznoj upravi FBiH (npr. MIP-1023).",
+      "purs": "Elektronska predaja prijava Poreznoj upravi Republike Srpske.",
+      "efaktura": "Razmjena e-faktura i fiskalizacija prema propisima.",
+      "google_drive": "Automatska arhiva dokumenata klijenata u Google Drive.",
+      "onedrive": "Automatska arhiva dokumenata klijenata u OneDrive.",
+      "dropbox": "Automatska arhiva dokumenata klijenata u Dropbox.",
+      "sharepoint": "Sinhronizacija dokumenata sa SharePoint bibliotekama.",
+      "gmail": "Automatski prihvat faktura i priloga iz Gmail sandučeta u red za obradu.",
+      "outlook": "Automatski prihvat faktura i priloga iz Outlook / Microsoft 365 sandučeta.",
+      "smtp": "Slanje e-pošte (podsjetnici, izvještaji) preko vlastitog SMTP servera.",
+      "sms": "Slanje SMS podsjetnika klijentima putem SMS gatewaya.",
+      "whatsapp": "Komunikacija s klijentima putem WhatsApp Business poruka.",
+      "viber": "Komunikacija s klijentima putem Viber Business poruka.",
+      "openai": "Prepoznavanje i klasifikacija dokumenata pomoću OpenAI modela.",
+      "claude": "Prepoznavanje, klasifikacija i sažimanje dokumenata pomoću Claude modela.",
+      "gemini": "Prepoznavanje i klasifikacija dokumenata pomoću Gemini modela.",
+      "azure_di": "OCR i izdvajanje podataka s faktura (Azure Document Intelligence).",
+      "ocr_generic": "Povezivanje bilo kojeg OCR servisa putem REST API-ja.",
+      "docusign": "Elektronsko potpisivanje ugovora i dokumenata putem DocuSign-a.",
+      "adobe_sign": "Elektronsko potpisivanje dokumenata putem Adobe Acrobat Sign.",
+      "qes_provider": "Kvalifikovani elektronski potpis kod ovlaštenog pružaoca usluge.",
+      "stripe": "Naplata pretplate i online plaćanja karticama.",
+      "paddle": "Naplata pretplate uz obračun poreza (Paddle kao prodavac).",
+      "export_formats": "Izvoz podataka u CSV, XLSX i XML formatima.",
+      "rest_api": "Vlastite integracije putem REST API-ja platforme.",
+      "webhooks": "Obavijesti u realnom vremenu o događajima na vanjske sisteme."
+    },
+    "field": {
+      "endpoint": "Adresa servisa",
+      "company": "Šifra firme / baza",
+      "username": "Korisničko ime",
+      "apiKey": "API ključ",
+      "accounts": "Povezani računi",
+      "environment": "Okruženje",
+      "clientId": "ID klijenta (aplikacije)",
+      "clientSecret": "Tajni ključ klijenta",
+      "jib": "JIB obveznika",
+      "password": "Lozinka",
+      "account": "Račun / e-mail",
+      "accessToken": "Pristupni token",
+      "folder": "Folder",
+      "site": "Adresa SharePoint sajta",
+      "label": "Oznaka / folder sandučeta",
+      "host": "Server",
+      "port": "Port",
+      "encryption": "Šifriranje",
+      "senderId": "Naziv pošiljaoca",
+      "phoneNumber": "Broj telefona",
+      "botName": "Naziv poslovnog naloga",
+      "model": "Model",
+      "redactPii": "Ukloni lične podatke prije slanja",
+      "region": "Regija",
+      "accountId": "ID naloga",
+      "providerUrl": "Adresa pružaoca usluge",
+      "certificateId": "ID certifikata",
+      "pin": "PIN",
+      "webhookSecret": "Tajni ključ webhooka",
+      "format": "Format",
+      "includeAttachments": "Uključi priloge",
+      "baseUrl": "Osnovna adresa API-ja",
+      "webhookUrl": "Adresa webhooka",
+      "signingSecret": "Ključ za potpisivanje"
+    },
+    "data": {
+      "invoices": "Fakture",
+      "journal": "Knjiženja",
+      "partners": "Partneri",
+      "transactions": "Transakcije",
+      "statements": "Izvodi",
+      "vat": "PDV prijave",
+      "filings": "Poreske prijave",
+      "documents": "Dokumenti",
+      "emails": "E-pošta",
+      "backup": "Sigurnosna kopija",
+      "messages": "Poruke",
+      "ocr": "OCR podaci",
+      "signatures": "Potpisi",
+      "payments": "Plaćanja",
+      "export": "Izvoz podataka",
+      "events": "Događaji"
+    },
+    "level": {
+      "info": "Info",
+      "warning": "Upozorenje",
+      "error": "Greška"
+    },
+    "log": {
+      "syncOk": "Sinhronizacija uspješna: {count} stavki",
+      "skipped": "Preskočeno {count} stavki (duplikati ili neispravni podaci)",
+      "authExpired": "Autorizacija je istekla – ponovo povežite konektor",
+      "authFailed": "Autentifikacija nije uspjela – provjerite pristupne podatke",
+      "backupOk": "Sigurnosna kopija završena: {count} datoteka",
+      "ocrOk": "OCR obrada završena: {count} dokumenata",
+      "connected": "Konektor je povezan",
+      "disconnected": "Konektor je odvojen",
+      "testOk": "Test veze uspješan",
+      "testFailed": "Test veze nije uspio – provjerite obavezna polja i status",
+      "settingsSaved": "Postavke su sačuvane",
+      "enabled": "Sinhronizacija je uključena",
+      "disabled": "Sinhronizacija je isključena"
+    },
+    "toast": {
+      "connected": "{name} je povezan.",
+      "synced": "{name}: sinhronizovano {count} stavki.",
+      "syncFailed": "{name}: sinhronizacija nije uspjela.",
+      "disconnected": "{name} je odvojen."
+    },
+    "connect": {
+      "title": "Povezivanje: {name}",
+      "secret": "tajno",
+      "demoHint": "Demo: bilo koja vrijednost je prihvaćena; tajni podatak koji počinje s „wrong” ili „invalid” simulira grešku autentifikacije. Tajni podaci se ne čuvaju.",
+      "test": "Testiraj vezu",
+      "connect": "Poveži"
+    },
+    "confirm": {
+      "disconnectTitle": "Odvojiti konektor?",
+      "disconnectMessage": "Sinhronizacija za {name} će biti zaustavljena. Historija se čuva."
+    },
+    "detail": {
+      "back": "Sve integracije",
+      "enabled": "Sinhronizacija uključena",
+      "readOnly": "Samo vlasnik ureda može mijenjati integracije. Pregled je dostupan.",
+      "settings": "Postavke veze",
+      "secretsNote": "Tajni podaci se ne čuvaju. Unose se samo pri povezivanju.",
+      "noSettings": "Ovaj konektor nema postavki koje se mogu urediti.",
+      "health": "Stanje veze",
+      "lastSuccess": "Zadnja uspješna sinhronizacija",
+      "errorHistory": "Historija grešaka",
+      "noErrors": "Nema grešaka.",
+      "mapping": "Mapiranje podataka",
+      "mappingHint": "Izvorno polje → odredište u MojRačun sistemu.",
+      "source": "Izvor",
+      "target": "Odredište",
+      "noMappings": "Nema mapiranja. Dodajte prvo mapiranje.",
+      "saveMappings": "Sačuvaj mapiranje",
+      "logs": "Dnevnik sinhronizacije",
+      "level": "Nivo",
+      "allLevels": "Svi nivoi",
+      "message": "Poruka",
+      "noLogs": "Nema zapisa.",
+      "production": "Kako bi ovo radilo u produkciji",
+      "productionText": "U produkciji konektor radi na serveru: pristupni podaci se čuvaju u trezoru tajni, sinhronizacija se izvršava po rasporedu i preko redova poruka, a svaka greška se upisuje u dnevnik i javlja odgovornoj osobi. Ovdje se sve simulira lokalno u pregledniku.",
+      "docs": "Dokumentacija",
+      "notFound": "Konektor nije pronađen"
+    }
+  },
+  "invoicing": {
+    "number": "Broj fakture",
+    "numberAuto": "Broj se dodjeljuje automatski",
+    "issueDate": "Datum izdavanja",
+    "dueDate": "Rok plaćanja",
+    "customer": "Kupac",
+    "supplierLabel": "Dobavljač",
+    "supplier": "Dobavljač",
+    "buyer": "Kupac",
+    "issuer": "Izdavalac (klijent)",
+    "receiver": "Primalac (klijent)",
+    "totalNet": "Osnovica",
+    "totalVat": "PDV",
+    "totalGross": "Ukupno za plaćanje",
+    "vatAmount": "Iznos PDV-a",
+    "vatBreakdown": "PDV po stopama",
+    "bamEquivalent": "Protuvrijednost u BAM",
+    "paid": "Plaćeno",
+    "openAmount": "Otvoreno",
+    "pdvNo": "PDV broj",
+    "paymentDetails": "Podaci za plaćanje",
+    "reference": "Poziv na broj",
+    "demoFooter": "DEMO dokument – nije validna faktura i nema pravno dejstvo.",
+    "doc": {
+      "sales": "Faktura",
+      "purchase": "Ulazna faktura"
+    },
+    "line": {
+      "description": "Opis",
+      "qty": "Količina",
+      "price": "Cijena",
+      "discount": "Rabat %",
+      "vat": "PDV",
+      "net": "Osnovica"
+    },
+    "sales": {
+      "title": "Izlazne fakture",
+      "subtitle": "Fakture izdate kupcima klijenata: izdavanje, naplata i storno."
+    },
+    "purchases": {
+      "title": "Ulazne fakture",
+      "subtitle": "Fakture dobavljača: evidentiranje, plaćanje i storno."
+    },
+    "searchPh": "Broj fakture, partner ili klijent…",
+    "editor": {
+      "newSales": "Nova izlazna faktura",
+      "editSales": "Uredi izlaznu fakturu",
+      "newPurchase": "Nova ulazna faktura",
+      "editPurchase": "Uredi ulaznu fakturu"
+    },
+    "addPartner": "Novi partner",
+    "addLine": "Dodaj stavku",
+    "expenseAccount": "Konto troška",
+    "notVatPayer": "Klijent nije u sistemu PDV-a: dostupna je samo stopa 0%.",
+    "saveDraft": "Sačuvaj nacrt",
+    "issue": "Izdaj fakturu",
+    "book": "Proknjiži fakturu",
+    "reviewAndBook": "Pregledaj i proknjiži",
+    "issued": "Faktura {number} je izdata i proknjižena.",
+    "booked": "Faktura {number} je proknjižena.",
+    "draftSaved": "Nacrt fakture {number} je sačuvan.",
+    "printPdf": "Štampaj / PDF",
+    "recordPayment": "Evidentiraj plaćanje",
+    "storno": "Storniraj fakturu",
+    "confirmStorno": "Faktura {number} bit će stornirana i bit će kreiran storno nalog u knjigovodstvu. Nastaviti?",
+    "cancelDraft": "Odbaci nacrt",
+    "confirmCancelDraft": "Nacrt fakture {number} bit će otkazan.",
+    "cancelled": "Faktura {number} je stornirana.",
+    "viewEntry": "Nalog za knjiženje",
+    "viewDocument": "Izvorni dokument",
+    "err": {
+      "dueBeforeIssue": "Rok plaćanja ne može biti prije datuma izdavanja.",
+      "zeroTotal": "Ukupan iznos fakture mora biti veći od nule.",
+      "cannotCancel": "Faktura se ne može stornirati (već ima uplate ili nemate ovlaštenje)."
+    },
+    "payment": {
+      "title": "Evidentiranje plaćanja",
+      "method": "Način plaćanja",
+      "bank": "Transakcijski račun (2410)",
+      "cash": "Blagajna (2430)",
+      "recorded": "Plaćanje za fakturu {number} je evidentirano i proknjiženo.",
+      "err": {
+        "invalid": "Unesite ispravan iznos veći od nule.",
+        "tooHigh": "Iznos ne može biti veći od otvorenog iznosa."
+      }
+    },
+    "templates": {
+      "button": "Šabloni brojeva",
+      "title": "Šablon broja fakture",
+      "hint": "Numeracija se vodi po klijentu i godini.",
+      "pattern": "Šablon",
+      "tokens": "Oznake: {seq} redni broj (obavezno), {client} šifra klijenta, {year} godina.",
+      "example": "Primjer",
+      "err": "Šablon mora sadržavati {seq}."
+    },
+    "partners": {
+      "customers": "Kupci",
+      "suppliers": "Dobavljači",
+      "subtitle": "Imenik poslovnih partnera po klijentu s prometom i otvorenim saldom.",
+      "addCustomer": "Novi kupac",
+      "addSupplier": "Novi dobavljač",
+      "edit": "Uredi partnera",
+      "searchPh": "Naziv, JIB, grad…",
+      "city": "Grad",
+      "invoices": "Fakture",
+      "turnover": "Promet",
+      "open": "Otvoreno"
+    }
+  },
   "nav": {
     "dashboard": "Kontrolna tabla",
     "clients": "Klijenti",
@@ -264,6 +1551,217 @@
       "invoiceIssued": "Nova faktura za računovodstvene usluge"
     }
   },
+  "payroll": {
+    "gross": "Bruto plata",
+    "net": "Neto plata",
+    "taxesContrib": "Porezi i doprinosi",
+    "totalCost": "Ukupni trošak poslodavca",
+    "pension": "PIO/MIO doprinos (radnik)",
+    "health": "Zdravstveno osiguranje (radnik)",
+    "unemployment": "Osiguranje od nezaposlenosti (radnik)",
+    "allowance": "Lični odbitak",
+    "taxBase": "Osnovica poreza",
+    "incomeTax": "Porez na dohodak",
+    "employerContrib": "Doprinosi poslodavca",
+    "empContrib": "Doprinosi iz plate",
+    "payslip": "Platna lista",
+    "employees": {
+      "title": "Zaposleni klijenta",
+      "subtitle": "Evidencija zaposlenih za obračun plata – po klijentu.",
+      "add": "Dodaj zaposlenog",
+      "edit": "Uredi zaposlenog",
+      "search": "Ime ili radno mjesto…",
+      "showInactive": "Prikaži neaktivne",
+      "activeCount": "Aktivni zaposleni",
+      "grossTotal": "Mjesečna bruto masa",
+      "avgGross": "Prosječna bruto plata",
+      "position": "Radno mjesto",
+      "startDate": "Datum zaposlenja",
+      "grossMonthly": "Bruto plata (mjesečno)",
+      "active": "Aktivan",
+      "inactive": "Neaktivan",
+      "deactivate": "Deaktiviraj",
+      "reactivate": "Aktiviraj ponovo",
+      "deactivateConfirm": "Zaposleni {name} neće biti uključen u buduće obračune plata.",
+      "toastDeactivated": "Zaposleni je deaktiviran.",
+      "toastReactivated": "Zaposleni je ponovo aktivan.",
+      "empty": "Nema zaposlenih",
+      "emptyHint": "Dodajte prvog zaposlenog da biste mogli obračunati plate.",
+      "count": "Zaposlenih"
+    },
+    "params": {
+      "title": "Parametri obračuna",
+      "notice": "Ilustrativne stope FBiH – nisu zakonski validirane. Stope i odbici se mijenjaju zakonom; ovo je samo demo kalkulacija.",
+      "pension": "PIO/MIO (radnik)",
+      "health": "Zdravstvo (radnik)",
+      "unemployment": "Nezaposlenost (radnik)",
+      "incomeTax": "Porez na dohodak",
+      "allowance": "Lični odbitak",
+      "employer": "Doprinosi poslodavca"
+    },
+    "runs": {
+      "title": "Obračun plata",
+      "subtitle": "Mjesečni obračuni plata po klijentu: obračun, odobrenje i isplata s automatskim knjiženjem.",
+      "new": "Novi obračun",
+      "newHint": "Obračun će koristiti {n} aktivnih zaposlenih.",
+      "empty": "Nema obračuna plata",
+      "emptyHint": "Kreirajte obračun za prvi period.",
+      "exists": "Obračun za taj period već postoji.",
+      "detail": "Obračun",
+      "calculate": "Obračunaj",
+      "approve": "Odobri obračun",
+      "markPaid": "Označi kao isplaćeno",
+      "noRight": "Nemate ovlaštenje za odobravanje plata.",
+      "draftHint": "Obračun je u nacrtu. Kliknite „Obračunaj“ da se izračunaju plate za sve aktivne zaposlene.",
+      "postedHint": "Isplata je proknjižena u glavnoj knjizi (5200/5210 prema 4500/4510/4520).",
+      "toastCreated": "Obračun je kreiran.",
+      "toastCalculated": "Obračunate plate za {n} zaposlenih.",
+      "noEmployees": "Klijent nema aktivnih zaposlenih.",
+      "approveConfirm": "Odobriti obračun plata za {period}? Nakon odobrenja obračun se ne može ponovo računati.",
+      "payConfirm": "Označiti obračun za {period} kao isplaćen i proknjižiti ga u glavnoj knjizi?",
+      "toastApproved": "Obračun je odobren.",
+      "toastPaid": "Obračun je isplaćen i proknjižen."
+    },
+    "absences": {
+      "title": "Odsustva",
+      "subtitle": "Godišnji odmori, bolovanja i druga odsustva zaposlenih klijenata.",
+      "request": "Zahtjev za odsustvo",
+      "search": "Zaposleni ili klijent…",
+      "strip": "Naredna 4 sedmice",
+      "stripHint": "Broj odsutnih po danu (bez odbijenih)",
+      "days": "Radnih dana",
+      "approve": "Odobri",
+      "reject": "Odbij",
+      "empty": "Nema odsustava za zadane filtere.",
+      "rangeError": "Datum „do“ ne može biti prije datuma „od“.",
+      "workingDays": "Radnih dana: {n}",
+      "submit": "Pošalji zahtjev",
+      "toastRequested": "Zahtjev za odsustvo je evidentiran.",
+      "toastApproved": "Odsustvo je odobreno.",
+      "toastRejected": "Odsustvo je odbijeno."
+    }
+  },
+  "portal": {
+    "poweredBy": "Vaš računovodstveni ured: {office}",
+    "home": {
+      "greeting": "Zdravo, {name}",
+      "subtitle": "Pregled poslovanja firme {company} na jednom mjestu.",
+      "needsYou": "Potrebna je vaša radnja",
+      "revenue": "Prihodi {year}",
+      "expenses": "Rashodi {year}",
+      "openInvoices": "Otvorene fakture",
+      "bank": "Stanje na računima",
+      "financeLocked": "Finansijski pregled je dostupan vlasniku firme.",
+      "deadlines": "Nadolazeći rokovi",
+      "noDeadlines": "Nema nadolazećih rokova.",
+      "updates": "Najnovije obavijesti",
+      "opportunities": "MojPoticaj – prilike za vas",
+      "yourApplications": "Vaše prijave",
+      "accountant": "Vaš računovođa",
+      "writeMessage": "Pošalji poruku"
+    },
+    "requests": {
+      "title": "Zahtjevi za dokumente",
+      "subtitle": "Dokumenti koje vaš računovođa traži od vas.",
+      "due": "Rok: {date}",
+      "upload": "Učitaj",
+      "empty": "Nema zahtjeva",
+      "emptyHint": "Kada vaš računovođa zatraži dokument, pojavit će se ovdje."
+    },
+    "upload": {
+      "title": "Učitaj dokument",
+      "hint": "Fotografišite ili odaberite dokument. Šaljemo ga direktno vašem računovođi.",
+      "choose": "Odaberi datoteku",
+      "drop": "ili je povucite ovdje",
+      "camera": "Fotografiši dokument",
+      "send": "Pošalji računovođi",
+      "sent": "Dokument je poslan vašem računovođi",
+      "sentHint": "Obavijestit ćemo vas čim ga pregleda."
+    },
+    "documents": {
+      "title": "Dokumenti",
+      "subtitle": "Dokumenti koje je vaš računovođa podijelio sa vama i koje ste vi poslali.",
+      "upload": "Učitaj dokument",
+      "search": "Pretraga dokumenata…",
+      "empty": "Nema dokumenata",
+      "downloaded": "Preuzimanje: {name}"
+    },
+    "invoices": {
+      "title": "Fakture",
+      "subtitle": "Vaše izlazne i ulazne fakture.",
+      "kind": {
+        "sales": "Izlazne",
+        "purchase": "Ulazne"
+      },
+      "search": "Broj fakture ili partner…",
+      "empty": "Nema faktura",
+      "qty": "Količina",
+      "net": "Osnovica",
+      "paid": "Plaćeno"
+    },
+    "reports": {
+      "title": "Izvještaji",
+      "subtitle": "Finansijski pregled firme za {year}. godinu.",
+      "locked": "Dostupno vlasniku firme",
+      "lockedHint": "Finansijski izvještaji su vidljivi samo vlasniku firme. Obratite se vlasniku za pristup.",
+      "demoNotice": "Demo izvještaj izveden iz proknjiženih naloga – nije zvanični finansijski izvještaj.",
+      "revenue": "Prihodi",
+      "expenses": "Rashodi",
+      "profit": "Dobit",
+      "margin": "Marža",
+      "monthly": "Prihodi i rashodi po mjesecima",
+      "balance": "Pregled stanja",
+      "bank": "Sredstva na računima",
+      "receivables": "Potraživanja od kupaca",
+      "payables": "Obaveze prema dobavljačima",
+      "net": "Neto likvidna pozicija"
+    },
+    "grants": {
+      "title": "Poticaji i podrške",
+      "subtitle": "Javni pozivi koji odgovaraju vašoj firmi, pronađeni pomoću MojPoticaj.",
+      "myApplications": "Vaše prijave",
+      "requested": "Traženi iznos",
+      "matched": "Preporučeno za vas",
+      "match": "Podudaranje",
+      "deadline": "Rok: {date} (još {n} dana)",
+      "whyMatch": "Zašto odgovara?",
+      "hideReasons": "Sakrij razloge",
+      "interested": "Zainteresovan sam",
+      "interestSent": "Javili smo vašem računovođi",
+      "none": "Trenutno nema poziva koji odgovaraju vašoj firmi."
+    },
+    "messages": {
+      "title": "Poruke",
+      "subtitle": "Razgovor sa vašim računovođom, {name}.",
+      "empty": "Još nema poruka. Napišite prvu.",
+      "placeholder": "Napišite poruku…",
+      "send": "Pošalji",
+      "sent": "Poruka je poslana."
+    },
+    "profile": {
+      "title": "Moja firma",
+      "subtitle": "Podaci o firmi, korisnicima i obavijestima.",
+      "company": "Podaci o firmi",
+      "name": "Naziv",
+      "jib": "JIB",
+      "vat": "PDV broj",
+      "address": "Adresa",
+      "contact": "Kontakt osoba",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "requestChange": "Zatraži izmjenu podataka",
+      "changeRequested": "Zahtjev za izmjenu je poslan vašem računovođi (simulirano).",
+      "users": "Korisnici firme",
+      "notifications": "Postavke obavijesti",
+      "pref": {
+        "requests": "Novi zahtjevi za dokumente",
+        "deadlines": "Podsjetnici na rokove",
+        "grants": "Novi poticaji",
+        "messages": "Nove poruke"
+      },
+      "prefNote": "Postavke se čuvaju lokalno u demo verziji; stvarno slanje e-mailova nije implementirano."
+    }
+  },
   "portalNav": {
     "home": "Početna",
     "requests": "Zahtjevi",
@@ -274,6 +1772,208 @@
     "messages": "Poruke",
     "profile": "Firma"
   },
+  "presentation": {
+    "title": "Demo vodič",
+    "subtitle": "Vođeni prikaz za klijente i partnere",
+    "minimize": "Sakrij panel",
+    "language": "Jezik",
+    "reset": "Reset podataka",
+    "actingAs": "Nastupam kao",
+    "role": {
+      "owner": "Vlasnik ureda",
+      "accountant": "Računovođa",
+      "client": "Klijent"
+    },
+    "scenarios": "Scenariji",
+    "takeMeThere": "Vodi me tamo",
+    "next": "Dalje",
+    "progress": "Završeno {done} od {total} koraka",
+    "restart": "Ponovi",
+    "footer": "Svi podaci su izmišljeni. Napredak se prepoznaje iz podataka.",
+    "s1": {
+      "title": "Novi klijent",
+      "desc": "Dodajte klijenta i pratite ugovor, zadatak uvođenja i aktivnost.",
+      "step1": {
+        "title": "Otvorite listu klijenata",
+        "text": "Kliknite „Novi klijent“ u gornjem desnom uglu."
+      },
+      "step2": {
+        "title": "Unesite podatke i sačuvajte",
+        "text": "Popunite formu (JIB ima 13 cifara), dodijelite računovođu i sačuvajte."
+      },
+      "step3": {
+        "title": "Profil klijenta",
+        "text": "Pogledajte nacrt ugovora, zadatak uvođenja i zapis aktivnosti."
+      },
+      "step4": {
+        "title": "Kontrolna tabla",
+        "text": "Broj klijenata na kontrolnoj tabli se ažurirao."
+      }
+    },
+    "s2": {
+      "title": "Ulazna faktura i OCR",
+      "desc": "Učitajte račun, pregledajte OCR i proknjižite nalog.",
+      "step1": {
+        "title": "Učitajte dokument",
+        "text": "Prevucite datoteku (npr. racun-hifa.jpg) i odaberite klijenta."
+      },
+      "step2": {
+        "title": "Sačekajte OCR",
+        "text": "Simulirana obrada traje oko 2 sekunde. Zatim kliknite „Pregledaj“."
+      },
+      "step3": {
+        "title": "Provjerite i odobrite",
+        "text": "Ispravite polja, provjerite pouzdanost i kliknite „Odobri“."
+      },
+      "step4": {
+        "title": "Proknjižite nalog",
+        "text": "U nalozima za knjiženje pronađite nacrt i proknjižite ga."
+      }
+    },
+    "s3": {
+      "title": "Nedostajuća dokumentacija",
+      "desc": "Zatražite dokument od klijenta i pratite ga kroz portal.",
+      "step1": {
+        "title": "Zatražite dokument",
+        "text": "Na profilu Una Trade kliknite „Zatraži dokument“ i odaberite „Izvod banke“."
+      },
+      "step2": {
+        "title": "Prijavite se kao klijent",
+        "text": "Emir Delić vidi obavijest i otvoreni zahtjev u portalu."
+      },
+      "step3": {
+        "title": "Učitajte dokument",
+        "text": "Klijent učitava traženi dokument i zahtjev postaje ispunjen."
+      },
+      "step4": {
+        "title": "Povratak u ured",
+        "text": "Zadatak je prešao u „Na pregledu“ i stigla je obavijest."
+      }
+    },
+    "s4": {
+      "title": "Otkrivanje poticaja",
+      "desc": "Pronađite poticaj za klijenta i pokrenite prijavu.",
+      "step1": {
+        "title": "Otvorite MojPoticaj",
+        "text": "Pregledajte aktuelne pozive i filtere."
+      },
+      "step2": {
+        "title": "Pametno uparivanje",
+        "text": "Odaberite klijenta Una Trade i pogledajte rangirana podudaranja s razlozima."
+      },
+      "step3": {
+        "title": "Pokrenite prijavu",
+        "text": "Kliknite „Pokreni prijavu“ – prijava se pojavljuje u toku."
+      },
+      "step4": {
+        "title": "Pogled klijenta",
+        "text": "Klijent vidi prijavu u svom portalu."
+      }
+    },
+    "s5": {
+      "title": "Povezivanje sistema",
+      "desc": "Povežite vanjski sistem i pokrenite sinhronizaciju (simulirano).",
+      "step1": {
+        "title": "Povežite integraciju",
+        "text": "Odaberite Gmail ili Pantheon, unesite demo podatke, testirajte i povežite."
+      },
+      "step2": {
+        "title": "Detalji veze",
+        "text": "Pogledajte postavke, mapiranja i status veze."
+      },
+      "step3": {
+        "title": "Sinhronizujte",
+        "text": "Kliknite „Sinhronizuj“ i pogledajte zapise."
+      }
+    },
+    "s6": {
+      "title": "Finansijsko izvještavanje",
+      "desc": "Demo P&L, pokazatelji i izvoz.",
+      "step1": {
+        "title": "Finansijski pregled klijenta",
+        "text": "Na profilu klijenta otvorite finansijski pregled i izvezite CSV."
+      },
+      "step2": {
+        "title": "Izvještaji ureda",
+        "text": "U modulu Izvještaji pogledajte analitiku cijelog ureda."
+      }
+    }
+  },
+  "reports": {
+    "title": "Izvještaji i analitika",
+    "subtitle": "Poslovni izvještaji računovodstvene kancelarije – svi iznosi su izvedeni iz podataka u sistemu.",
+    "fromMonth": "Od mjeseca",
+    "toMonth": "Do mjeseca",
+    "preset6": "6 mjeseci",
+    "preset12": "12 mjeseci",
+    "notDated": "ne zavisi od odabranog perioda",
+    "printPdf": "Štampaj / PDF",
+    "col": {
+      "revenue": "Prihodi",
+      "expenses": "Rashodi",
+      "profit": "Rezultat",
+      "fee": "Naknada",
+      "hours": "Sati",
+      "cost": "Trošak rada",
+      "margin": "Marža",
+      "service": "Usluga",
+      "share": "Udio %",
+      "tasksDone": "Završeni zadaci",
+      "clients": "Klijenata",
+      "open": "Otvoreno",
+      "invoice": "Faktura",
+      "partner": "Kupac",
+      "daysPast": "Dana kašnjenja",
+      "bucket": "Starosna grupa",
+      "grants": "Poticaja",
+      "eligible": "Podobnih klijenata",
+      "budget": "Ukupni budžet",
+      "clientsTotal": "Ukupno klijenata",
+      "newClients": "Novi klijenti"
+    },
+    "r": {
+      "revenue": {
+        "name": "Prihodi po mjesecima",
+        "desc": "Prihodi klijenata iz glavne knjige (klasa 6) po mjesecima."
+      },
+      "expenses": {
+        "name": "Rashodi po mjesecima",
+        "desc": "Rashodi klijenata iz glavne knjige (klasa 5) po mjesecima."
+      },
+      "profitability": {
+        "name": "Profitabilnost klijenata",
+        "desc": "Mjesečna naknada umanjena za trošak utrošenih sati (sati × satnica zaposlenog)."
+      },
+      "services": {
+        "name": "Prihod po uslugama",
+        "desc": "Naknade raspoređene jednako na usluge koje klijent koristi."
+      },
+      "productivity": {
+        "name": "Produktivnost zaposlenih",
+        "desc": "Sati, broj klijenata i završeni zadaci po zaposlenom."
+      },
+      "hours": {
+        "name": "Utrošeni sati po klijentu",
+        "desc": "Evidentirani radni sati po klijentu u periodu."
+      },
+      "documents": {
+        "name": "Obrađeni dokumenti",
+        "desc": "Dokumenti po mjesecima, statusu i izvoru učitavanja."
+      },
+      "outstanding": {
+        "name": "Nenaplaćena potraživanja",
+        "desc": "Otvorene izlazne fakture po starosti dospijeća (0–30, 31–60, 61–90, 90+ dana)."
+      },
+      "grants": {
+        "name": "Poticaji po kategorijama",
+        "desc": "Otvoreni pozivi po kategoriji i broj podobnih klijenata (MojPoticaj)."
+      },
+      "growth": {
+        "name": "Rast broja klijenata",
+        "desc": "Kumulativni broj klijenata prema datumu dodavanja."
+      }
+    }
+  },
   "roles": {
     "platform_admin": "Administrator platforme",
     "office_owner": "Vlasnik ureda",
@@ -282,6 +1982,250 @@
     "assistant": "Administrativni asistent",
     "client_owner": "Vlasnik firme (klijent)",
     "client_employee": "Zaposleni klijenta"
+  },
+  "settings": {
+    "subtitle": "Profil, ured, korisnici, porezna pravila, pretplata i spremnost za produkciju.",
+    "tabs": {
+      "profile": "Profil",
+      "office": "Ured",
+      "users": "Korisnici i uloge",
+      "tax-rules": "Porezna pravila",
+      "subscription": "Pretplata",
+      "audit": "Revizijski dnevnik",
+      "security": "Sigurnost i produkcija",
+      "demo-data": "Demo podaci"
+    },
+    "profile": {
+      "account": "Moj račun",
+      "office": "Ured",
+      "sessionHint": "Prijava je simulirana: korisnika mijenjate putem demo birača uloga u zaglavlju.",
+      "appearance": "Izgled i jezik",
+      "language": "Jezik aplikacije",
+      "theme": "Tema",
+      "theme_light": "Svijetla",
+      "theme_dark": "Tamna",
+      "theme_system": "Sistemska",
+      "notifications": "Obavijesti",
+      "notifSaved": "Postavke obavijesti su sačuvane.",
+      "notif": {
+        "deadlines": "Poreski rokovi",
+        "deadlinesHint": "Podsjetnici na rokove PDV prijava, MIP-1023 i godišnjih izvještaja.",
+        "documents": "Novi dokumenti",
+        "documentsHint": "Obavijest kada klijent učita dokument ili OCR završi obradu.",
+        "tasks": "Zadaci",
+        "tasksHint": "Dodjela zadataka i promjene statusa.",
+        "grants": "Novi poticaji",
+        "grantsHint": "Upozorenje kada se pojavi poziv koji odgovara vašim klijentima.",
+        "digest": "Sedmični pregled e-mailom",
+        "digestHint": "Sažetak aktivnosti svakog ponedjeljka (simulirano)."
+      }
+    },
+    "office": {
+      "readOnly": "Podatke ureda mogu mijenjati samo vlasnik ureda i administrator. Prikaz je samo za čitanje.",
+      "details": "Podaci o uredu",
+      "name": "Naziv ureda",
+      "address": "Adresa",
+      "city": "Grad",
+      "branding": "Brend",
+      "uploadLogo": "Učitaj logo",
+      "logoSimulated": "Učitavanje loga je simulirano u demo verziji.",
+      "brandColor": "Boja brenda",
+      "brandHint": "Boja se koristi u klijentskom portalu vašeg ureda."
+    },
+    "users": {
+      "title": "Zaposleni ureda",
+      "role": "Uloga",
+      "invite": "Pozovi korisnika",
+      "inviteHint": "Novi član tima dobiva pristup uredu s odabranom ulogom.",
+      "inviteSimulated": "Simulirano: pozivni e-mail se ne šalje, korisnik se samo dodaje u listu zaposlenih.",
+      "sendInvite": "Pošalji poziv",
+      "invited": "Pozivnica za {email} je simulirana (e-mail nije poslan).",
+      "limitReached": "Dostignut je limit zaposlenih za vaš paket. Nadogradite pretplatu.",
+      "roleChanged": "{name}: nova uloga – {role}.",
+      "deactivate": "Deaktiviraj",
+      "deactivateTitle": "Deaktivirati korisnika?",
+      "deactivateMessage": "{name} će biti uklonjen iz liste zaposlenih ureda.",
+      "deactivated": "{name} je deaktiviran.",
+      "cannotSelf": "Ne možete deaktivirati vlastiti račun.",
+      "inUse": "{name} još ima otvorene zadatke ili klijente. Prvo ih prebacite na drugog računovođu.",
+      "matrixTitle": "Matrica ovlaštenja",
+      "matrixSubtitle": "Pregled simuliranog RBAC modela po ulogama (samo za čitanje).",
+      "rbacNotice": "RBAC je u demo verziji simuliran u pregledniku. U produkciji se ista pravila moraju provoditi na serveru za svaki zahtjev.",
+      "matrixSection": "Modul / pristup",
+      "matrixActions": "Radnje",
+      "portalSection": "Klijentski portal",
+      "action": {
+        "client": {
+          "edit": "Uređivanje klijenata",
+          "archive": "Arhiviranje klijenata"
+        },
+        "journal": {
+          "post": "Knjiženje naloga",
+          "reverse": "Storniranje naloga"
+        },
+        "invoice": {
+          "issue": "Izdavanje faktura"
+        },
+        "payroll": {
+          "approve": "Odobravanje plata"
+        },
+        "document": {
+          "approve": "Odobravanje dokumenata"
+        },
+        "integration": {
+          "manage": "Upravljanje integracijama"
+        },
+        "subscription": {
+          "manage": "Upravljanje pretplatom"
+        },
+        "automation": {
+          "manage": "Upravljanje automatizacijama"
+        },
+        "settings": {
+          "manage": "Upravljanje postavkama"
+        }
+      }
+    },
+    "tax": {
+      "notice": "Demo konfiguracija: stope služe samo za prikaz rada s datiranim pravilima i nisu zakonski validirane.",
+      "title": "Porezne stope i pravila",
+      "add": "Dodaj pravilo",
+      "edit": "Uredi pravilo",
+      "code": "Šifra",
+      "rate": "Stopa",
+      "validFrom": "Važi od",
+      "validTo": "Važi do",
+      "openEnded": "Bez roka",
+      "nameBs": "Naziv (bosanski)",
+      "nameEn": "Naziv (engleski)",
+      "rateInvalid": "Stopa mora biti između 0 i 100.",
+      "error_range": "Datum „važi do“ ne može biti prije datuma „važi od“.",
+      "error_overlap": "Period važenja se preklapa s drugim pravilom iste šifre."
+    },
+    "sub": {
+      "demoNotice": "Demo pretpostavke o cijenama – plaćanje se ne obrađuje i nikakvi podaci o kartici se ne traže.",
+      "current": "Trenutni paket",
+      "trialEnds": "Probni period ističe",
+      "meter": {
+        "clients": "Klijenti",
+        "employees": "Zaposleni",
+        "storage": "Prostor za pohranu",
+        "ai": "AI/OCR krediti"
+      },
+      "plans": "Paketi i cijene",
+      "currentBadge": "Aktivan",
+      "perMonth": "/ mj.",
+      "perYear": "/ god.",
+      "custom": "Prema dogovoru",
+      "select": "Odaberi paket",
+      "contactSales": "Kontaktirajte prodaju",
+      "salesToast": "Enterprise ponuda se dogovara individualno. Kontakt prodaje je simuliran.",
+      "ownerOnly": "Pretplatom upravlja samo vlasnik ureda.",
+      "upgradeTitle": "Promjena paketa",
+      "upgradeSub": "Simulirani tok nadogradnje",
+      "choosePlan": "Odaberite paket",
+      "period": "Period naplate",
+      "monthly": "Mjesečno",
+      "yearly": "Godišnje (−{pct}%)",
+      "total": "Ukupno za naplatu",
+      "blocked": "Odabrani paket ne podržava trenutnu potrošnju ({what}). Smanjite potrošnju ili odaberite veći paket.",
+      "noPayment": "Demo: nikakvo plaćanje nije obrađeno. Potvrda samo mijenja paket u demo podacima.",
+      "confirm": "Potvrdi promjenu",
+      "changed": "Paket je promijenjen na {plan}. Pretplata je aktivna (simulirano)."
+    },
+    "plan": {
+      "feature": {
+        "bookkeeping": "Knjigovodstvo i glavna knjiga",
+        "documents": "Upravljanje dokumentima",
+        "portalBasic": "Osnovni klijentski portal",
+        "portal": "Klijentski portal s vašim brendom",
+        "ocr": "OCR i AI obrada dokumenata",
+        "tasks": "Zadaci i tokovi rada",
+        "grants": "MojPoticaj – pretraga poticaja",
+        "reports": "Izvještaji i analitika",
+        "supportEmail": "Podrška e-mailom",
+        "everythingPro": "Sve iz paketa Professional",
+        "integrations": "Integracije s vanjskim sistemima",
+        "automation": "Napredna automatizacija",
+        "multiOffice": "Više ureda / podružnica",
+        "supportPriority": "Prioritetna podrška",
+        "everythingBusiness": "Sve iz paketa Business",
+        "sso": "Jedinstvena prijava (SSO)",
+        "sla": "Ugovoreni SLA",
+        "customIntegrations": "Prilagođene integracije",
+        "dedicatedManager": "Posvećeni voditelj računa"
+      }
+    },
+    "audit": {
+      "notice": "Koncept revizijskog traga: u produkciji se svaka izmjena zapisuje na serveru, nepromjenjivo i s IP adresom korisnika. Ovdje se prikazuju radnje izvršene u ovoj demo sesiji.",
+      "title": "Revizijski dnevnik",
+      "time": "Vrijeme",
+      "user": "Korisnik",
+      "action": "Radnja",
+      "target": "Objekt",
+      "empty": "Još nema zabilježenih radnji",
+      "emptyHint": "Odobrite dokument, promijenite ulogu ili postavke i radnja će se pojaviti ovdje."
+    },
+    "security": {
+      "intro": "Ovo je demo. Lista ispod jasno pokazuje šta je simulirano, a šta je obavezno prije puštanja u produkciju.",
+      "status_demo": "Demo: simulirano",
+      "status_required": "Obavezno za produkciju",
+      "item": {
+        "auth": {
+          "title": "Autentifikacija (OIDC)",
+          "text": "Prijava je birač uloga u pregledniku. Produkcija zahtijeva stvarnu prijavu (OIDC/OAuth2), MFA i upravljanje sesijama."
+        },
+        "authz": {
+          "title": "Autorizacija na serveru",
+          "text": "RBAC se trenutno provodi samo u korisničkom sučelju. Svaki API zahtjev mora provjeriti ulogu i vlasništvo na serveru."
+        },
+        "tenant": {
+          "title": "Izolacija klijenata (tenant) u bazi",
+          "text": "Razdvajanje ureda je simulirano filtriranjem u aplikaciji. Potrebna je izolacija na nivou baze (tenant ključ, row-level security)."
+        },
+        "encryption": {
+          "title": "Šifriranje podataka",
+          "text": "TLS u prijenosu i šifriranje u mirovanju, uz upravljanje ključevima. Podaci demo verzije se čuvaju nešifrirani u pregledniku."
+        },
+        "backup": {
+          "title": "Backup i oporavak",
+          "text": "Redovne sigurnosne kopije, testiran oporavak (RPO/RTO) i plan za slučaj katastrofe."
+        },
+        "pentest": {
+          "title": "Sigurnosno testiranje",
+          "text": "Penetracijski testovi, provjera zavisnosti i pregled koda prije puštanja u rad."
+        },
+        "gdpr": {
+          "title": "GDPR i zaštita ličnih podataka",
+          "text": "Usklađenost s GDPR-om i Zakonom o zaštiti ličnih podataka BiH: pravna osnova, ugovori o obradi, rokovi čuvanja, brisanje i izvoz podataka."
+        },
+        "tax": {
+          "title": "Računovodstvena i poreska validacija",
+          "text": "Kontni plan, PDV i obračun plata su demo kalkulacije. Moraju ih validirati ovlašteni stručnjaci i važeći propisi FBiH/RS/BD."
+        },
+        "integrations": {
+          "title": "Stvarne integracije",
+          "text": "Povezivanja s bankama, Pantheon-om, Gmail-om i javnim registrima su simulirana. Potrebni su stvarni API-ji, OAuth i sigurno čuvanje tajni."
+        },
+        "monitoring": {
+          "title": "Nadzor i upozorenja",
+          "text": "Centralni logovi, metrike, uptime nadzor i upozorenja za incidente, te definisan proces odgovora."
+        }
+      }
+    },
+    "demo": {
+      "notice": "Svi podaci su izmišljeni i čuvaju se samo u vašem pregledniku (localStorage).",
+      "state": "Stanje demo podataka",
+      "seededAt": "Podaci generisani",
+      "clients": "Klijenti",
+      "invoices": "Fakture",
+      "documents": "Dokumenti",
+      "entries": "Nalozi za knjiženje",
+      "actions": "Akcije",
+      "export": "Izvezi stanje kao JSON",
+      "exported": "Demo stanje je izvezeno.",
+      "reset": "Resetuj demo podatke"
+    }
   },
   "shell": {
     "mainNav": "Glavna navigacija",
@@ -424,5 +2368,235 @@
     "documentApproved": "Dokument odobren i proknjižen kao nacrt",
     "commented": "Dodan komentar",
     "assigned": "Dodijeljeno: {name}"
+  },
+  "tasks": {
+    "title": "Zadaci i tokovi rada",
+    "subtitle": "Kanban, tabela i kalendar zadataka sa automatizacijom ponavljajućih poslova.",
+    "new": "Novi zadatak",
+    "newHint": "Kreirajte zadatak za sebe ili kolegu.",
+    "search": "Pretraga zadataka ili klijenata…",
+    "allPriorities": "Svi prioriteti",
+    "allSources": "Svi izvori",
+    "noClient": "Bez klijenta (interni zadatak)",
+    "resultCount": "{n} zadataka odgovara filterima",
+    "empty": "Nema zadataka",
+    "emptyColumn": "Nema zadataka",
+    "moveTo": "Premjesti u",
+    "checklist": "Kontrolna lista",
+    "checklistItem": "Stavka kontrolne liste",
+    "addItem": "Dodaj stavku",
+    "attachments": "Prilozi",
+    "noAttachments": "Nema priloga.",
+    "attachExisting": "Priloži postojeći dokument…",
+    "uploadNew": "Učitaj novi",
+    "comments": "Komentari",
+    "commentPlaceholder": "Napišite komentar…",
+    "history": "Historija aktivnosti",
+    "view": {
+      "kanban": "Kanban",
+      "table": "Tabela",
+      "calendar": "Kalendar"
+    },
+    "scope": {
+      "label": "Opseg zadataka",
+      "my": "Moji zadaci",
+      "team": "Zadaci tima"
+    },
+    "col": {
+      "title": "Zadatak"
+    },
+    "source": {
+      "label": "Izvor",
+      "manual": "Ručno",
+      "automation": "Automatizacija",
+      "request": "Zahtjev klijentu",
+      "deadline": "Rok"
+    },
+    "detail": {
+      "request": "Zahtjev za dokument"
+    },
+    "toast": {
+      "statusSet": "Status zadatka: {status}",
+      "created": "Zadatak je kreiran.",
+      "commented": "Komentar je dodan.",
+      "uploaded": "Dokument {name} je učitan i priložen."
+    },
+    "automation": {
+      "link": "Automatizacija",
+      "title": "Automatizacija zadataka",
+      "subtitle": "Pravila „kada se desi X, uradi Y” koja štede ručni rad.",
+      "rules": "Pravila automatizacije",
+      "none": "Nema definisanih pravila",
+      "enable": "Uključi pravilo",
+      "runs": "izvršenja",
+      "noPermission": "Samo vlasnik ureda i viši računovođa mogu mijenjati pravila.",
+      "builder": "Vizuelni kreator pravila",
+      "ruleName": "Naziv pravila",
+      "triggerBlock": "Okidač",
+      "conditionBlock": "Uslov",
+      "actionBlock": "Radnja",
+      "fieldLabel": "Polje",
+      "opLabel": "Operator",
+      "valueLabel": "Vrijednost",
+      "addCondition": "Dodaj uslov",
+      "addAction": "Dodaj radnju",
+      "saveRule": "Sačuvaj pravilo",
+      "needAction": "Pravilo mora imati barem jednu radnju.",
+      "trigger": {
+        "document_uploaded": "Dokument je učitan",
+        "invoice_overdue": "Faktura je dospjela",
+        "deadline_approaching": "Približava se rok",
+        "grant_matched": "Pronađen odgovarajući poticaj"
+      },
+      "field": {
+        "category": "Kategorija dokumenta",
+        "source": "Izvor dokumenta",
+        "daysOverdue": "Dana kašnjenja",
+        "amount": "Iznos",
+        "daysLeft": "Preostalo dana",
+        "score": "Podudaranje (%)",
+        "match": "Podudaranje (%)"
+      },
+      "action": {
+        "create_task": "Kreiraj zadatak",
+        "notify": "Obavijesti odgovornu osobu",
+        "categorize": "Kategoriši dokument",
+        "email_client": "Pošalji e-mail klijentu"
+      },
+      "demoTitle": "Demo: tok dokumenta kroz automatizaciju",
+      "demoNotice": "Koraci 1–4 se zaista izvršavaju nad demo podacima (učitava se dokument racun-demo-N.pdf i kreira zadatak). Koraci 5–6 (pregled i završetak) su simulirani radi demonstracije.",
+      "runDemo": "Pokreni demo",
+      "step": {
+        "upload": "Klijent učitava dokument",
+        "categorize": "Automatski kategorisan",
+        "task": "Kreiran zadatak",
+        "notify": "Računovođa obaviješten",
+        "review": "Dokument pregledan",
+        "complete": "Zadatak završen"
+      },
+      "resultTask": "Dokument {doc} je obrađen i kreiran je zadatak.",
+      "resultNoTask": "Dokument {doc} je učitan, ali zadatak nije kreiran jer je pravilo „Nova ulazna faktura” isključeno.",
+      "openTask": "Otvori zadatak",
+      "toast": {
+        "enabled": "Pravilo je uključeno.",
+        "disabled": "Pravilo je isključeno.",
+        "saved": "Pravilo je sačuvano."
+      }
+    }
+  },
+  "tax": {
+    "vat": {
+      "title": "PDV prijava",
+      "subtitle": "Obračun obaveze za PDV po klijentu i mjesecu s kontrolom usklađenosti sa glavnom knjigom.",
+      "legalNotice": "Demo kalkulacija – ovo nije zakonski validirana poreska prijava. Brojevi polja su ilustrativni, a elektronsko podnošenje prema UIO nije povezano.",
+      "period": "PDV period (mjesec)",
+      "dueDate": "Rok za podnošenje",
+      "invoices": "faktura",
+      "outputVat": "Izlazni PDV",
+      "inputVat": "Ulazni PDV",
+      "payable": "PDV za uplatu",
+      "refundable": "PDV za povrat",
+      "ledgerCheck": "Kontrola s knjigom",
+      "matches": "Usklađeno",
+      "differs": "Odstupanje",
+      "validation": "Provjera prije podnošenja",
+      "noWarnings": "Nema upozorenja – prijava je spremna za pripremu.",
+      "blocking": "Blokira",
+      "advisory": "Upozorenje",
+      "blockedHint": "Riješite blokirajuća upozorenja prije podnošenja.",
+      "warn": {
+        "notInVat": "Klijent nije u sistemu PDV-a (nema PDV broj) – prijava se ne podnosi.",
+        "missingJib": "{n} ulaznih faktura ima dobavljača bez ispravnog JIB-a.",
+        "lateBooked": "{n} faktura je datirano u ovom periodu, a proknjiženo kasnije.",
+        "unbooked": "{n} faktura u periodu nema knjigovodstveni nalog.",
+        "draftEntries": "{n} naloga u periodu je u nacrtu (nije proknjiženo).",
+        "ledgerMismatch": "Iznosi PDV-a iz faktura ne odgovaraju prometu na kontima 4700/2700."
+      },
+      "tab": {
+        "output": "Izlazne fakture",
+        "input": "Ulazne fakture",
+        "form": "Nacrt prijave"
+      },
+      "invoiceNo": "Broj fakture",
+      "partner": "Partner",
+      "base": "Osnovica",
+      "rates": "PDV po stopama",
+      "vat": "PDV",
+      "booking": "Knjiženje",
+      "noJib": "Bez JIB-a",
+      "noInvoices": "Nema faktura u odabranom periodu.",
+      "bk": {
+        "ok": "Proknjiženo",
+        "late": "Knjiženo kasnije",
+        "draft": "Nacrt naloga",
+        "missing": "Nije knjiženo"
+      },
+      "markPrepared": "Označi kao pripremljeno",
+      "markSubmitted": "Označi kao predano",
+      "reopen": "Vrati u pripremu",
+      "confirmSubmitTitle": "Predati PDV prijavu?",
+      "confirmSubmit": "PDV prijava za period {period} bit će označena kao predana. Elektronsko podnošenje prema UIO nije povezano u demo verziji.",
+      "exportXml": "Izvoz XML (demo)",
+      "formTitle": "Porezna uprava – nacrt obrasca",
+      "formName": "PDV prijava (demo)",
+      "taxpayer": "Obveznik",
+      "vatNo": "PDV broj",
+      "field": "Polje",
+      "formFoot": "Ilustrativni obrazac. Za stvarno podnošenje koristite službeni obrazac i sistem UIO.",
+      "form": {
+        "f11": "Ukupna vrijednost isporuka (osnovica)",
+        "f12": "Isporuke oporezovane po stopi 17%",
+        "f13": "Ostale isporuke (oslobođene / 0%)",
+        "f21": "Izlazni PDV (ukupno)",
+        "f31": "Ukupna vrijednost nabavki (osnovica)",
+        "f41": "Ulazni PDV (ukupno)",
+        "f51": "PDV za uplatu (21 − 41)",
+        "f52": "PDV za povrat (41 − 21)"
+      },
+      "toast": {
+        "prepared": "PDV prijava je označena kao pripremljena.",
+        "submitted": "PDV prijava je označena kao predana.",
+        "notConnected": "Simulirano: e-podnošenje prema UIO nije povezano.",
+        "reopened": "PDV prijava je vraćena u pripremu.",
+        "exported": "Izvoz je preuzet.",
+        "xmlDemo": "Demo XML nije važeći UIO format i ne može se podnijeti."
+      }
+    },
+    "calendar": {
+      "title": "Poreski kalendar",
+      "subtitle": "Svi poreski rokovi klijenata na jednom mjestu – s upozorenjima o prekoračenju.",
+      "list": "Lista",
+      "month": "Mjesec",
+      "search": "Klijent, period, obaveza…",
+      "selected": "Odabrano: {n}",
+      "bulkSubmit": "Označi kao predano",
+      "bulkTitle": "Označiti kao predano?",
+      "bulkConfirm": "{n} rokova bit će označeno kao predano.",
+      "dayList": "Rokovi na odabrani dan",
+      "toast": {
+        "status": "Status roka je promijenjen.",
+        "assigned": "Odgovorna osoba je promijenjena.",
+        "bulk": "Označeno kao predano: {n}."
+      }
+    },
+    "reports": {
+      "title": "Poreski izvještaji",
+      "subtitle": "PDV, porezi i doprinosi na plate te procjena poreza na dobit po klijentu.",
+      "year": "Godina",
+      "vatYear": "Saldo PDV-a za godinu",
+      "vatYearHint": "pozitivno = za uplatu",
+      "payrollTaxes": "Porezi i doprinosi na plate",
+      "profit": "Dobit prije oporezivanja",
+      "revenue": "Prihodi",
+      "expenses": "Rashodi",
+      "cit": "Procjena poreza na dobit",
+      "citHint": "stopa {rate}% (demo)",
+      "vatMonthly": "PDV po mjesecima",
+      "mip": "MIP-1023 – porezi i doprinosi iz obračuna plata",
+      "toPay": "Ukupno za uplatu",
+      "noPayroll": "Nema obračuna plata za odabranog klijenta u ovoj godini.",
+      "citTitle": "Porez na dobit – procjena",
+      "citNote": "Procjena = dobit iz glavne knjige × 10%. Ne uzima u obzir poreski neprihvatljive rashode ni prenesene gubitke."
+    }
   }
 }

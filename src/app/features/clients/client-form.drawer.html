@@ -1,0 +1,124 @@
+<app-drawer
+  [(open)]="open"
+  [title]="(isEdit() ? 'clients.form.editTitle' : 'clients.form.addTitle') | t"
+  [subtitle]="'clients.form.subtitle' | t"
+  [width]="680"
+>
+  <form [formGroup]="form" (ngSubmit)="submit()" id="client-form" novalidate class="grid grid-cols-2 gap-x-4 gap-y-4">
+    <div class="col-span-2 sm:col-span-1">
+      <label class="label" for="cf-name">{{ 'clients.form.name' | t }} *</label>
+      <input id="cf-name" class="input" formControlName="name" [class.invalid]="invalid('name')" />
+      @if (invalid('name')) { <div class="field-error">{{ 'common.required' | t }}</div> }
+    </div>
+    <div class="col-span-2 sm:col-span-1">
+      <label class="label" for="cf-lf">{{ 'clients.form.legalForm' | t }}</label>
+      <select id="cf-lf" class="select" formControlName="legalForm">
+        @for (l of legalForms; track l) { <option [value]="l">{{ 'enums.legalForm.' + l | t }}</option> }
+      </select>
+    </div>
+    <div class="col-span-2 sm:col-span-1">
+      <label class="label" for="cf-jib">{{ 'clients.form.jib' | t }} *</label>
+      <input id="cf-jib" class="input tabular" formControlName="jib" inputmode="numeric" maxlength="13" [class.invalid]="invalid('jib')" />
+      @if (invalid('jib')) { <div class="field-error">{{ 'common.invalidJib' | t }}</div> }
+    </div>
+    <div class="col-span-2 sm:col-span-1">
+      <label class="label" for="cf-pdv">{{ 'clients.form.vat' | t }}</label>
+      <input id="cf-pdv" class="input tabular" formControlName="vatNumber" inputmode="numeric" maxlength="12" [class.invalid]="invalid('vatNumber')" />
+      @if (invalid('vatNumber')) { <div class="field-error">{{ 'clients.form.invalidVat' | t }}</div> }
+    </div>
+    <div>
+      <label class="label" for="cf-ind">{{ 'clients.form.industry' | t }}</label>
+      <select id="cf-ind" class="select" formControlName="industry">
+        @for (i of industries; track i) { <option [value]="i">{{ 'enums.industry.' + i | t }}</option> }
+      </select>
+    </div>
+    <div>
+      <label class="label" for="cf-size">{{ 'clients.form.size' | t }}</label>
+      <select id="cf-size" class="select" formControlName="size">
+        @for (s of sizes; track s) { <option [value]="s">{{ 'enums.size.' + s | t }}</option> }
+      </select>
+    </div>
+    <div>
+      <label class="label" for="cf-city">{{ 'clients.form.city' | t }} *</label>
+      <input id="cf-city" class="input" formControlName="city" [class.invalid]="invalid('city')" />
+      @if (invalid('city')) { <div class="field-error">{{ 'common.required' | t }}</div> }
+    </div>
+    <div>
+      <label class="label" for="cf-mun">{{ 'clients.form.municipality' | t }}</label>
+      <input id="cf-mun" class="input" formControlName="municipality" />
+    </div>
+    <div>
+      <label class="label" for="cf-canton">{{ 'clients.form.canton' | t }}</label>
+      <input id="cf-canton" class="input" formControlName="canton" />
+    </div>
+    <div>
+      <label class="label" for="cf-addr">{{ 'clients.form.address' | t }}</label>
+      <input id="cf-addr" class="input" formControlName="address" />
+    </div>
+    <div>
+      <label class="label" for="cf-contact">{{ 'clients.form.contactPerson' | t }} *</label>
+      <input id="cf-contact" class="input" formControlName="contactPerson" [class.invalid]="invalid('contactPerson')" />
+      @if (invalid('contactPerson')) { <div class="field-error">{{ 'common.required' | t }}</div> }
+    </div>
+    <div>
+      <label class="label" for="cf-phone">{{ 'common.phone' | t }}</label>
+      <input id="cf-phone" class="input" formControlName="phone" type="tel" />
+    </div>
+    <div class="col-span-2 sm:col-span-1">
+      <label class="label" for="cf-email">{{ 'common.email' | t }}</label>
+      <input id="cf-email" class="input" formControlName="email" type="email" [class.invalid]="invalid('email')" />
+      @if (invalid('email')) { <div class="field-error">{{ 'common.invalidEmail' | t }}</div> }
+    </div>
+    <div class="col-span-2 sm:col-span-1">
+      <label class="label" for="cf-fee">{{ 'clients.form.fee' | t }} (KM) *</label>
+      <input id="cf-fee" class="input tabular" formControlName="monthlyFee" inputmode="decimal" [class.invalid]="invalid('monthlyFee')" />
+      @if (invalid('monthlyFee')) { <div class="field-error">{{ 'common.invalidAmount' | t }}</div> }
+    </div>
+    <div class="col-span-2">
+      <label class="label" for="cf-acc">{{ 'clients.form.accountant' | t }} *</label>
+      <select id="cf-acc" class="select" formControlName="accountantId" [class.invalid]="invalid('accountantId')">
+        @for (e of accountants(); track e.id) { <option [value]="e.id">{{ e.name }} – {{ e.title }}</option> }
+      </select>
+    </div>
+    <fieldset class="col-span-2" formGroupName="svc">
+      <legend class="label">{{ 'clients.form.services' | t }}</legend>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        @for (s of services; track s) {
+          <label class="flex items-center gap-2 text-[13px] rounded-lg border border-line px-3 py-2 cursor-pointer hover:bg-surface-2">
+            <input type="checkbox" [formControlName]="s" class="accent-[var(--accent)]" />
+            {{ 'enums.service.' + s | t }}
+          </label>
+        }
+      </div>
+    </fieldset>
+    <div>
+      <label class="label" for="cf-emp">{{ 'clients.form.employeesCount' | t }}</label>
+      <input id="cf-emp" class="input" type="number" min="0" formControlName="employeesCount" />
+    </div>
+    <div>
+      <label class="label" for="cf-year">{{ 'clients.form.foundedYear' | t }}</label>
+      <input id="cf-year" class="input" type="number" formControlName="foundedYear" />
+    </div>
+    <div>
+      <label class="label" for="cf-gender">{{ 'clients.form.ownerGender' | t }}</label>
+      <select id="cf-gender" class="select" formControlName="ownerGender">
+        <option value="f">{{ 'clients.form.female' | t }}</option>
+        <option value="m">{{ 'clients.form.male' | t }}</option>
+      </select>
+    </div>
+    <div>
+      <label class="label" for="cf-age">{{ 'clients.form.ownerAge' | t }}</label>
+      <input id="cf-age" class="input" type="number" min="18" formControlName="ownerAge" />
+    </div>
+    <div class="col-span-2">
+      <label class="label" for="cf-notes">{{ 'common.notes' | t }}</label>
+      <textarea id="cf-notes" class="textarea" formControlName="notes"></textarea>
+    </div>
+  </form>
+  <div footer class="contents">
+    <button type="button" class="btn btn-secondary" (click)="open.set(false)">{{ 'common.cancel' | t }}</button>
+    <button type="submit" form="client-form" class="btn btn-primary">
+      {{ (isEdit() ? 'common.save' : 'clients.form.create') | t }}
+    </button>
+  </div>
+</app-drawer>

@@ -1,0 +1,244 @@
+{
+  "subtitle": "Profil, ured, korisnici, porezna pravila, pretplata i spremnost za produkciju.",
+  "tabs": {
+    "profile": "Profil",
+    "office": "Ured",
+    "users": "Korisnici i uloge",
+    "tax-rules": "Porezna pravila",
+    "subscription": "Pretplata",
+    "audit": "Revizijski dnevnik",
+    "security": "Sigurnost i produkcija",
+    "demo-data": "Demo podaci"
+  },
+  "profile": {
+    "account": "Moj račun",
+    "office": "Ured",
+    "sessionHint": "Prijava je simulirana: korisnika mijenjate putem demo birača uloga u zaglavlju.",
+    "appearance": "Izgled i jezik",
+    "language": "Jezik aplikacije",
+    "theme": "Tema",
+    "theme_light": "Svijetla",
+    "theme_dark": "Tamna",
+    "theme_system": "Sistemska",
+    "notifications": "Obavijesti",
+    "notifSaved": "Postavke obavijesti su sačuvane.",
+    "notif": {
+      "deadlines": "Poreski rokovi",
+      "deadlinesHint": "Podsjetnici na rokove PDV prijava, MIP-1023 i godišnjih izvještaja.",
+      "documents": "Novi dokumenti",
+      "documentsHint": "Obavijest kada klijent učita dokument ili OCR završi obradu.",
+      "tasks": "Zadaci",
+      "tasksHint": "Dodjela zadataka i promjene statusa.",
+      "grants": "Novi poticaji",
+      "grantsHint": "Upozorenje kada se pojavi poziv koji odgovara vašim klijentima.",
+      "digest": "Sedmični pregled e-mailom",
+      "digestHint": "Sažetak aktivnosti svakog ponedjeljka (simulirano)."
+    }
+  },
+  "office": {
+    "readOnly": "Podatke ureda mogu mijenjati samo vlasnik ureda i administrator. Prikaz je samo za čitanje.",
+    "details": "Podaci o uredu",
+    "name": "Naziv ureda",
+    "address": "Adresa",
+    "city": "Grad",
+    "branding": "Brend",
+    "uploadLogo": "Učitaj logo",
+    "logoSimulated": "Učitavanje loga je simulirano u demo verziji.",
+    "brandColor": "Boja brenda",
+    "brandHint": "Boja se koristi u klijentskom portalu vašeg ureda."
+  },
+  "users": {
+    "title": "Zaposleni ureda",
+    "role": "Uloga",
+    "invite": "Pozovi korisnika",
+    "inviteHint": "Novi član tima dobiva pristup uredu s odabranom ulogom.",
+    "inviteSimulated": "Simulirano: pozivni e-mail se ne šalje, korisnik se samo dodaje u listu zaposlenih.",
+    "sendInvite": "Pošalji poziv",
+    "invited": "Pozivnica za {email} je simulirana (e-mail nije poslan).",
+    "limitReached": "Dostignut je limit zaposlenih za vaš paket. Nadogradite pretplatu.",
+    "roleChanged": "{name}: nova uloga – {role}.",
+    "deactivate": "Deaktiviraj",
+    "deactivateTitle": "Deaktivirati korisnika?",
+    "deactivateMessage": "{name} će biti uklonjen iz liste zaposlenih ureda.",
+    "deactivated": "{name} je deaktiviran.",
+    "cannotSelf": "Ne možete deaktivirati vlastiti račun.",
+    "inUse": "{name} još ima otvorene zadatke ili klijente. Prvo ih prebacite na drugog računovođu.",
+    "matrixTitle": "Matrica ovlaštenja",
+    "matrixSubtitle": "Pregled simuliranog RBAC modela po ulogama (samo za čitanje).",
+    "rbacNotice": "RBAC je u demo verziji simuliran u pregledniku. U produkciji se ista pravila moraju provoditi na serveru za svaki zahtjev.",
+    "matrixSection": "Modul / pristup",
+    "matrixActions": "Radnje",
+    "portalSection": "Klijentski portal",
+    "action": {
+      "client": {
+        "edit": "Uređivanje klijenata",
+        "archive": "Arhiviranje klijenata"
+      },
+      "journal": {
+        "post": "Knjiženje naloga",
+        "reverse": "Storniranje naloga"
+      },
+      "invoice": {
+        "issue": "Izdavanje faktura"
+      },
+      "payroll": {
+        "approve": "Odobravanje plata"
+      },
+      "document": {
+        "approve": "Odobravanje dokumenata"
+      },
+      "integration": {
+        "manage": "Upravljanje integracijama"
+      },
+      "subscription": {
+        "manage": "Upravljanje pretplatom"
+      },
+      "automation": {
+        "manage": "Upravljanje automatizacijama"
+      },
+      "settings": {
+        "manage": "Upravljanje postavkama"
+      }
+    }
+  },
+  "tax": {
+    "notice": "Demo konfiguracija: stope služe samo za prikaz rada s datiranim pravilima i nisu zakonski validirane.",
+    "title": "Porezne stope i pravila",
+    "add": "Dodaj pravilo",
+    "edit": "Uredi pravilo",
+    "code": "Šifra",
+    "rate": "Stopa",
+    "validFrom": "Važi od",
+    "validTo": "Važi do",
+    "openEnded": "Bez roka",
+    "nameBs": "Naziv (bosanski)",
+    "nameEn": "Naziv (engleski)",
+    "rateInvalid": "Stopa mora biti između 0 i 100.",
+    "error_range": "Datum „važi do“ ne može biti prije datuma „važi od“.",
+    "error_overlap": "Period važenja se preklapa s drugim pravilom iste šifre."
+  },
+  "sub": {
+    "demoNotice": "Demo pretpostavke o cijenama – plaćanje se ne obrađuje i nikakvi podaci o kartici se ne traže.",
+    "current": "Trenutni paket",
+    "trialEnds": "Probni period ističe",
+    "meter": {
+      "clients": "Klijenti",
+      "employees": "Zaposleni",
+      "storage": "Prostor za pohranu",
+      "ai": "AI/OCR krediti"
+    },
+    "plans": "Paketi i cijene",
+    "currentBadge": "Aktivan",
+    "perMonth": "/ mj.",
+    "perYear": "/ god.",
+    "custom": "Prema dogovoru",
+    "select": "Odaberi paket",
+    "contactSales": "Kontaktirajte prodaju",
+    "salesToast": "Enterprise ponuda se dogovara individualno. Kontakt prodaje je simuliran.",
+    "ownerOnly": "Pretplatom upravlja samo vlasnik ureda.",
+    "upgradeTitle": "Promjena paketa",
+    "upgradeSub": "Simulirani tok nadogradnje",
+    "choosePlan": "Odaberite paket",
+    "period": "Period naplate",
+    "monthly": "Mjesečno",
+    "yearly": "Godišnje (−{pct}%)",
+    "total": "Ukupno za naplatu",
+    "blocked": "Odabrani paket ne podržava trenutnu potrošnju ({what}). Smanjite potrošnju ili odaberite veći paket.",
+    "noPayment": "Demo: nikakvo plaćanje nije obrađeno. Potvrda samo mijenja paket u demo podacima.",
+    "confirm": "Potvrdi promjenu",
+    "changed": "Paket je promijenjen na {plan}. Pretplata je aktivna (simulirano)."
+  },
+  "plan": {
+    "feature": {
+      "bookkeeping": "Knjigovodstvo i glavna knjiga",
+      "documents": "Upravljanje dokumentima",
+      "portalBasic": "Osnovni klijentski portal",
+      "portal": "Klijentski portal s vašim brendom",
+      "ocr": "OCR i AI obrada dokumenata",
+      "tasks": "Zadaci i tokovi rada",
+      "grants": "MojPoticaj – pretraga poticaja",
+      "reports": "Izvještaji i analitika",
+      "supportEmail": "Podrška e-mailom",
+      "everythingPro": "Sve iz paketa Professional",
+      "integrations": "Integracije s vanjskim sistemima",
+      "automation": "Napredna automatizacija",
+      "multiOffice": "Više ureda / podružnica",
+      "supportPriority": "Prioritetna podrška",
+      "everythingBusiness": "Sve iz paketa Business",
+      "sso": "Jedinstvena prijava (SSO)",
+      "sla": "Ugovoreni SLA",
+      "customIntegrations": "Prilagođene integracije",
+      "dedicatedManager": "Posvećeni voditelj računa"
+    }
+  },
+  "audit": {
+    "notice": "Koncept revizijskog traga: u produkciji se svaka izmjena zapisuje na serveru, nepromjenjivo i s IP adresom korisnika. Ovdje se prikazuju radnje izvršene u ovoj demo sesiji.",
+    "title": "Revizijski dnevnik",
+    "time": "Vrijeme",
+    "user": "Korisnik",
+    "action": "Radnja",
+    "target": "Objekt",
+    "empty": "Još nema zabilježenih radnji",
+    "emptyHint": "Odobrite dokument, promijenite ulogu ili postavke i radnja će se pojaviti ovdje."
+  },
+  "security": {
+    "intro": "Ovo je demo. Lista ispod jasno pokazuje šta je simulirano, a šta je obavezno prije puštanja u produkciju.",
+    "status_demo": "Demo: simulirano",
+    "status_required": "Obavezno za produkciju",
+    "item": {
+      "auth": {
+        "title": "Autentifikacija (OIDC)",
+        "text": "Prijava je birač uloga u pregledniku. Produkcija zahtijeva stvarnu prijavu (OIDC/OAuth2), MFA i upravljanje sesijama."
+      },
+      "authz": {
+        "title": "Autorizacija na serveru",
+        "text": "RBAC se trenutno provodi samo u korisničkom sučelju. Svaki API zahtjev mora provjeriti ulogu i vlasništvo na serveru."
+      },
+      "tenant": {
+        "title": "Izolacija klijenata (tenant) u bazi",
+        "text": "Razdvajanje ureda je simulirano filtriranjem u aplikaciji. Potrebna je izolacija na nivou baze (tenant ključ, row-level security)."
+      },
+      "encryption": {
+        "title": "Šifriranje podataka",
+        "text": "TLS u prijenosu i šifriranje u mirovanju, uz upravljanje ključevima. Podaci demo verzije se čuvaju nešifrirani u pregledniku."
+      },
+      "backup": {
+        "title": "Backup i oporavak",
+        "text": "Redovne sigurnosne kopije, testiran oporavak (RPO/RTO) i plan za slučaj katastrofe."
+      },
+      "pentest": {
+        "title": "Sigurnosno testiranje",
+        "text": "Penetracijski testovi, provjera zavisnosti i pregled koda prije puštanja u rad."
+      },
+      "gdpr": {
+        "title": "GDPR i zaštita ličnih podataka",
+        "text": "Usklađenost s GDPR-om i Zakonom o zaštiti ličnih podataka BiH: pravna osnova, ugovori o obradi, rokovi čuvanja, brisanje i izvoz podataka."
+      },
+      "tax": {
+        "title": "Računovodstvena i poreska validacija",
+        "text": "Kontni plan, PDV i obračun plata su demo kalkulacije. Moraju ih validirati ovlašteni stručnjaci i važeći propisi FBiH/RS/BD."
+      },
+      "integrations": {
+        "title": "Stvarne integracije",
+        "text": "Povezivanja s bankama, Pantheon-om, Gmail-om i javnim registrima su simulirana. Potrebni su stvarni API-ji, OAuth i sigurno čuvanje tajni."
+      },
+      "monitoring": {
+        "title": "Nadzor i upozorenja",
+        "text": "Centralni logovi, metrike, uptime nadzor i upozorenja za incidente, te definisan proces odgovora."
+      }
+    }
+  },
+  "demo": {
+    "notice": "Svi podaci su izmišljeni i čuvaju se samo u vašem pregledniku (localStorage).",
+    "state": "Stanje demo podataka",
+    "seededAt": "Podaci generisani",
+    "clients": "Klijenti",
+    "invoices": "Fakture",
+    "documents": "Dokumenti",
+    "entries": "Nalozi za knjiženje",
+    "actions": "Akcije",
+    "export": "Izvezi stanje kao JSON",
+    "exported": "Demo stanje je izvezeno.",
+    "reset": "Resetuj demo podatke"
+  }
+}

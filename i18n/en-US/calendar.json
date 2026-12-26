@@ -1,0 +1,15 @@
+{
+  "title": "Calendar",
+  "subtitle": "Tax deadlines, tasks, grant deadlines and payroll dates in one place.",
+  "newEvent": "New event",
+  "newEventHint": "Creates a personal reminder as a task.",
+  "fieldTitle": "Reminder title",
+  "reminderDesc": "Personal reminder created from the calendar.",
+  "created": "Reminder created as a task.",
+  "more": "+{n} more",
+  "openItem": "Open",
+  "emptyAgenda": "No events this month for the selected filters.",
+  "payrollEvent": "Payroll {period}",
+  "view": { "month": "Month", "week": "Week", "agenda": "Agenda" },
+  "type": { "tax": "Tax deadlines", "task": "Tasks", "grant": "Grants", "payroll": "Payroll" }
+}

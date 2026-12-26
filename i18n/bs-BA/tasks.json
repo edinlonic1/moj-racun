@@ -1,0 +1,115 @@
+{
+  "title": "Zadaci i tokovi rada",
+  "subtitle": "Kanban, tabela i kalendar zadataka sa automatizacijom ponavljajućih poslova.",
+  "new": "Novi zadatak",
+  "newHint": "Kreirajte zadatak za sebe ili kolegu.",
+  "search": "Pretraga zadataka ili klijenata…",
+  "allPriorities": "Svi prioriteti",
+  "allSources": "Svi izvori",
+  "noClient": "Bez klijenta (interni zadatak)",
+  "resultCount": "{n} zadataka odgovara filterima",
+  "empty": "Nema zadataka",
+  "emptyColumn": "Nema zadataka",
+  "moveTo": "Premjesti u",
+  "checklist": "Kontrolna lista",
+  "checklistItem": "Stavka kontrolne liste",
+  "addItem": "Dodaj stavku",
+  "attachments": "Prilozi",
+  "noAttachments": "Nema priloga.",
+  "attachExisting": "Priloži postojeći dokument…",
+  "uploadNew": "Učitaj novi",
+  "comments": "Komentari",
+  "commentPlaceholder": "Napišite komentar…",
+  "history": "Historija aktivnosti",
+  "view": {
+    "kanban": "Kanban",
+    "table": "Tabela",
+    "calendar": "Kalendar"
+  },
+  "scope": {
+    "label": "Opseg zadataka",
+    "my": "Moji zadaci",
+    "team": "Zadaci tima"
+  },
+  "col": {
+    "title": "Zadatak"
+  },
+  "source": {
+    "label": "Izvor",
+    "manual": "Ručno",
+    "automation": "Automatizacija",
+    "request": "Zahtjev klijentu",
+    "deadline": "Rok"
+  },
+  "detail": {
+    "request": "Zahtjev za dokument"
+  },
+  "toast": {
+    "statusSet": "Status zadatka: {status}",
+    "created": "Zadatak je kreiran.",
+    "commented": "Komentar je dodan.",
+    "uploaded": "Dokument {name} je učitan i priložen."
+  },
+  "automation": {
+    "link": "Automatizacija",
+    "title": "Automatizacija zadataka",
+    "subtitle": "Pravila „kada se desi X, uradi Y” koja štede ručni rad.",
+    "rules": "Pravila automatizacije",
+    "none": "Nema definisanih pravila",
+    "enable": "Uključi pravilo",
+    "runs": "izvršenja",
+    "noPermission": "Samo vlasnik ureda i viši računovođa mogu mijenjati pravila.",
+    "builder": "Vizuelni kreator pravila",
+    "ruleName": "Naziv pravila",
+    "triggerBlock": "Okidač",
+    "conditionBlock": "Uslov",
+    "actionBlock": "Radnja",
+    "fieldLabel": "Polje",
+    "opLabel": "Operator",
+    "valueLabel": "Vrijednost",
+    "addCondition": "Dodaj uslov",
+    "addAction": "Dodaj radnju",
+    "saveRule": "Sačuvaj pravilo",
+    "needAction": "Pravilo mora imati barem jednu radnju.",
+    "trigger": {
+      "document_uploaded": "Dokument je učitan",
+      "invoice_overdue": "Faktura je dospjela",
+      "deadline_approaching": "Približava se rok",
+      "grant_matched": "Pronađen odgovarajući poticaj"
+    },
+    "field": {
+      "category": "Kategorija dokumenta",
+      "source": "Izvor dokumenta",
+      "daysOverdue": "Dana kašnjenja",
+      "amount": "Iznos",
+      "daysLeft": "Preostalo dana",
+      "score": "Podudaranje (%)",
+      "match": "Podudaranje (%)"
+    },
+    "action": {
+      "create_task": "Kreiraj zadatak",
+      "notify": "Obavijesti odgovornu osobu",
+      "categorize": "Kategoriši dokument",
+      "email_client": "Pošalji e-mail klijentu"
+    },
+    "demoTitle": "Demo: tok dokumenta kroz automatizaciju",
+    "demoNotice": "Koraci 1–4 se zaista izvršavaju nad demo podacima (učitava se dokument racun-demo-N.pdf i kreira zadatak). Koraci 5–6 (pregled i završetak) su simulirani radi demonstracije.",
+    "runDemo": "Pokreni demo",
+    "step": {
+      "upload": "Klijent učitava dokument",
+      "categorize": "Automatski kategorisan",
+      "task": "Kreiran zadatak",
+      "notify": "Računovođa obaviješten",
+      "review": "Dokument pregledan",
+      "complete": "Zadatak završen"
+    },
+    "resultTask": "Dokument {doc} je obrađen i kreiran je zadatak.",
+    "resultNoTask": "Dokument {doc} je učitan, ali zadatak nije kreiran jer je pravilo „Nova ulazna faktura” isključeno.",
+    "openTask": "Otvori zadatak",
+    "toast": {
+      "enabled": "Pravilo je uključeno.",
+      "disabled": "Pravilo je isključeno.",
+      "saved": "Pravilo je sačuvano."
+    }
+  }
+}

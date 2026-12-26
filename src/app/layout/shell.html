@@ -117,7 +117,7 @@
 
       <button
         type="button"
-        class="flex items-center gap-2 h-9 w-full max-w-md px-3 rounded-lg border border-line bg-surface-2 text-[13px] text-subtle hover:border-line-strong cursor-pointer"
+        class="flex items-center gap-2 h-9 min-w-0 flex-1 sm:flex-none sm:w-full max-w-md px-3 rounded-lg border border-line bg-surface-2 text-[13px] text-subtle hover:border-line-strong cursor-pointer"
         (click)="layout.searchOpen.set(true)"
       >
         <app-icon name="search" [size]="15" />
@@ -125,7 +125,7 @@
         <span class="kbd hidden sm:inline-flex">Ctrl K</span>
       </button>
 
-      <div class="flex-1"></div>
+      <div class="hidden sm:block flex-1"></div>
 
       @if (!presentation.active()) {
         <app-dropdown [width]="290">

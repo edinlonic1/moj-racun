@@ -1,59 +1,50 @@
-# MojRacun
+# MojRačun – Accounting OS (interactive POC)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+**Vaše poslovanje. Pod kontrolom. · Your Business. Under Control.**
 
-## Development server
+A bilingual (Bosnian / English) proof of concept of an operating system for accounting offices and their business
+clients in Bosnia and Herzegovina: accounting ERP, CRM, documents with OCR, tasks and automation, client portal,
+**MojPoticaj** grant matching, AI assistant, integration hub, reporting and SaaS administration – all sharing one dataset.
 
-To start a local development server, run:
+> **Demo only.** Every company, person, amount and public call is fictional. Integrations, OCR and AI are simulated.
+> Tax, payroll and accounting calculations are illustrative and **not legally validated**. This is not a production system.
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Run it
+Requirements: Node.js 20+ (tested with Node 25 / npm 11).
 
 ```bash
-ng generate component component-name
+npm install
+npm start          # http://localhost:4200 – keeps translations in sync and opens the browser
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Other commands:
+| Command | What it does |
+| --- | --- |
+| `npm run build` | production build to `dist/moj-racun` (runs the translation build first) |
+| `npm test` | unit tests (Vitest) |
+| `npm run i18n` | merge `i18n/<lang>/*.json` → `public/assets/i18n/<lang>.json`; fails if bs-BA and en-US keys differ |
+| `node e2e/scenarios.cjs` | end-to-end demo scenarios against a running dev server on port 4300 (`npx ng serve --port 4300`; needs Playwright) |
 
-```bash
-ng generate --help
-```
+## Demo identities (no password – use the role switcher)
+Open the avatar menu (top right) → **Demo uloga / Demo role**, or the role chips in **Presentation mode**.
 
-## Building
+| User | Role | Lands on |
+| --- | --- | --- |
+| Amra Kovačević | Accounting firm owner (offices: Računovodstveni biro Una, Krajina Konto) | Dashboard |
+| Senad Mujić | Senior accountant | Dashboard |
+| Lejla Hadžić | Accountant (assigned to Una Trade) | Dashboard |
+| Ena Bajrić | Office assistant | Dashboard (limited menu) |
+| Emir Delić | Business client owner – Una Trade d.o.o. | Client portal |
+| Selma Delić | Business client employee – Una Trade d.o.o. | Client portal (no financials) |
+| Mirza Hodžić | Platform administrator | Platform admin |
 
-To build the project run:
+Useful shortcuts: **Ctrl+K** global search, **Alt+L** switch language, **Alt+T** light/dark theme.
+**Prezentacija / Presentation** button in the header opens the guided demo (6 scenarios, see `DEMO_SCENARIOS.md`).
+Reset everything: avatar menu → *Resetuj demo podatke* (or Settings → Demo data).
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Documentation
+- `ARCHITECTURE.md` – structure, data/tenancy rules, conventions, how mocks are replaced by a real API
+- `FEATURES.md` – what is implemented, simulated, or requires real APIs
+- `DEMO_SCENARIOS.md` – the guided demo flows
+- `IMPLEMENTATION_STATUS.md` – status per module, verification results, known limitations, next steps
+- `PROJECT_PLAN.md` – goals, phases, risks

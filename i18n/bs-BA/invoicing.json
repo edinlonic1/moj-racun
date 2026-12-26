@@ -1,0 +1,109 @@
+{
+  "number": "Broj fakture",
+  "numberAuto": "Broj se dodjeljuje automatski",
+  "issueDate": "Datum izdavanja",
+  "dueDate": "Rok plaćanja",
+  "customer": "Kupac",
+  "supplierLabel": "Dobavljač",
+  "supplier": "Dobavljač",
+  "buyer": "Kupac",
+  "issuer": "Izdavalac (klijent)",
+  "receiver": "Primalac (klijent)",
+  "totalNet": "Osnovica",
+  "totalVat": "PDV",
+  "totalGross": "Ukupno za plaćanje",
+  "vatAmount": "Iznos PDV-a",
+  "vatBreakdown": "PDV po stopama",
+  "bamEquivalent": "Protuvrijednost u BAM",
+  "paid": "Plaćeno",
+  "openAmount": "Otvoreno",
+  "pdvNo": "PDV broj",
+  "paymentDetails": "Podaci za plaćanje",
+  "reference": "Poziv na broj",
+  "demoFooter": "DEMO dokument – nije validna faktura i nema pravno dejstvo.",
+  "doc": {
+    "sales": "Faktura",
+    "purchase": "Ulazna faktura"
+  },
+  "line": {
+    "description": "Opis",
+    "qty": "Količina",
+    "price": "Cijena",
+    "discount": "Rabat %",
+    "vat": "PDV",
+    "net": "Osnovica"
+  },
+  "sales": {
+    "title": "Izlazne fakture",
+    "subtitle": "Fakture izdate kupcima klijenata: izdavanje, naplata i storno."
+  },
+  "purchases": {
+    "title": "Ulazne fakture",
+    "subtitle": "Fakture dobavljača: evidentiranje, plaćanje i storno."
+  },
+  "searchPh": "Broj fakture, partner ili klijent…",
+  "editor": {
+    "newSales": "Nova izlazna faktura",
+    "editSales": "Uredi izlaznu fakturu",
+    "newPurchase": "Nova ulazna faktura",
+    "editPurchase": "Uredi ulaznu fakturu"
+  },
+  "addPartner": "Novi partner",
+  "addLine": "Dodaj stavku",
+  "expenseAccount": "Konto troška",
+  "notVatPayer": "Klijent nije u sistemu PDV-a: dostupna je samo stopa 0%.",
+  "saveDraft": "Sačuvaj nacrt",
+  "issue": "Izdaj fakturu",
+  "book": "Proknjiži fakturu",
+  "reviewAndBook": "Pregledaj i proknjiži",
+  "issued": "Faktura {number} je izdata i proknjižena.",
+  "booked": "Faktura {number} je proknjižena.",
+  "draftSaved": "Nacrt fakture {number} je sačuvan.",
+  "printPdf": "Štampaj / PDF",
+  "recordPayment": "Evidentiraj plaćanje",
+  "storno": "Storniraj fakturu",
+  "confirmStorno": "Faktura {number} bit će stornirana i bit će kreiran storno nalog u knjigovodstvu. Nastaviti?",
+  "cancelDraft": "Odbaci nacrt",
+  "confirmCancelDraft": "Nacrt fakture {number} bit će otkazan.",
+  "cancelled": "Faktura {number} je stornirana.",
+  "viewEntry": "Nalog za knjiženje",
+  "viewDocument": "Izvorni dokument",
+  "err": {
+    "dueBeforeIssue": "Rok plaćanja ne može biti prije datuma izdavanja.",
+    "zeroTotal": "Ukupan iznos fakture mora biti veći od nule.",
+    "cannotCancel": "Faktura se ne može stornirati (već ima uplate ili nemate ovlaštenje)."
+  },
+  "payment": {
+    "title": "Evidentiranje plaćanja",
+    "method": "Način plaćanja",
+    "bank": "Transakcijski račun (2410)",
+    "cash": "Blagajna (2430)",
+    "recorded": "Plaćanje za fakturu {number} je evidentirano i proknjiženo.",
+    "err": {
+      "invalid": "Unesite ispravan iznos veći od nule.",
+      "tooHigh": "Iznos ne može biti veći od otvorenog iznosa."
+    }
+  },
+  "templates": {
+    "button": "Šabloni brojeva",
+    "title": "Šablon broja fakture",
+    "hint": "Numeracija se vodi po klijentu i godini.",
+    "pattern": "Šablon",
+    "tokens": "Oznake: {seq} redni broj (obavezno), {client} šifra klijenta, {year} godina.",
+    "example": "Primjer",
+    "err": "Šablon mora sadržavati {seq}."
+  },
+  "partners": {
+    "customers": "Kupci",
+    "suppliers": "Dobavljači",
+    "subtitle": "Imenik poslovnih partnera po klijentu s prometom i otvorenim saldom.",
+    "addCustomer": "Novi kupac",
+    "addSupplier": "Novi dobavljač",
+    "edit": "Uredi partnera",
+    "searchPh": "Naziv, JIB, grad…",
+    "city": "Grad",
+    "invoices": "Fakture",
+    "turnover": "Promet",
+    "open": "Otvoreno"
+  }
+}

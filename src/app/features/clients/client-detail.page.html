@@ -1,0 +1,1012 @@
+@if (client(); as c) {
+  <div class="page">
+    <a
+      routerLink="/clients"
+      class="inline-flex items-center gap-1 text-xs text-muted hover:text-fg mb-3"
+    >
+      <app-icon name="arrow-left" [size]="13" /> {{ 'nav.clients' | t }}
+    </a>
+
+    <!-- Header -->
+    <section class="card p-5 mb-4">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="flex items-start gap-4 min-w-0">
+          <span
+            class="inline-flex size-14 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent text-lg font-semibold"
+          >
+            {{ c.name.slice(0, 2).toUpperCase() }}
+          </span>
+          <div class="min-w-0">
+            <h1 class="text-[22px] font-semibold tracking-tight flex flex-wrap items-center gap-2">
+              {{ c.name }}
+              <app-status domain="client" [value]="c.status" />
+              <span class="badge badge-demo">DEMO</span>
+            </h1>
+            <div class="mt-1 text-[13px] text-muted tabular">
+              {{ 'enums.legalForm.' + c.legalForm | t }} · JIB {{ c.jib }} · PDV
+              {{ c.vatNumber ?? '—' }} · {{ 'enums.industry.' + c.industry | t }} · {{ c.city }}
+            </div>
+            @if (accountant(); as a) {
+              <div class="mt-2 inline-flex items-center gap-2 text-[13px]">
+                <app-avatar [name]="a.name" [color]="a.color" [size]="22" />
+                <span class="text-muted">{{ 'clients.col.accountant' | t }}:</span> {{ a.name }}
+              </div>
+            }
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="btn btn-secondary" (click)="openTaskModal()">
+            <app-icon name="list-checks" /> {{ 'clients.detail.newTask' | t }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="openRequestModal()">
+            <app-icon name="file-input" /> {{ 'clients.detail.requestDoc' | t }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="portalHint(c)">
+            <app-icon name="external-link" /> {{ 'clients.detail.openPortal' | t }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="financeOpen.set(true)">
+            <app-icon name="bar-chart-3" /> {{ 'clients.detail.financialOverview' | t }}
+          </button>
+          @if (session.allowed('client.edit')) {
+            <button type="button" class="btn btn-primary" (click)="editOpen.set(true)">
+              <app-icon name="pencil" /> {{ 'common.edit' | t }}
+            </button>
+          }
+        </div>
+      </div>
+    </section>
+
+    <div class="tabs mb-4" role="tablist">
+      @for (t of tabs; track t) {
+        <button
+          type="button"
+          role="tab"
+          class="tab"
+          [class.active]="tab() === t"
+          [attr.aria-selected]="tab() === t"
+          (click)="setTab(t)"
+        >
+          {{ 'clients.tab.' + t | t }}
+        </button>
+      }
+    </div>
+
+    @switch (tab()) {
+      <!-- OVERVIEW -->
+      @case ('overview') {
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">{{ 'clients.detail.keyFacts' | t }}</h2>
+            </div>
+            <dl class="card-body grid grid-cols-2 gap-x-4 gap-y-3 text-[13px]">
+              <div>
+                <dt class="text-xs text-muted">{{ 'clients.form.size' | t }}</dt>
+                <dd>{{ 'enums.size.' + c.size | t }}</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-muted">{{ 'clients.form.foundedYear' | t }}</dt>
+                <dd>{{ c.foundedYear }}</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-muted">{{ 'clients.form.employeesCount' | t }}</dt>
+                <dd>{{ c.employeesCount }}</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-muted">{{ 'clients.detail.annualRevenue' | t }}</dt>
+                <dd class="tabular">{{ c.annualRevenue | money: 'BAM' : true }}</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-muted">{{ 'clients.col.fee' | t }}</dt>
+                <dd class="tabular font-semibold">{{ c.monthlyFee | money }}</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-muted">{{ 'clients.detail.since' | t }}</dt>
+                <dd>{{ c.createdAt | date }}</dd>
+              </div>
+              <div class="col-span-2">
+                <dt class="text-xs text-muted">{{ 'clients.form.address' | t }}</dt>
+                <dd>{{ c.address }}, {{ c.city }} ({{ c.canton }})</dd>
+              </div>
+              <div class="col-span-2">
+                <dt class="text-xs text-muted mb-1">{{ 'clients.form.services' | t }}</dt>
+                <dd class="flex flex-wrap gap-1.5">
+                  @for (s of c.services; track s) {
+                    <span class="badge badge-accent">{{ 'enums.service.' + s | t }}</span>
+                  }
+                </dd>
+              </div>
+              @if (c.notes) {
+                <div class="col-span-2">
+                  <dt class="text-xs text-muted">{{ 'common.notes' | t }}</dt>
+                  <dd class="text-muted">{{ c.notes }}</dd>
+                </div>
+              }
+            </dl>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">{{ 'clients.detail.contact' | t }}</h2>
+            </div>
+            <div class="card-body space-y-3 text-[13px]">
+              <div class="flex items-center gap-2">
+                <app-icon name="user" [size]="15" class="text-subtle" /> {{ c.contactPerson }}
+              </div>
+              <div class="flex items-center gap-2">
+                <app-icon name="phone" [size]="15" class="text-subtle" /> {{ c.phone }}
+              </div>
+              <div class="flex items-center gap-2">
+                <app-icon name="mail" [size]="15" class="text-subtle" /> {{ c.email }}
+              </div>
+              <div class="flex items-center gap-2">
+                <app-icon name="map-pin" [size]="15" class="text-subtle" /> {{ c.address }},
+                {{ c.city }}
+              </div>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                (click)="setTab('communication')"
+              >
+                <app-icon name="message-square" [size]="14" /> {{ 'clients.tab.communication' | t }}
+              </button>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                {{ 'clients.detail.miniPnl' | t: { year: todayIso.slice(0, 4) } }}
+              </h2>
+            </div>
+            <div class="card-body space-y-3">
+              <div class="flex justify-between text-[13px]">
+                <span class="text-muted">{{ 'clients.detail.revenue' | t }}</span
+                ><span class="tabular font-medium">{{ pnl().revenue | money }}</span>
+              </div>
+              <div class="flex justify-between text-[13px]">
+                <span class="text-muted">{{ 'clients.detail.expenses' | t }}</span
+                ><span class="tabular font-medium">{{ pnl().expenses | money }}</span>
+              </div>
+              <div class="flex justify-between text-[13px] border-t border-line pt-3">
+                <span class="font-medium">{{ 'clients.detail.profit' | t }}</span>
+                <span
+                  class="tabular font-semibold"
+                  [class.text-danger]="pnl().profit < 0"
+                  [class.text-success]="pnl().profit >= 0"
+                  >{{ pnl().profit | money }}</span
+                >
+              </div>
+              @if (margin() !== null) {
+                <div class="text-xs text-subtle">
+                  {{ 'clients.fin.margin' | t }}: {{ margin() }}%
+                </div>
+              }
+              <p class="text-[11px] text-subtle">{{ 'common.demoCalcNotice' | t }}</p>
+            </div>
+          </section>
+
+          <section class="card xl:col-span-2 overflow-hidden">
+            <div class="card-header">
+              <h2 class="card-title">{{ 'clients.detail.openTasks' | t }}</h2>
+              <button
+                type="button"
+                class="text-xs text-accent hover:underline"
+                (click)="setTab('tasks')"
+              >
+                {{ 'common.viewAll' | t }}
+              </button>
+            </div>
+            @if (openTasks().length) {
+              <ul class="divide-y divide-line">
+                @for (t of openTasks().slice(0, 5); track t.id) {
+                  <li class="flex items-center justify-between gap-3 px-5 py-2.5 text-[13px]">
+                    <span class="truncate">{{ t.title }}</span>
+                    <span class="flex items-center gap-2 shrink-0">
+                      <span class="text-xs text-subtle tabular">{{ t.dueDate | date }}</span>
+                      <app-status domain="task" [value]="t.status" />
+                    </span>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <app-empty icon="check-circle-2" [title]="'clients.detail.noTasks' | t" />
+            }
+          </section>
+
+          <section class="card overflow-hidden">
+            <div class="card-header">
+              <h2 class="card-title">{{ 'dashboard.deadlines' | t }}</h2>
+            </div>
+            @if (deadlines().length) {
+              <ul class="divide-y divide-line">
+                @for (d of deadlines(); track d.id) {
+                  <li class="px-5 py-2.5 text-[13px]">
+                    <div class="flex justify-between gap-2">
+                      <span>{{ 'enums.obligation.' + d.type | t }}</span
+                      ><span class="tabular text-muted">{{ d.dueDate | date }}</span>
+                    </div>
+                    <span
+                      class="badge mt-1"
+                      [class]="
+                        d.left < 0
+                          ? 'badge-danger'
+                          : d.left <= 5
+                            ? 'badge-warning'
+                            : 'badge-neutral'
+                      "
+                    >
+                      {{
+                        (d.left < 0 ? 'dashboard.daysLate' : 'dashboard.daysLeft')
+                          | t: { n: d.left < 0 ? -d.left : d.left }
+                      }}
+                    </span>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <app-empty icon="calendar-clock" [title]="'dashboard.noDeadlines' | t" />
+            }
+          </section>
+        </div>
+      }
+
+      <!-- ACCOUNTING -->
+      @case ('accounting') {
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+          <section class="card xl:col-span-2">
+            <div class="card-header">
+              <h2 class="card-title">{{ 'clients.detail.monthlyChart' | t }}</h2>
+            </div>
+            <div class="card-body">
+              <app-bar-chart
+                [labels]="monthLabels()"
+                [series]="pnlSeries()"
+                [fmt]="fmtMoney"
+                [fmtAxis]="fmtCompact"
+                [height]="260"
+                [ariaLabel]="'clients.detail.monthlyChart' | t"
+              />
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                {{ 'clients.detail.miniPnl' | t: { year: todayIso.slice(0, 4) } }}
+              </h2>
+            </div>
+            <div class="card-body space-y-3 text-[13px]">
+              <div class="flex justify-between">
+                <span class="text-muted">{{ 'clients.detail.revenue' | t }}</span
+                ><span class="tabular">{{ pnl().revenue | money }}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-muted">{{ 'clients.detail.expenses' | t }}</span
+                ><span class="tabular">{{ pnl().expenses | money }}</span>
+              </div>
+              <div class="flex justify-between border-t border-line pt-3 font-semibold">
+                <span>{{ 'clients.detail.profit' | t }}</span
+                ><span class="tabular" [class.text-danger]="pnl().profit < 0">{{
+                  pnl().profit | money
+                }}</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm w-full"
+                (click)="financeOpen.set(true)"
+              >
+                {{ 'clients.detail.financialOverview' | t }}
+              </button>
+            </div>
+          </section>
+          <section class="card xl:col-span-3 overflow-hidden">
+            <div class="card-header">
+              <h2 class="card-title">{{ 'clients.detail.recentEntries' | t }}</h2>
+            </div>
+            @if (recentEntries().length) {
+              <div class="overflow-x-auto">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>{{ 'clients.detail.entryNo' | t }}</th>
+                      <th>{{ 'common.date' | t }}</th>
+                      <th>{{ 'common.description' | t }}</th>
+                      <th class="num">{{ 'common.amount' | t }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (e of recentEntries(); track e.id) {
+                      <tr>
+                        <td>
+                          <a
+                            routerLink="/accounting/journal"
+                            [queryParams]="{ open: e.id }"
+                            class="text-accent hover:underline tabular"
+                            >{{ e.number }}</a
+                          >
+                        </td>
+                        <td class="tabular">{{ e.date | date }}</td>
+                        <td class="text-muted">{{ e.description }}</td>
+                        <td class="num">{{ e.total | money }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            } @else {
+              <app-empty icon="book-open" [title]="'clients.detail.noEntries' | t" />
+            }
+          </section>
+        </div>
+      }
+
+      <!-- DOCUMENTS -->
+      @case ('documents') {
+        <section class="card overflow-hidden">
+          <div class="flex flex-wrap items-center gap-3 p-4 border-b border-line">
+            <div class="w-full sm:w-72">
+              <app-search-input
+                [value]="docTable.query()"
+                [placeholder]="'common.search' | t"
+                (valueChange)="docTable.setQuery($event)"
+              />
+            </div>
+            <label class="btn btn-primary ml-auto cursor-pointer">
+              <app-icon name="upload" /> {{ 'clients.detail.uploadDoc' | t }}
+              <input type="file" multiple class="sr-only" (change)="upload($event)" />
+            </label>
+          </div>
+          @if (docTable.total() === 0) {
+            <app-empty icon="files" [title]="'clients.detail.noDocs' | t" />
+          } @else {
+            <div class="overflow-x-auto">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>
+                      <app-sort-header key="name" [table]="docTable">{{
+                        'common.name' | t
+                      }}</app-sort-header>
+                    </th>
+                    <th>{{ 'common.category' | t }}</th>
+                    <th>
+                      <app-sort-header key="date" [table]="docTable">{{
+                        'common.date' | t
+                      }}</app-sort-header>
+                    </th>
+                    <th>
+                      <app-sort-header key="status" [table]="docTable">{{
+                        'common.status' | t
+                      }}</app-sort-header>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (d of docTable.rows(); track d.id) {
+                    <tr>
+                      <td>
+                        <a
+                          routerLink="/documents"
+                          [queryParams]="{ open: d.id }"
+                          class="font-medium hover:text-accent"
+                          >{{ d.name }}</a
+                        >
+                      </td>
+                      <td class="text-muted">{{ 'enums.docCategory.' + d.category | t }}</td>
+                      <td class="tabular text-muted">{{ d.uploadedAt | datetime }}</td>
+                      <td><app-status domain="document" [value]="d.status" /></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            <app-pagination
+              [page]="docTable.page()"
+              [pageCount]="docTable.pageCount()"
+              [total]="docTable.total()"
+              [pageSize]="docTable.pageSize()"
+              (pageChange)="docTable.page.set($event)"
+            />
+          }
+        </section>
+      }
+
+      <!-- INVOICES -->
+      @case ('invoices') {
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div class="card p-4">
+            <div class="text-xs text-muted">{{ 'clients.detail.receivables' | t }}</div>
+            <div class="mt-1 text-[20px] font-semibold tabular">
+              {{ invoiceSummary().receivable | money }}
+            </div>
+          </div>
+          <div class="card p-4">
+            <div class="text-xs text-muted">{{ 'clients.detail.payables' | t }}</div>
+            <div class="mt-1 text-[20px] font-semibold tabular">
+              {{ invoiceSummary().payable | money }}
+            </div>
+          </div>
+        </div>
+        <section class="card overflow-hidden">
+          <div class="flex flex-wrap items-center gap-3 p-4 border-b border-line">
+            <div class="flex gap-1">
+              <button
+                type="button"
+                class="chip"
+                [class.active]="invoiceKind() === 'sales'"
+                (click)="setInvoiceKind('sales')"
+              >
+                {{ 'nav.salesInvoices' | t }}
+              </button>
+              <button
+                type="button"
+                class="chip"
+                [class.active]="invoiceKind() === 'purchase'"
+                (click)="setInvoiceKind('purchase')"
+              >
+                {{ 'nav.purchaseInvoices' | t }}
+              </button>
+            </div>
+            <div class="w-full sm:w-64">
+              <app-search-input
+                [value]="invoiceTable.query()"
+                [placeholder]="'common.search' | t"
+                (valueChange)="invoiceTable.setQuery($event)"
+              />
+            </div>
+          </div>
+          @if (invoiceTable.total() === 0) {
+            <app-empty icon="receipt" [title]="'clients.detail.noInvoices' | t" />
+          } @else {
+            <div class="overflow-x-auto">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>
+                      <app-sort-header key="number" [table]="invoiceTable">{{
+                        'clients.detail.number' | t
+                      }}</app-sort-header>
+                    </th>
+                    <th>
+                      <app-sort-header key="partner" [table]="invoiceTable">{{
+                        'clients.detail.partner' | t
+                      }}</app-sort-header>
+                    </th>
+                    <th>
+                      <app-sort-header key="issue" [table]="invoiceTable">{{
+                        'clients.detail.issued' | t
+                      }}</app-sort-header>
+                    </th>
+                    <th>
+                      <app-sort-header key="due" [table]="invoiceTable">{{
+                        'common.dueDate' | t
+                      }}</app-sort-header>
+                    </th>
+                    <th class="num">
+                      <app-sort-header key="gross" [table]="invoiceTable">{{
+                        'common.total' | t
+                      }}</app-sort-header>
+                    </th>
+                    <th>
+                      <app-sort-header key="status" [table]="invoiceTable">{{
+                        'common.status' | t
+                      }}</app-sort-header>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (i of invoiceTable.rows(); track i.id) {
+                    <tr>
+                      <td>
+                        <a
+                          [routerLink]="
+                            i.kind === 'sales' ? '/invoicing/sales' : '/invoicing/purchases'
+                          "
+                          [queryParams]="{ open: i.id }"
+                          class="text-accent hover:underline tabular"
+                          >{{ i.number }}</a
+                        >
+                      </td>
+                      <td>{{ i.partner }}</td>
+                      <td class="tabular text-muted">{{ i.issueDate | date }}</td>
+                      <td class="tabular text-muted">{{ i.dueDate | date }}</td>
+                      <td class="num">{{ i.gross | money: i.currency }}</td>
+                      <td><app-status domain="invoice" [value]="i.status" /></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            <app-pagination
+              [page]="invoiceTable.page()"
+              [pageCount]="invoiceTable.pageCount()"
+              [total]="invoiceTable.total()"
+              [pageSize]="invoiceTable.pageSize()"
+              (pageChange)="invoiceTable.page.set($event)"
+            />
+          }
+        </section>
+      }
+
+      <!-- TRANSACTIONS -->
+      @case ('transactions') {
+        <section class="card overflow-hidden">
+          <div class="p-4 border-b border-line">
+            <div class="w-full sm:w-72">
+              <app-search-input
+                [value]="txTable.query()"
+                [placeholder]="'common.search' | t"
+                (valueChange)="txTable.setQuery($event)"
+              />
+            </div>
+          </div>
+          @if (txTable.total() === 0) {
+            <app-empty icon="landmark" [title]="'clients.detail.noTransactions' | t" />
+          } @else {
+            <div class="overflow-x-auto">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>
+                      <app-sort-header key="date" [table]="txTable">{{
+                        'common.date' | t
+                      }}</app-sort-header>
+                    </th>
+                    <th>
+                      <app-sort-header key="counterparty" [table]="txTable">{{
+                        'clients.detail.counterparty' | t
+                      }}</app-sort-header>
+                    </th>
+                    <th>{{ 'common.description' | t }}</th>
+                    <th class="num">
+                      <app-sort-header key="amount" [table]="txTable">{{
+                        'common.amount' | t
+                      }}</app-sort-header>
+                    </th>
+                    <th>
+                      <app-sort-header key="status" [table]="txTable">{{
+                        'common.status' | t
+                      }}</app-sort-header>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (x of txTable.rows(); track x.id) {
+                    <tr>
+                      <td class="tabular">{{ x.date | date }}</td>
+                      <td>{{ x.counterparty }}</td>
+                      <td class="text-muted">{{ x.description }}</td>
+                      <td
+                        class="num"
+                        [class.text-success]="x.amount > 0"
+                        [class.text-danger]="x.amount < 0"
+                      >
+                        {{ x.amount | money }}
+                      </td>
+                      <td><app-status domain="transaction" [value]="x.status" /></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            <app-pagination
+              [page]="txTable.page()"
+              [pageCount]="txTable.pageCount()"
+              [total]="txTable.total()"
+              [pageSize]="txTable.pageSize()"
+              (pageChange)="txTable.page.set($event)"
+            />
+          }
+        </section>
+      }
+
+      <!-- TASKS -->
+      @case ('tasks') {
+        <section class="card overflow-hidden">
+          <div class="card-header">
+            <h2 class="card-title">{{ 'clients.tab.tasks' | t }} ({{ tasks().length }})</h2>
+            <button type="button" class="btn btn-primary btn-sm" (click)="openTaskModal()">
+              <app-icon name="plus" [size]="14" /> {{ 'clients.detail.newTask' | t }}
+            </button>
+          </div>
+          @if (tasks().length) {
+            <div class="overflow-x-auto">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>{{ 'common.name' | t }}</th>
+                    <th>{{ 'common.assignee' | t }}</th>
+                    <th>{{ 'common.priority' | t }}</th>
+                    <th>{{ 'common.dueDate' | t }}</th>
+                    <th>{{ 'common.status' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (t of tasks(); track t.id) {
+                    <tr>
+                      <td>
+                        <a
+                          routerLink="/tasks"
+                          [queryParams]="{ open: t.id }"
+                          class="font-medium hover:text-accent"
+                          [class.line-through]="t.status === 'done'"
+                          >{{ t.title }}</a
+                        >
+                      </td>
+                      <td>
+                        @if (data.employee(t.assigneeId); as e) {
+                          <span class="inline-flex items-center gap-2"
+                            ><app-avatar [name]="e.name" [color]="e.color" [size]="22" />{{
+                              e.name
+                            }}</span
+                          >
+                        }
+                      </td>
+                      <td><app-status domain="priority" [value]="t.priority" /></td>
+                      <td
+                        class="tabular"
+                        [class.text-danger]="t.status !== 'done' && t.dueDate < todayIso"
+                      >
+                        {{ t.dueDate | date }}
+                      </td>
+                      <td>
+                        <select
+                          class="select !h-8 !w-auto text-xs"
+                          [attr.aria-label]="'common.status' | t"
+                          [value]="t.status"
+                          (change)="setTaskStatus(t.id, $any($event.target).value)"
+                        >
+                          @for (s of taskStatuses; track s) {
+                            <option [value]="s">{{ 'status.task.' + s | t }}</option>
+                          }
+                        </select>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <app-empty icon="list-checks" [title]="'clients.detail.noTasks' | t" />
+          }
+        </section>
+      }
+
+      <!-- EMPLOYEES -->
+      @case ('employees') {
+        <section class="card overflow-hidden">
+          @if (clientEmployees().length) {
+            <div class="overflow-x-auto">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>{{ 'common.name' | t }}</th>
+                    <th>{{ 'clients.detail.position' | t }}</th>
+                    <th class="num">{{ 'clients.detail.gross' | t }}</th>
+                    <th>{{ 'clients.detail.startDate' | t }}</th>
+                    <th>{{ 'common.status' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (e of clientEmployees(); track e.id) {
+                    <tr>
+                      <td class="font-medium">{{ e.name }}</td>
+                      <td class="text-muted">{{ e.position }}</td>
+                      <td class="num">{{ e.grossSalary | money }}</td>
+                      <td class="tabular">{{ e.startDate | date }}</td>
+                      <td>
+                        <span
+                          class="badge"
+                          [class]="e.active ? 'badge-success' : 'badge-neutral'"
+                          >{{
+                            (e.active ? 'clients.detail.active' : 'clients.detail.inactive') | t
+                          }}</span
+                        >
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <app-empty icon="users" [title]="'clients.detail.noEmployees' | t" />
+          }
+        </section>
+      }
+
+      <!-- GRANTS -->
+      @case ('grants') {
+        <div class="space-y-3">
+          @for (m of matches(); track m.grantId) {
+            <section class="card p-4">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <a
+                    [routerLink]="['/grants', m.grantId]"
+                    [queryParams]="{ client: c.id }"
+                    class="text-[14px] font-semibold hover:text-accent"
+                    >{{ m.grant.title | lt }}</a
+                  >
+                  <div class="text-xs text-muted mt-0.5">
+                    {{ m.grant.institution }} · {{ 'clients.grant.amount' | t }}:
+                    {{ m.grant.amountMin | money: 'BAM' : true }} –
+                    {{ m.grant.amountMax | money: 'BAM' : true }} ·
+                    {{ 'clients.grant.deadline' | t }}: {{ m.grant.deadline | date }}
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <app-status domain="grant" [value]="m.state" />
+                  <span class="badge" [class]="m.eligible ? 'badge-success' : 'badge-neutral'">{{
+                    (m.eligible ? 'clients.grant.eligible' : 'clients.grant.notEligible') | t
+                  }}</span>
+                </div>
+              </div>
+              <div class="mt-3 flex items-center gap-3">
+                <div
+                  class="h-2 flex-1 rounded-full bg-surface-3 overflow-hidden"
+                  role="progressbar"
+                  [attr.aria-valuenow]="m.score"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                >
+                  <div
+                    class="h-full rounded-full"
+                    [class]="
+                      m.score >= 80 ? 'bg-success' : m.score >= 50 ? 'bg-warning' : 'bg-danger'
+                    "
+                    [style.width.%]="m.score"
+                  ></div>
+                </div>
+                <span class="tabular text-[13px] font-semibold w-12 text-right"
+                  >{{ m.score }}%</span
+                >
+              </div>
+              <div class="mt-3 flex flex-wrap gap-1.5 text-xs">
+                @for (r of m.reasons; track $index) {
+                  <span class="badge badge-success"
+                    ><app-icon name="check" [size]="11" />
+                    {{ 'clients.grantMatch.' + r.key | t: r.params }}</span
+                  >
+                }
+                @for (r of m.missing; track $index) {
+                  <span class="badge badge-danger"
+                    ><app-icon name="x" [size]="11" />
+                    {{ 'clients.grantMatch.' + r.key | t: r.params }}</span
+                  >
+                }
+              </div>
+            </section>
+          } @empty {
+            <app-empty icon="gift" [title]="'clients.grant.none' | t" />
+          }
+        </div>
+      }
+
+      <!-- COMMUNICATION -->
+      @case ('communication') {
+        <section class="card flex flex-col">
+          <div class="p-5 space-y-3 max-h-[480px] overflow-y-auto">
+            @for (m of messages(); track m.id) {
+              <div class="flex" [class.justify-end]="m.from === 'office'">
+                <div
+                  class="max-w-[75%] rounded-xl px-3.5 py-2.5 text-[13px]"
+                  [class]="m.from === 'office' ? 'bg-accent text-white' : 'bg-surface-3'"
+                >
+                  <div class="text-[11px] opacity-80 mb-0.5">
+                    {{ m.authorName }} · {{ m.at | datetime }}
+                  </div>
+                  {{ m.body }}
+                </div>
+              </div>
+            } @empty {
+              <app-empty icon="message-square" [title]="'clients.detail.noMessages' | t" />
+            }
+          </div>
+          <form
+            class="flex gap-2 p-4 border-t border-line"
+            (submit)="$event.preventDefault(); sendMessage()"
+          >
+            <input
+              class="input"
+              [value]="draft()"
+              (input)="draft.set($any($event.target).value)"
+              [placeholder]="'clients.detail.messagePlaceholder' | t"
+              [attr.aria-label]="'clients.detail.messagePlaceholder' | t"
+            />
+            <button type="submit" class="btn btn-primary" [disabled]="!draft().trim()">
+              <app-icon name="send" /> {{ 'clients.detail.send' | t }}
+            </button>
+          </form>
+        </section>
+      }
+
+      <!-- CONTRACTS -->
+      @case ('contracts') {
+        <section class="card overflow-hidden">
+          @if (contracts().length) {
+            <div class="overflow-x-auto">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>{{ 'clients.detail.number' | t }}</th>
+                    <th>{{ 'common.name' | t }}</th>
+                    <th>{{ 'common.period' | t }}</th>
+                    <th class="num">{{ 'clients.col.fee' | t }}</th>
+                    <th>{{ 'clients.form.services' | t }}</th>
+                    <th>{{ 'common.status' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (k of contracts(); track k.id) {
+                    <tr>
+                      <td class="tabular">{{ k.number }}</td>
+                      <td>{{ k.title }}</td>
+                      <td class="tabular text-muted">
+                        {{ k.startDate | date }} –
+                        {{ k.endDate ? (k.endDate | date) : ('clients.detail.indefinite' | t) }}
+                      </td>
+                      <td class="num">{{ k.monthlyFee | money }}</td>
+                      <td>
+                        <div class="flex flex-wrap gap-1">
+                          @for (s of k.services; track s) {
+                            <span class="badge badge-neutral">{{ 'enums.service.' + s | t }}</span>
+                          }
+                        </div>
+                      </td>
+                      <td><app-status domain="contract" [value]="k.status" /></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <app-empty icon="signature" [title]="'clients.detail.noContracts' | t" />
+          }
+        </section>
+      }
+
+      <!-- HISTORY -->
+      @case ('history') {
+        <section class="card">
+          <div class="px-5 py-3">
+            @if (history().length) {
+              <ul class="divide-y divide-line">
+                @for (a of history(); track a.id) {
+                  <li class="flex items-start gap-3 py-2.5 text-[13px]">
+                    <app-icon name="history" [size]="15" class="mt-0.5 text-subtle" />
+                    <div class="min-w-0">
+                      <div>{{ a.text }}</div>
+                      <div class="text-xs text-subtle">{{ a.actor }} · {{ a.at | datetime }}</div>
+                    </div>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <app-empty icon="history" [title]="'dashboard.noActivity' | t" />
+            }
+          </div>
+        </section>
+      }
+    }
+  </div>
+
+  <app-client-form-drawer [(open)]="editOpen" [client]="c" />
+  <app-client-financials-modal [(open)]="financeOpen" [client]="c" />
+
+  <app-modal
+    [(open)]="taskOpen"
+    size="md"
+    [title]="'clients.detail.newTask' | t"
+    [subtitle]="c.name"
+  >
+    <form
+      [formGroup]="taskForm"
+      (ngSubmit)="saveTask()"
+      id="task-form"
+      class="grid grid-cols-2 gap-4"
+      novalidate
+    >
+      <div class="col-span-2">
+        <label class="label" for="tf-title">{{ 'common.name' | t }} *</label>
+        <input
+          id="tf-title"
+          class="input"
+          formControlName="title"
+          [class.invalid]="invalid(taskForm, 'title')"
+        />
+        @if (invalid(taskForm, 'title')) {
+          <div class="field-error">{{ 'common.required' | t }}</div>
+        }
+      </div>
+      <div>
+        <label class="label" for="tf-as">{{ 'common.assignee' | t }}</label>
+        <select id="tf-as" class="select" formControlName="assigneeId">
+          @for (e of data.employees(); track e.id) {
+            <option [value]="e.id">{{ e.name }}</option>
+          }
+        </select>
+      </div>
+      <div>
+        <label class="label" for="tf-pr">{{ 'common.priority' | t }}</label>
+        <select id="tf-pr" class="select" formControlName="priority">
+          @for (p of priorities; track p) {
+            <option [value]="p">{{ 'status.priority.' + p | t }}</option>
+          }
+        </select>
+      </div>
+      <div>
+        <label class="label" for="tf-due">{{ 'common.dueDate' | t }}</label>
+        <input id="tf-due" type="date" class="input" formControlName="dueDate" />
+      </div>
+      <div class="col-span-2">
+        <label class="label" for="tf-desc">{{ 'common.description' | t }}</label>
+        <textarea id="tf-desc" class="textarea" formControlName="description"></textarea>
+      </div>
+    </form>
+    <div footer class="contents">
+      <button type="button" class="btn btn-secondary" (click)="taskOpen.set(false)">
+        {{ 'common.cancel' | t }}
+      </button>
+      <button type="submit" form="task-form" class="btn btn-primary">
+        {{ 'common.create' | t }}
+      </button>
+    </div>
+  </app-modal>
+
+  <app-modal
+    [(open)]="requestOpen"
+    size="md"
+    [title]="'clients.detail.requestDoc' | t"
+    [subtitle]="c.name"
+  >
+    <form
+      [formGroup]="requestForm"
+      (ngSubmit)="saveRequest()"
+      id="request-form"
+      class="grid grid-cols-2 gap-4"
+      novalidate
+    >
+      <p class="col-span-2 text-[13px] text-muted">
+        {{ 'clients.detail.requestHelp' | t: { name: c.contactPerson } }}
+      </p>
+      <div class="col-span-2">
+        <label class="label" for="rf-title">{{ 'clients.detail.requestTitle' | t }} *</label>
+        <input
+          id="rf-title"
+          class="input"
+          formControlName="title"
+          [class.invalid]="invalid(requestForm, 'title')"
+        />
+        @if (invalid(requestForm, 'title')) {
+          <div class="field-error">{{ 'common.required' | t }}</div>
+        }
+      </div>
+      <div>
+        <label class="label" for="rf-cat">{{ 'common.category' | t }}</label>
+        <select id="rf-cat" class="select" formControlName="category">
+          @for (k of docCategories; track k) {
+            <option [value]="k">{{ 'enums.docCategory.' + k | t }}</option>
+          }
+        </select>
+      </div>
+      <div>
+        <label class="label" for="rf-due">{{ 'common.dueDate' | t }}</label>
+        <input id="rf-due" type="date" class="input" formControlName="dueDate" />
+      </div>
+    </form>
+    <div footer class="contents">
+      <button type="button" class="btn btn-secondary" (click)="requestOpen.set(false)">
+        {{ 'common.cancel' | t }}
+      </button>
+      <button type="submit" form="request-form" class="btn btn-primary">
+        <app-icon name="send" /> {{ 'clients.detail.sendRequest' | t }}
+      </button>
+    </div>
+  </app-modal>
+} @else {
+  <div class="page">
+    <app-empty icon="building-2" [title]="'clients.notFound' | t">
+      <a routerLink="/clients" class="btn btn-secondary">{{ 'nav.clients' | t }}</a>
+    </app-empty>
+  </div>
+}

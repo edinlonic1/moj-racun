@@ -8,6 +8,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { I18nService } from '../../core/i18n/i18n.service';
 
 // Lightweight SVG charts (no chart dependency). Colors: validated categorical slots --series-1..8 in fixed order.
 // Every chart has a hover tooltip, a legend for >= 2 series, and an sr-only data table.
@@ -483,13 +484,19 @@ export interface DonutItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DonutChartComponent {
+  private readonly i18n = inject(I18nService);
   readonly items = input.required<DonutItem[]>();
   readonly size = input(132);
   readonly fmt = input<Fmt>(defaultFmt);
   readonly ariaLabel = input('');
   protected readonly hover = signal<number | null>(null);
   protected readonly arcs = computed(() => {
-    const items = this.items().filter((i) => i.value > 0);
+    const positive = this.items().filter((i) => i.value > 0);
+    // Max 8 categorical slots (never cycled): the rest folds into "Other" in the neutral grey.
+    const items: DonutItem[] =
+      positive.length <= 8
+        ? positive
+        : [...positive.slice(0, 7), { label: this.i18n.t('common.other'), value: positive.slice(7).reduce((a, b) => a + b.value, 0), slot: 0 }];
     const total = items.reduce((a, b) => a + b.value, 0) || 1;
     const C = 2 * Math.PI * 38;
     const gap = items.length > 1 ? 1.2 : 0; // surface gap between segments
@@ -500,7 +507,7 @@ export class DonutChartComponent {
         label: it.label,
         value: it.value,
         pct: Math.round((it.value / total) * 100),
-        color: `var(--series-${it.slot ?? i + 1})`,
+        color: it.slot === 0 ? 'var(--subtle)' : `var(--series-${it.slot ?? i + 1})`,
         dash: `${Math.max(0, len - gap)} ${C}`,
         offset: -acc,
       };

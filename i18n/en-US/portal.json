@@ -1,0 +1,118 @@
+{
+  "poweredBy": "Your accounting office: {office}",
+  "home": {
+    "greeting": "Hello, {name}",
+    "subtitle": "Your business at a glance: {company}.",
+    "needsYou": "Needs your attention",
+    "revenue": "Revenue {year}",
+    "expenses": "Expenses {year}",
+    "openInvoices": "Open invoices",
+    "bank": "Bank balance",
+    "financeLocked": "The financial overview is available to the company owner.",
+    "deadlines": "Upcoming deadlines",
+    "noDeadlines": "No upcoming deadlines.",
+    "updates": "Latest updates",
+    "opportunities": "MojPoticaj - opportunities for you",
+    "yourApplications": "Your applications",
+    "accountant": "Your accountant",
+    "writeMessage": "Send a message"
+  },
+  "requests": {
+    "title": "Document requests",
+    "subtitle": "Documents your accountant is asking you for.",
+    "due": "Due: {date}",
+    "upload": "Upload",
+    "empty": "No requests",
+    "emptyHint": "When your accountant requests a document, it will appear here."
+  },
+  "upload": {
+    "title": "Upload a document",
+    "hint": "Take a photo or choose a file. It goes straight to your accountant.",
+    "choose": "Choose a file",
+    "drop": "or drag it here",
+    "camera": "Take a photo",
+    "send": "Send to accountant",
+    "sent": "The document was sent to your accountant",
+    "sentHint": "We will let you know as soon as it has been reviewed."
+  },
+  "documents": {
+    "title": "Documents",
+    "subtitle": "Documents shared with you by your accountant and those you sent.",
+    "upload": "Upload document",
+    "search": "Search documents…",
+    "empty": "No documents",
+    "downloaded": "Downloaded: {name}"
+  },
+  "invoices": {
+    "title": "Invoices",
+    "subtitle": "Your sales and purchase invoices.",
+    "kind": { "sales": "Sales", "purchase": "Purchases" },
+    "search": "Invoice number or partner…",
+    "empty": "No invoices",
+    "qty": "Quantity",
+    "net": "Net amount",
+    "paid": "Paid"
+  },
+  "reports": {
+    "title": "Reports",
+    "subtitle": "Financial overview of your company for {year}.",
+    "locked": "Available to the company owner",
+    "lockedHint": "Financial reports are visible to the company owner only. Ask the owner for access.",
+    "demoNotice": "Demo report derived from posted journal entries - not an official financial statement.",
+    "revenue": "Revenue",
+    "expenses": "Expenses",
+    "profit": "Profit",
+    "margin": "Margin",
+    "monthly": "Revenue and expenses by month",
+    "balance": "Balance overview",
+    "bank": "Funds in bank accounts",
+    "receivables": "Receivables from customers",
+    "payables": "Payables to suppliers",
+    "net": "Net liquid position"
+  },
+  "grants": {
+    "title": "Grants and incentives",
+    "subtitle": "Public calls that fit your company, found by MojPoticaj.",
+    "myApplications": "Your applications",
+    "requested": "Amount requested",
+    "matched": "Recommended for you",
+    "match": "Match",
+    "deadline": "Deadline: {date} ({n} days left)",
+    "whyMatch": "Why does it fit?",
+    "hideReasons": "Hide reasons",
+    "interested": "I'm interested",
+    "interestSent": "Your accountant has been informed",
+    "none": "There are currently no calls matching your company."
+  },
+  "messages": {
+    "title": "Messages",
+    "subtitle": "Conversation with your accountant, {name}.",
+    "empty": "No messages yet. Write the first one.",
+    "placeholder": "Write a message…",
+    "send": "Send",
+    "sent": "Message sent."
+  },
+  "profile": {
+    "title": "My company",
+    "subtitle": "Company details, users and notifications.",
+    "company": "Company details",
+    "name": "Name",
+    "jib": "Tax ID (JIB)",
+    "vat": "VAT number",
+    "address": "Address",
+    "contact": "Contact person",
+    "email": "Email",
+    "phone": "Phone",
+    "requestChange": "Request a change",
+    "changeRequested": "Your change request was sent to your accountant (simulated).",
+    "users": "Company users",
+    "notifications": "Notification preferences",
+    "pref": {
+      "requests": "New document requests",
+      "deadlines": "Deadline reminders",
+      "grants": "New grants",
+      "messages": "New messages"
+    },
+    "prefNote": "Preferences are stored locally in the demo; actual email sending is not implemented."
+  }
+}
